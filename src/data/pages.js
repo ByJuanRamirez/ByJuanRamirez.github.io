@@ -151,7 +151,7 @@ export const servicePages = [
       'Revisar y etiquetar documentos o solicitudes automáticamente.',
     ],
     tech: ['Node.js', 'Claude API', 'Google AI Studio', 'Docker', 'Linux / Bash', 'MySQL'],
-    projects: ['reportes-de-obra-telegram', 'generador-informes-red-electrica'],
+    projects: ['reportes-de-obra-telegram', 'asistente-requerimientos-claude'],
     faq: [
       ['¿Toda automatización necesita IA?', 'No. Uso IA solo en los pasos que requieren entender texto; el resto se resuelve con código tradicional, que es más barato y predecible.'],
       ['¿Dónde corre la automatización?', 'En un contenedor Docker sobre un servidor Linux o en Railway, según lo que prefieras mantener.'],
@@ -189,7 +189,7 @@ export const servicePages = [
       'Sitios y portafolios rápidos, accesibles y optimizados para buscadores.',
     ],
     tech: ['JavaScript', 'TypeScript', 'React', 'Astro', 'Node.js', 'Express', 'MySQL', 'Docker', 'GitHub Actions'],
-    projects: ['erp-sector-energetico', 'generador-informes-red-electrica'],
+    projects: ['erp-sector-energetico', 'quickmin-vscode'],
     faq: [
       ['¿Haces el diseño o solo programas?', 'Hago ambos: maquetas para teléfono y escritorio, y después la implementación completa.'],
       ['¿Puedo ver avances durante el proyecto?', 'Sí. Publico versiones en línea desde temprano para que pruebes el producto real, no capturas de pantalla.'],
@@ -269,14 +269,6 @@ export const projectPages = {
     solution: 'Un bot de Telegram y una API en Express: la cuadrilla manda la foto, la API registra el reporte, la archiva en Google Drive en una carpeta por obra y por mes, y responde con el enlace público del avance.',
     result: 'Cada obra tiene una página que el cliente abre cuando quiere y donde ve el trabajo contado por fechas, sin pedirle nada a nadie.',
     services: ['automatizacion-con-ia', 'chatbots-con-ia', 'apis-y-backend'],
-  },
-  'generador-informes-red-electrica': {
-    title: 'Generador de informes técnicos de calidad de red en Python · Caso de estudio',
-    description: 'Caso de estudio: herramienta en Python que convierte mediciones de un analizador de red en un informe técnico PDF, en el navegador o en servidor.',
-    problem: 'Cada informe de calidad de red se armaba a mano a partir de un Excel con miles de mediciones: lento y propenso a errores.',
-    solution: 'Un generador en Python que lee el Excel del analizador, calcula los indicadores y arma el PDF con gráficas. Tiene dos formas de correr con el mismo código: en el navegador con Pyodide, sin que los datos salgan del equipo, o en servidor detrás del inicio de sesión del ERP.',
-    result: 'El equipo de ingeniería genera el informe con el mismo formato siempre, desde el mismo panel donde trabaja.',
-    services: ['automatizacion-con-ia', 'desarrollo-web-fullstack'],
   },
   'asistente-requerimientos-claude': {
     title: 'Asistente de requerimientos con Claude y GitHub · Caso de estudio',

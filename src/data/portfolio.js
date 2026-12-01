@@ -83,7 +83,6 @@ export const skills = [
   { name: 'Node.js',      category: 'Backend' },
   { name: 'Express',      category: 'Backend' },
   { name: 'MySQL',        category: 'Backend' },
-  { name: 'Python',       category: 'Backend' },
   { name: 'Jest · Vitest', category: 'Backend' },
 
   { name: 'Claude API',   category: 'IA' },
@@ -147,17 +146,6 @@ export const experience = [
     tech: ['Node.js', 'Express', 'Telegraf', 'Google Drive API', 'MySQL'],
     links: {},
     status: 'Entregado',
-    confidential: true,
-  },
-  {
-    slug: 'generador-informes-red-electrica',
-    title: 'Generador de informes técnicos de calidad de red',
-    date: 'May 2026',
-    duration: '11 semanas',
-    description: 'Convierte las mediciones de un analizador de red (Excel) en un informe técnico en PDF con gráficas y cálculos. Corre en el navegador sin que los datos salgan del equipo, o en servidor detrás del inicio de sesión del ERP.',
-    tech: ['Python', 'Pandas', 'Streamlit', 'Pyodide', 'ReportLab'],
-    links: {},
-    status: 'Producción',
     confidential: true,
   },
   {
