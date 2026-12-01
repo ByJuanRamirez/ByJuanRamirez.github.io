@@ -6,7 +6,7 @@ import { mountProceso } from '../figures/proceso-live.js';
 const pad = (n) => String(n).padStart(2, '0');
 const total = pad(process.length);
 
-// Lectura de la figura: etapa, nombre y la cifra real de Bitácora
+// Lectura de la figura: etapa, nombre y la cifra real del proyecto de ejemplo
 const readoutOf = (i, versions) => {
   const head = `${pad(i + 1)} / ${total} · ${process[i].step}`;
   return i === process.length - 1 ? `${head} · v0.1.${versions}` : `${head} · ${process[i].readout}`;
@@ -18,14 +18,14 @@ const detailHTML = (p, i) => `
   <p class="pf-detail__text">${p.text}</p>
   <dl class="pf-detail__facts">
     <div><dt class="mono">Entregable</dt><dd>${p.output}</dd></div>
-    <div><dt class="mono">En Bitácora</dt><dd>${p.example}</dd></div>
+    <div><dt class="mono">Caso real</dt><dd>${p.example}</dd></div>
   </dl>
 `;
 
 export function processHTML() {
   return `
     <section class="section wrap" id="proceso">
-      ${sectionHead('04', 'Proceso', 'Cómo trabajamos juntos.', 'Seis estaciones, de la primera conversación a la versión que el cliente usa todos los días. El ejemplo es real: Bitácora, una app de gestión hecha con FastAPI y Flutter.')}
+      ${sectionHead('04', 'Proceso', 'Cómo trabajamos juntos.', 'Seis estaciones, de la primera conversación a la versión que el cliente usa todos los días. Cada etapa trae cifras reales de una app de gestión que llevé de cero a producción.')}
       <div class="pf reveal">
         <figure class="iso-figure pf__figure">
           <div class="iso-plate">

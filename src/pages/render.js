@@ -2,7 +2,7 @@
 // Devuelve, para cada página, su marcado y sus metadatos SEO.
 // No depende del navegador: se usa al compilar (vite.config.js).
 import { profile, site, experience, process, services } from '../data/portfolio.js';
-import { servicePages, projectPages, bitacoraPage, hirePage } from '../data/pages.js';
+import { servicePages, projectPages, hirePage } from '../data/pages.js';
 import { serviceNav } from '../data/service-nav.js';
 
 if (JSON.stringify(serviceNav) !== JSON.stringify(servicePages.map(({ slug, nav }) => ({ slug, nav })))) {
@@ -18,13 +18,10 @@ const abs = (path) => new URL(path, site.url).href;
 
 const serviceBySlug = Object.fromEntries(servicePages.map((s) => [s.slug, s]));
 
-// Proyectos con página: los de "experience" + Bitácora
-export const projects = [
-  ...experience.filter((p) => p.slug).map((p) => ({
-    ...p, ...projectPages[p.slug], name: p.title, summary: p.description,
-  })),
-  { ...bitacoraPage, status: 'Producción', duration: '', links: {} },
-];
+// Proyectos con página: los de "experience" que tienen slug
+export const projects = experience.filter((p) => p.slug).map((p) => ({
+  ...p, ...projectPages[p.slug], name: p.title, summary: p.description,
+}));
 const projectBySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 
 const servicePath = (slug) => `/servicios/${slug}/`;
@@ -166,7 +163,6 @@ function projectPage(p) {
   const path = projectPath(p.slug);
   const trail = [HOME, PROJECTS, { name: p.name, path }];
   const svc = (p.services || []).map((slug) => serviceBySlug[slug]).filter(Boolean);
-  const isBitacora = p.slug === bitacoraPage.slug;
 
   const facts = [
     ['Estado', p.status],
@@ -183,17 +179,8 @@ function projectPage(p) {
   const body = [
     pageHero({ trail, kicker: `Caso de estudio · ${p.date}`, h1: `${p.name}.`, lead: p.summary }),
     block('Ficha', null, `${defList(facts)}${links ? `<p class="page-links">${links}</p>` : ''}`),
-    !isBitacora ? block('El reto', 'Qué había que resolver.', `<p class="page-prose">${p.problem}</p>`) : '',
-    !isBitacora ? block('La solución', 'Cómo lo construí.', `<p class="page-prose">${p.solution}</p>`) : '',
-    isBitacora ? block('Proceso', 'Etapa por etapa.', `
-      <ol class="page-steps">
-        ${process.map((st, i) => `
-          <li>
-            <p class="page-steps__num mono">${String(i + 1).padStart(2, '0')} · ${st.step} · ${st.readout}</p>
-            <h3>${st.title}</h3>
-            <p>${st.example}</p>
-          </li>`).join('')}
-      </ol>`) : '',
+    block('El reto', 'Qué había que resolver.', `<p class="page-prose">${p.problem}</p>`),
+    block('La solución', 'Cómo lo construí.', `<p class="page-prose">${p.solution}</p>`),
     svc.length ? block('Servicios', 'Si necesitas algo parecido.', cardList(svc.map(serviceCard))) : '',
     block('Más proyectos', 'Otros casos.', cardList(projects.filter((o) => o.slug !== p.slug).map(projectCard))),
   ].join('');
@@ -201,7 +188,7 @@ function projectPage(p) {
   return {
     path, type: 'Proyecto', title: p.title, description: p.description, h1: p.name,
     keywords: p.tech || [],
-    text: [p.summary, p.problem, p.solution, ...(isBitacora ? process.map((s) => `${s.title} ${s.example}`) : [])].filter(Boolean).join(' '),
+    text: [p.summary, p.problem, p.solution].filter(Boolean).join(' '),
     html: shell(body),
     jsonLd: [
       {
@@ -228,7 +215,7 @@ function hire() {
     block('Servicios', 'Qué puedo construir para ti.', cardList(servicePages.map(serviceCard))),
     block('Cómo empezamos', 'Cuatro pasos.', `<ol class="page-steps">${hirePage.steps.map(([t, d], i) => `
       <li><p class="page-steps__num mono">${String(i + 1).padStart(2, '0')}</p><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`),
-    block('Proceso', 'Seis etapas, un ejemplo real.', `<p class="page-prose">${process.map((s) => s.step).join(' → ')}. Puedes ver cada etapa con cifras reales en el caso de <a class="link-under" href="${projectPath('bitacora')}">Bitácora</a>.</p>`),
+    block('Proceso', 'Seis etapas, un ejemplo real.', `<p class="page-prose">${process.map((s) => s.step).join(' → ')}. Puedes ver cada etapa con cifras reales en la <a class="link-under" href="/#proceso">línea de proceso</a>.</p>`),
     block('Trabajo', 'Proyectos recientes.', cardList(projects.map(projectCard))),
   ].join('');
 
@@ -268,7 +255,7 @@ function projectsIndex() {
   ].join('');
   return {
     path, type: 'Página', title: 'Proyectos y casos de estudio · Juan Diego Cabrera',
-    description: 'Casos de estudio de un desarrollador freelance de IA: agente en Telegram, bot con la API de Claude, API REST con JWT, sistema de gestión y la app Bitácora.',
+    description: 'Casos de estudio de un desarrollador freelance de IA: agente en Telegram, bot con la API de Claude, API REST con JWT y sistema de gestión interna.',
     h1: 'Proyectos', keywords: ['proyectos', 'casos de estudio', 'portafolio'], text: projects.map((p) => p.name).join(' '),
     html: shell(body),
     jsonLd: [

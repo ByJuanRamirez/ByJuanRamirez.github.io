@@ -28,7 +28,7 @@ export function navHTML() {
             <span class="icon-btn__sun">${ICONS.sun}</span>
             <span class="icon-btn__moon">${ICONS.moon}</span>
           </button>
-          <a href="#contacto" class="btn btn--small">Hablemos</a>
+          <a href="#contacto" class="btn btn--small">Cotizar</a>
         </div>
       </div>
     </header>

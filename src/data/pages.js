@@ -189,7 +189,7 @@ export const servicePages = [
       'Sitios y portafolios rápidos, accesibles y optimizados para buscadores.',
     ],
     tech: ['JavaScript', 'TypeScript', 'React', 'Astro', 'Node.js', 'Express', 'PostgreSQL', 'Docker', 'GitHub Actions'],
-    projects: ['sistema-gestion-interna', 'bitacora'],
+    projects: ['sistema-gestion-interna'],
     faq: [
       ['¿Haces el diseño o solo programas?', 'Hago ambos: maquetas para teléfono y escritorio, y después la implementación completa.'],
       ['¿Puedo ver avances durante el proyecto?', 'Sí. Publico versiones en línea desde temprano para que pruebes el producto real, no capturas de pantalla.'],
@@ -266,17 +266,6 @@ export const projectPages = {
     solution: 'Una aplicación web en Node.js, Express y PostgreSQL con autenticación segura, panel de administración y CRUD completo, desplegada con Docker.',
     services: ['desarrollo-web-fullstack', 'apis-y-backend'],
   },
-};
-
-export const bitacoraPage = {
-  slug: 'bitacora',
-  title: 'Bitácora: app con FastAPI y Flutter · Caso de estudio',
-  description: 'Caso de estudio completo: de los requerimientos al despliegue de una app de gestión con FastAPI, MySQL y Flutter, con 117 pruebas y 11 versiones en 5 días.',
-  name: 'Bitácora',
-  summary: 'App de gestión con roles y cinco módulos, hecha con FastAPI, MySQL y Flutter para Android, web y escritorio. Este es el proyecto que uso para mostrar mi proceso de trabajo, etapa por etapa.',
-  tech: ['Python', 'FastAPI', 'MySQL', 'Flutter', 'Railway'],
-  date: 'Oct 2026',
-  services: ['desarrollo-web-fullstack', 'apis-y-backend'],
 };
 
 export const hirePage = {

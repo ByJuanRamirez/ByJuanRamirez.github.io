@@ -1,27 +1,28 @@
 /* ============================================================
    Juan Diego Cabrera Ramírez — landing personal
-   Papel, tinta y un solo color de acento.
+   Fondo frío, tinta azul marino y un solo acento: azul tech.
    ============================================================ */
 
 /* ---------- Tokens ---------- */
 :root {
-  --paper:      #f2efe8;
-  --paper-2:    #e8e4da;
-  --ink:        #161512;
-  --ink-2:      #4b4842;
-  --ink-3:      #858076;
-  --rule:       rgba(22, 21, 18, 0.14);
-  --rule-strong: rgba(22, 21, 18, 0.85);
-  --accent:     #d9431a;
-  --accent-ink: #fffaf3;
+  --paper:      #f5f8fc;
+  --paper-2:    #e8eef7;
+  --ink:        #0b1526;
+  --ink-2:      #3d4b61;
+  --ink-3:      #6f7d93;
+  --rule:       rgba(11, 21, 38, 0.12);
+  --rule-strong: rgba(11, 21, 38, 0.82);
+  --accent:     #1f5eff;
+  --accent-2:   #00b3d6;
+  --accent-ink: #ffffff;
 
-  --ok:         #2c7a4b;
-  --warn:       #a46400;
+  --ok:         #0d8a5f;
+  --warn:       #b26a00;
 
-  --inv-bg:     #161512;
-  --inv-fg:     #f2efe8;
-  --inv-muted:  #9a958a;
-  --inv-rule:   rgba(242, 239, 232, 0.16);
+  --inv-bg:     #07122a;
+  --inv-fg:     #eaf1fc;
+  --inv-muted:  #8d9cb6;
+  --inv-rule:   rgba(234, 241, 252, 0.14);
 
   --font:       'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono:       'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -36,23 +37,24 @@
 }
 
 :root[data-theme="dark"] {
-  --paper:      #121110;
-  --paper-2:    #1c1b19;
-  --ink:        #ece8df;
-  --ink-2:      #b0aba0;
-  --ink-3:      #77736b;
-  --rule:       rgba(236, 232, 223, 0.13);
-  --rule-strong: rgba(236, 232, 223, 0.8);
-  --accent:     #ff6b3d;
-  --accent-ink: #160b06;
+  --paper:      #060b16;
+  --paper-2:    #0d1526;
+  --ink:        #e7eef9;
+  --ink-2:      #a7b4c9;
+  --ink-3:      #6b7a92;
+  --rule:       rgba(231, 238, 249, 0.12);
+  --rule-strong: rgba(231, 238, 249, 0.78);
+  --accent:     #4f8cff;
+  --accent-2:   #22d3ee;
+  --accent-ink: #030814;
 
-  --ok:         #5cc489;
-  --warn:       #e3a33b;
+  --ok:         #34d399;
+  --warn:       #f5b14a;
 
-  --inv-bg:     #ece8df;
-  --inv-fg:     #161512;
-  --inv-muted:  #6b675f;
-  --inv-rule:   rgba(22, 21, 18, 0.16);
+  --inv-bg:     #0b1a3a;
+  --inv-fg:     #e7eef9;
+  --inv-muted:  #8fa2c4;
+  --inv-rule:   rgba(231, 238, 249, 0.14);
 
   color-scheme: dark;
 }
@@ -80,7 +82,7 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Textura de papel sobre toda la página */
+/* Grano muy leve sobre toda la página */
 body::after {
   content: '';
   position: fixed;
@@ -88,10 +90,10 @@ body::after {
   z-index: 100;
   background-image: var(--noise);
   background-size: 200px;
-  opacity: 0.05;
+  opacity: 0.03;
   pointer-events: none;
 }
-[data-theme="dark"] body::after { opacity: 0.07; }
+[data-theme="dark"] body::after { opacity: 0.05; }
 
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -128,15 +130,16 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
   align-items: center;
   gap: 0.55em;
   padding: 0.95em 1.4em;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--accent-ink);
   font-weight: 600;
   font-size: 0.98rem;
   border-radius: 999px;
-  transition: background-color 0.2s ease, transform 0.2s var(--ease);
+  box-shadow: 0 6px 20px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
 }
 .btn svg { transition: transform 0.25s var(--ease); }
-.btn:hover { background: var(--accent); color: var(--accent-ink); }
+.btn:hover { background: var(--ink); color: var(--paper); }
 .btn:hover svg { transform: translate(2px, -2px); }
 .btn:active { transform: scale(0.98); }
 
@@ -285,6 +288,10 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
   font-style: italic;
   font-weight: 500;
   color: var(--accent);
+  background: linear-gradient(100deg, var(--accent) 20%, var(--accent-2));
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
   letter-spacing: -0.04em;
 }
 
@@ -396,16 +403,15 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
   font-size: 0.7rem;
 }
 
-/* Halo difuso detrás del retrato: la luz violeta y azul de la foto
-   se derrama sobre la página */
+/* Halo difuso detrás del retrato: azul y cian de la paleta */
 .hero__glow {
   position: absolute;
   z-index: -1;
   inset: -12% -22% 4% -22%;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 22% 45%, #a43cf2, transparent 52%),
-    radial-gradient(circle at 80% 60%, #2f5bff, transparent 52%);
+    radial-gradient(circle at 22% 45%, var(--accent-2), transparent 52%),
+    radial-gradient(circle at 80% 60%, var(--accent), transparent 52%);
   filter: blur(80px);
   opacity: 0.26;
   pointer-events: none;
@@ -748,7 +754,7 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
   overflow: hidden;
 }
 .search-dialog[open] { display: flex; }
-.search-dialog::backdrop { background: rgba(10, 9, 8, 0.45); backdrop-filter: blur(4px); }
+.search-dialog::backdrop { background: rgba(4, 10, 22, 0.5); backdrop-filter: blur(4px); }
 .search-dialog__form { display: flex; gap: 0.6rem; align-items: center; padding: 0.9rem; border-bottom: 1px solid var(--rule); }
 .search-dialog__close { padding: 0.5em 0.7em; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink-3); font-size: 0.7rem; }
 .search-dialog .search-results { overflow-y: auto; padding: 0.5rem; }
@@ -810,22 +816,22 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
 .faq__a { color: var(--ink-2); max-width: 46rem; padding-bottom: 1.6rem; }
 
 /* ---------- Proceso ---------- */
-/* Fig. 04: tokens del kit anatomy llevados al papel y la tinta del sitio */
+/* Fig. 04: tokens del kit anatomy llevados a la paleta azul del sitio */
 .pf {
-  --anatomy-page: var(--paper); --anatomy-card: #f6f3ec; --anatomy-text: var(--ink-2); --anatomy-strong: var(--ink); --anatomy-muted: var(--ink-3);
-  --anatomy-paper: #f6f3ec; --anatomy-face: #fdfbf6; --anatomy-top: #fdfbf6;
-  --anatomy-shade-0: #dcd8ce; --anatomy-shade-1: #e4e0d7; --anatomy-shade-2: #ebe8df; --anatomy-shade-3: #f2efe7;
-  --anatomy-lit-top: #fffdf8; --anatomy-lit-shade: #efebe2;
-  --anatomy-hi: #26241f; --anatomy-mid: #8b867b; --anatomy-lo: #b6b1a6; --anatomy-faint: #d7d3c9; --anatomy-lit: var(--accent);
-  --anatomy-halo: #8a8576; --anatomy-halo-opacity: .32; --anatomy-dot: #3b3934;
+  --anatomy-page: var(--paper); --anatomy-card: #f1f5fb; --anatomy-text: var(--ink-2); --anatomy-strong: var(--ink); --anatomy-muted: var(--ink-3);
+  --anatomy-paper: #f1f5fb; --anatomy-face: #fbfdff; --anatomy-top: #fbfdff;
+  --anatomy-shade-0: #d3dcea; --anatomy-shade-1: #dce4f0; --anatomy-shade-2: #e5ebf5; --anatomy-shade-3: #edf2f9;
+  --anatomy-lit-top: #ffffff; --anatomy-lit-shade: #e9eff8;
+  --anatomy-hi: #13213a; --anatomy-mid: #7d8aa1; --anatomy-lo: #aab5c7; --anatomy-faint: #ced7e5; --anatomy-lit: var(--accent);
+  --anatomy-halo: #7d8aa1; --anatomy-halo-opacity: .3; --anatomy-dot: #2b3850;
   --anatomy-mono: var(--mono);
 }
 :root[data-theme="dark"] .pf {
-  --anatomy-card: #171614; --anatomy-paper: #171614; --anatomy-face: #1f1e1b; --anatomy-top: #201f1c;
-  --anatomy-shade-0: #121110; --anatomy-shade-1: #151412; --anatomy-shade-2: #181715; --anatomy-shade-3: #1c1a18;
-  --anatomy-lit-top: #2a2825; --anatomy-lit-shade: #211f1c;
-  --anatomy-hi: #d9d4c9; --anatomy-mid: #6e6a61; --anatomy-lo: #423f39; --anatomy-faint: #2c2a26;
-  --anatomy-halo: #050505; --anatomy-halo-opacity: .9; --anatomy-dot: #ece8df;
+  --anatomy-card: #0b1322; --anatomy-paper: #0b1322; --anatomy-face: #121c30; --anatomy-top: #131e33;
+  --anatomy-shade-0: #070d18; --anatomy-shade-1: #09101d; --anatomy-shade-2: #0c1423; --anatomy-shade-3: #0f182a;
+  --anatomy-lit-top: #1b2840; --anatomy-lit-shade: #141f34;
+  --anatomy-hi: #d3deef; --anatomy-mid: #62718b; --anatomy-lo: #34425a; --anatomy-faint: #1f2a3f;
+  --anatomy-halo: #02050b; --anatomy-halo-opacity: .9; --anatomy-dot: #e7eef9;
 }
 .pf .iso-figure { margin: 0; }
 .pf .iso-plate { padding: 48px 20px 52px; background: var(--anatomy-card); box-shadow: 0 0 0 1px var(--rule); }
@@ -877,8 +883,11 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
 .contact {
   margin-top: clamp(5rem, 11vw, 8.5rem);
   padding-top: clamp(4rem, 9vw, 7rem);
-  background: var(--inv-bg);
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 0%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%),
+    var(--inv-bg);
   color: var(--inv-fg);
+  border-top: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 .contact__index { color: var(--inv-muted); }

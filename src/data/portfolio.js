@@ -165,14 +165,14 @@ export const faq = [
 ];
 
 // Proceso de un producto desde cero con un cliente.
-// El ejemplo y sus cifras salen de Bitácora (FastAPI + Flutter, oct 2026).
+// Cada etapa trae un ejemplo con cifras de un proyecto real (anonimizado).
 export const process = [
   {
     step: 'Planear',
     title: 'Plan y requerimientos',
     text: 'Una conversación para aterrizar el problema: quién usa la app, qué puede hacer cada rol y qué significa "terminado".',
-    output: 'Alcance, roles y lista de requerimientos.',
-    example: 'Acceso solo para usuarios que crea un administrador, sin registro público. Cinco módulos: publicadores, grupos, informes mensuales, precursores y visitas de pastoreo.',
+    output: 'Alcance, roles, requerimientos y propuesta con tiempos y costo.',
+    example: 'Una app de gestión interna con acceso solo para usuarios creados por un administrador, sin registro público, y cinco módulos definidos desde la primera reunión.',
     readout: '5 módulos · sin registro público',
   },
   {
@@ -180,8 +180,8 @@ export const process = [
     title: 'Mapeo de datos y flujo',
     text: 'Antes de escribir código dibujamos las pantallas, los datos de cada una y las reglas que los conectan.',
     output: 'Diagrama de flujo y modelo de datos.',
-    example: 'Un diagrama en Excalidraw con 56 piezas: del login al inicio, y de ahí a publicadores, ancianos, precursores y grupos. La ficha del publicador quedó con 14 campos, y las reglas se anotaron ahí mismo («las horas se piden si no es precursor»).',
-    readout: '56 piezas · 14 campos por publicador',
+    example: 'Un diagrama con 56 piezas, del login a cada módulo. La ficha principal quedó con 14 campos y las reglas de negocio anotadas en el mismo diagrama.',
+    readout: '56 piezas · 14 campos por ficha',
   },
   {
     step: 'Diseñar',
@@ -196,7 +196,7 @@ export const process = [
     title: 'Implementación',
     text: 'API, base de datos y app, con pruebas desde el primer día y avances que el cliente puede abrir y tocar.',
     output: 'Código, pruebas y un entorno de prueba en línea.',
-    example: 'API en Python con FastAPI y MySQL, y una app en Flutter que sirve para Android, la web y el escritorio. 19 tablas, 15 grupos de endpoints y 117 pruebas automáticas: 72 del API y 45 de la app.',
+    example: 'Una API con base de datos relacional y una app multiplataforma para Android, web y escritorio. 19 tablas, 15 grupos de endpoints y 117 pruebas automáticas.',
     readout: '19 tablas · 117 pruebas',
   },
   {
@@ -204,7 +204,7 @@ export const process = [
     title: 'Despliegue',
     text: 'Producción desde temprano: el cliente usa la versión real, no capturas de pantalla.',
     output: 'App en producción y documentación de operación.',
-    example: 'El API quedó en Railway 27 minutos después del primer commit. La APK va firmada y se actualiza sola, y el mismo servidor sirve la versión web.',
+    example: 'La API quedó en línea 27 minutos después del primer commit. La app de Android va firmada y se actualiza sola, y el mismo servidor sirve la versión web.',
     readout: 'en línea a los 27 min',
   },
   {
@@ -212,7 +212,7 @@ export const process = [
     title: 'Iterar con el cliente',
     text: 'Cada comentario del cliente entra como una versión nueva, pequeña y publicada el mismo día.',
     output: 'Versiones cortas con notas de lo nuevo.',
-    example: 'De v0.1.1 a v0.1.11 en 5 días. En el camino el cliente pidió áreas que no estaban en el plan, Personal y Cocina, y entraron como versiones nuevas.',
+    example: 'De v0.1.1 a v0.1.11 en 5 días. En el camino el cliente pidió dos áreas que no estaban en el plan y entraron como versiones nuevas.',
     readout: '11 versiones en 5 días',
   },
 ];

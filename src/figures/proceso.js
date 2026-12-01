@@ -98,7 +98,7 @@ function base() {
   const label = { x: -212, y: -36, w: 40, d: 14, r: 1.2 };
   out.push(S(k.slabOf(label, 0, 0.8, P, 4), { tone: 'lo', crease: 'none' }));
   out.push(L(k.planOutline(k.insetPlan(label, 1.6), 0.8, P, 4), { tone: 'faint' }));
-  out.push(k.faceTextSvg(k.topMatrix([label.x + 4, label.y + 6.4], 0.8, P, 'x'), 'BITÁCORA', { size: 3, tone: 'lo' }));
+  out.push(k.faceTextSvg(k.topMatrix([label.x + 4, label.y + 6.4], 0.8, P, 'x'), 'PROCESO', { size: 3, tone: 'lo' }));
   out.push(L(k.lineOnTop([label.x + 4, label.y + 9.6], [label.x + 26, label.y + 9.6], 0.8, P), { tone: 'lo', free: true }));
   out.push(L(k.lineOnTop([label.x + 4, label.y + 11.4], [label.x + 18, label.y + 11.4], 0.8, P), { tone: 'lo', free: true }));
   out.push(D([at([label.x + label.w - 3, label.y + 3, 0.8]), at([label.x + label.w - 3, label.y + label.d - 3, 0.8])], { size: 0.4 }));

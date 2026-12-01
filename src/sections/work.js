@@ -35,7 +35,6 @@ export function workHTML() {
     <section class="section wrap" id="proyectos">
       ${sectionHead('02', 'Proyectos', 'Trabajo reciente.', 'Una selección de proyectos que he construido y mantengo.')}
       <ol class="projects">${rows}</ol>
-      <p class="section-more"><a class="link-under" href="/proyectos/bitacora/">Caso completo: Bitácora, de los requerimientos al despliegue</a></p>
     </section>
   `;
 }

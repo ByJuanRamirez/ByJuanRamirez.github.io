@@ -19,7 +19,7 @@ export function contactHTML() {
         </a>
 
         <div class="contact__bottom reveal">
-          <p class="contact__note">Escríbeme por LinkedIn. Si me cuentas qué quieres construir, para cuándo y con qué presupuesto, puedo darte una propuesta concreta.</p>
+          <p class="contact__note">Escríbeme por LinkedIn con qué quieres construir, para cuándo y con qué presupuesto. Te respondo con una propuesta concreta: alcance, tiempos y costo, sin compromiso.</p>
         </div>
       </div>
 
