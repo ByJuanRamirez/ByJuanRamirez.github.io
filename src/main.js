@@ -1,5 +1,4 @@
 import './style.css';
-import './iso/iso.css';
 import { renderApp } from './app.js';
 import { mountProcess } from './sections/process.js';
 import { mountSearch } from './search.js';
