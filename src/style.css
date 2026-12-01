@@ -602,6 +602,10 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
 .badge--live  { color: var(--ok); }
 .badge--maint { color: var(--warn); }
 .badge--wip   { color: var(--ink-3); }
+.badge--oss   { color: var(--accent); }
+.badge--done  { color: var(--ink-2); }
+.page-nda { margin-top: 2rem; color: var(--ink-3); font-size: 0.7rem; }
+.project__nda { margin-top: 0.9rem; color: var(--ink-3); font-size: 0.66rem; }
 
 /* ---------- Stack ---------- */
 .stack {
@@ -997,6 +1001,31 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
 .contact__link:hover .contact__link-icon,
 .contact__link:hover .contact__link-arrow { color: var(--accent); }
 .contact__link:hover .contact__link-arrow { transform: translate(4px, -4px); }
+
+.contact__alt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  color: var(--inv-muted);
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+.contact__alt svg { width: 1.05em; height: 1.05em; }
+.contact__alt:hover { color: var(--inv-fg); }
+
+.contact__steps-title { color: var(--inv-muted); font-size: 0.72rem; margin-bottom: 1.25rem; }
+.contact__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.contact__steps li { border-top: 1px solid var(--inv-rule); padding-top: 1rem; }
+.contact__steps span { color: var(--accent); font-size: 0.72rem; }
+.contact__steps p { margin-top: 0.6rem; color: var(--inv-muted); font-size: 0.95rem; line-height: 1.5; }
+.contact__steps strong { color: var(--inv-fg); font-weight: 600; }
+@media (max-width: 860px) { .contact__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .contact__steps { grid-template-columns: minmax(0, 1fr); } }
 
 .contact__bottom {
   margin-top: clamp(3rem, 7vw, 5rem);

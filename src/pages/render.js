@@ -1,7 +1,7 @@
 // Páginas internas: servicios, proyectos, contratación, buscador e índices.
 // Devuelve, para cada página, su marcado y sus metadatos SEO.
 // No depende del navegador: se usa al compilar (vite.config.js).
-import { profile, site, experience, process, services } from '../data/portfolio.js';
+import { profile, site, experience, process, services, skills } from '../data/portfolio.js';
 import { servicePages, projectPages, hirePage } from '../data/pages.js';
 import { serviceNav } from '../data/service-nav.js';
 
@@ -181,6 +181,8 @@ function projectPage(p) {
     block('Ficha', null, `${defList(facts)}${links ? `<p class="page-links">${links}</p>` : ''}`),
     block('El reto', 'Qué había que resolver.', `<p class="page-prose">${p.problem}</p>`),
     block('La solución', 'Cómo lo construí.', `<p class="page-prose">${p.solution}</p>`),
+    p.result ? block('El resultado', 'Qué cambió.', `<p class="page-prose">${p.result}</p>`) : '',
+    p.confidential ? `<p class="wrap page-nda mono">Proyecto bajo confidencialidad: sin nombres, clientes, enlaces ni código.</p>` : '',
     svc.length ? block('Servicios', 'Si necesitas algo parecido.', cardList(svc.map(serviceCard))) : '',
     block('Más proyectos', 'Otros casos.', cardList(projects.filter((o) => o.slug !== p.slug).map(projectCard))),
   ].join('');
@@ -188,7 +190,7 @@ function projectPage(p) {
   return {
     path, type: 'Proyecto', title: p.title, description: p.description, h1: p.name,
     keywords: p.tech || [],
-    text: [p.summary, p.problem, p.solution].filter(Boolean).join(' '),
+    text: [p.summary, p.problem, p.solution, p.result].filter(Boolean).join(' '),
     html: shell(body),
     jsonLd: [
       {
@@ -255,7 +257,7 @@ function projectsIndex() {
   ].join('');
   return {
     path, type: 'Página', title: 'Proyectos y casos de estudio · Juan Diego Cabrera',
-    description: 'Casos de estudio de un desarrollador freelance de IA: agente en Telegram, bot con la API de Claude, API REST con JWT y sistema de gestión interna.',
+    description: 'Casos de estudio de un desarrollador freelance de IA: un ERP en producción, agentes de IA en Telegram, un plugin de Claude Code y automatizaciones con Python.',
     h1: 'Proyectos', keywords: ['proyectos', 'casos de estudio', 'portafolio'], text: projects.map((p) => p.name).join(' '),
     html: shell(body),
     jsonLd: [
@@ -301,7 +303,7 @@ export function homeSearchEntries(faq) {
   return [
     { path: '/', type: 'Inicio', title: `${profile.name} — ${profile.role}`, text: site.description, keywords: services.map((s) => s.title) },
     ...faq.map((f) => ({ path: '/#preguntas', type: 'Pregunta', title: f.q, text: f.a, keywords: [] })),
-    { path: '/#stack', type: 'Sección', title: 'Stack: herramientas que uso a diario', text: 'JavaScript TypeScript React Astro Node.js Express PostgreSQL Docker Linux Railway GitHub Actions Claude API Google AI Studio OpenClaw Telegram', keywords: [] },
+    { path: '/#stack', type: 'Sección', title: 'Stack: herramientas que uso a diario', text: skills.map((s) => s.name).join(' '), keywords: [] },
     { path: '/#proceso', type: 'Sección', title: 'Proceso: cómo trabajamos juntos', text: process.map((p) => `${p.title} ${p.text}`).join(' '), keywords: [] },
   ];
 }

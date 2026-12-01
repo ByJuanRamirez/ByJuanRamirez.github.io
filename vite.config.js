@@ -35,6 +35,7 @@ function jsonLd({ site, profile, services, skills, faq }) {
       ...skills.map((s) => s.name),
     ],
     knowsLanguage: ['es'],
+    email: profile.email ? `mailto:${profile.email}` : undefined,
     sameAs: [profile.linkedin, site.github].filter(Boolean),
   };
 

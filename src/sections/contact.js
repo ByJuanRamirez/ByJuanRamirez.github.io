@@ -12,14 +12,23 @@ export function contactHTML() {
         <p class="mono contact__index"><span>06</span> Contacto</p>
         <h2 class="contact__title split reveal" id="contact-title" aria-label="¿Tienes algo en mente? Hablemos.">${splitWords('¿Tienes algo en mente?\n*Hablemos.*')}</h2>
 
-        <a href="${profile.linkedin}" target="_blank" rel="noopener" class="contact__link reveal">
-          <span class="contact__link-icon">${ICONS.linkedin}</span>
-          <span class="contact__link-text">${handle.replace('/in/', '/in/<wbr>')}</span>
+        <a href="mailto:${profile.email}?subject=${encodeURIComponent('Proyecto: ')}" class="contact__link reveal">
+          <span class="contact__link-icon">${ICONS.mail}</span>
+          <span class="contact__link-text">${profile.email.replace('@', '<wbr>@')}</span>
           <span class="contact__link-arrow">${ICONS.arrow}</span>
+        </a>
+        <a href="${profile.linkedin}" target="_blank" rel="noopener" class="contact__alt reveal">
+          ${ICONS.linkedin}<span>o por LinkedIn: ${handle}</span>
         </a>
 
         <div class="contact__bottom reveal">
-          <p class="contact__note">Escríbeme por LinkedIn con qué quieres construir, para cuándo y con qué presupuesto. Te respondo con una propuesta concreta: alcance, tiempos y costo, sin compromiso.</p>
+          <p class="contact__steps-title mono">Qué pasa cuando me escribes</p>
+          <ol class="contact__steps">
+            <li><span class="mono">01</span><p><strong>Me cuentas el proyecto.</strong> Qué quieres construir, para cuándo y con qué presupuesto. Si hay algo que ya existe, el enlace o una captura ayudan.</p></li>
+            <li><span class="mono">02</span><p><strong>Lo aterrizamos.</strong> Te respondo con preguntas concretas o te propongo una llamada corta para entender quién lo va a usar.</p></li>
+            <li><span class="mono">03</span><p><strong>Recibes una propuesta.</strong> Alcance, entregables, tiempos y costo por escrito, con lo que queda dentro y lo que queda fuera. Sin compromiso.</p></li>
+            <li><span class="mono">04</span><p><strong>Empezamos en línea.</strong> Publico una primera versión lo antes posible para que pruebes el producto real, no capturas.</p></li>
+          </ol>
         </div>
       </div>
 

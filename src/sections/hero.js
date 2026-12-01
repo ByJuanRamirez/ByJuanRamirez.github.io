@@ -1,16 +1,15 @@
-import { profile, hero, experience, skills } from '../data/portfolio.js';
+import { profile, hero } from '../data/portfolio.js';
 import { ICONS } from '../icons.js';
 import { splitWords } from '../text.js';
 
 const BADGE_TEXT = 'Disponible · Freelance IA · Colombia · ';
 
 export function heroHTML() {
-  const shipped = experience.filter(p => p.status !== 'En desarrollo').length;
-
+  // Cifras verificables del ERP en producción (ver experience y process)
   const facts = [
-    { value: profile.yearsExperience, label: 'años escribiendo software' },
-    { value: String(shipped).padStart(2, '0'), label: 'proyectos en producción' },
-    { value: String(skills.length), label: 'herramientas en mi stack' },
+    { value: '1880+', label: 'commits en un ERP en producción, en 13 meses' },
+    { value: '327', label: 'endpoints de API que diseñé y mantengo' },
+    { value: '1000+', label: 'archivos de pruebas automáticas' },
     { value: profile.timezone, label: `${profile.location}, horario compatible con EE. UU.` },
   ];
 

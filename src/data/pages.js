@@ -37,7 +37,7 @@ export const servicePages = [
       'Un agente que prepara reportes a partir de datos que hoy se copian a mano.',
     ],
     tech: ['JavaScript', 'Node.js', 'OpenClaw', 'Claude API', 'Google AI Studio', 'Telegram Bot API', 'Docker'],
-    projects: ['agente-telegram', 'bot-claude'],
+    projects: ['viernes-agente-telegram', 'asistente-requerimientos-claude'],
     faq: [
       ['¿En qué se diferencia un agente de IA de un chatbot?', 'Un chatbot conversa; un agente además ejecuta acciones con herramientas reales (consultar datos, llamar APIs, registrar información) y decide por su cuenta qué paso dar.'],
       ['¿Qué modelo de IA usas?', 'He trabajado con modelos de Claude y de Google AI Studio. Elijo según la tarea: calidad de razonamiento, costo por uso y velocidad de respuesta.'],
@@ -74,8 +74,8 @@ export const servicePages = [
       'Un asistente para tu equipo que responde sobre procesos internos.',
       'Notificaciones y recordatorios con respuestas en lenguaje natural.',
     ],
-    tech: ['Node.js', 'Telegram Bot API', 'Claude API', 'Google AI Studio', 'PostgreSQL', 'Docker'],
-    projects: ['agente-telegram', 'bot-claude'],
+    tech: ['Node.js', 'Telegram Bot API', 'Claude API', 'Google AI Studio', 'MySQL', 'Docker'],
+    projects: ['viernes-agente-telegram', 'reportes-de-obra-telegram'],
     faq: [
       ['¿El chatbot puede responder con la información de mi empresa?', 'Sí. Le doy acceso a tus documentos o a tu base de datos y le indico que responda solo con esa información, para reducir respuestas inventadas.'],
       ['¿Funciona en Telegram?', 'Sí, he construido agentes que operan desde Telegram con la API oficial de bots. También puedo ponerlo como chat dentro de tu sitio web.'],
@@ -113,7 +113,7 @@ export const servicePages = [
       'Revisión automática de formularios o documentos antes de guardarlos.',
     ],
     tech: ['Claude API', 'Google AI Studio', 'Node.js', 'Express', 'JavaScript', 'React', 'JWT'],
-    projects: ['bot-claude', 'api-rest-jwt'],
+    projects: ['tcia-animaciones-con-claude', 'asistente-requerimientos-claude'],
     faq: [
       ['¿Tengo que cambiar mi stack para usar IA?', 'No. Agrego la integración como un servicio en tu backend actual y la conecto con tu frontend.'],
       ['¿Mis datos quedan expuestos?', 'Las claves de la API quedan en el servidor, nunca en el navegador, y solo se envía al modelo la información necesaria para cada tarea.'],
@@ -150,8 +150,8 @@ export const servicePages = [
       'Consolidar información de varias fuentes en un reporte.',
       'Revisar y etiquetar documentos o solicitudes automáticamente.',
     ],
-    tech: ['Node.js', 'Claude API', 'Google AI Studio', 'Docker', 'Linux / Bash', 'PostgreSQL'],
-    projects: ['bot-claude', 'agente-telegram'],
+    tech: ['Node.js', 'Claude API', 'Google AI Studio', 'Docker', 'Linux / Bash', 'MySQL'],
+    projects: ['reportes-de-obra-telegram', 'generador-informes-red-electrica'],
     faq: [
       ['¿Toda automatización necesita IA?', 'No. Uso IA solo en los pasos que requieren entender texto; el resto se resuelve con código tradicional, que es más barato y predecible.'],
       ['¿Dónde corre la automatización?', 'En un contenedor Docker sobre un servidor Linux o en Railway, según lo que prefieras mantener.'],
@@ -163,7 +163,7 @@ export const servicePages = [
     nav: 'Desarrollo web fullstack',
     title: 'Desarrollador web fullstack freelance · JavaScript y React',
     description:
-      'Desarrollador fullstack freelance en Colombia: aplicaciones web y MVP con JavaScript, React, Node.js y PostgreSQL, desde el diseño hasta el despliegue.',
+      'Desarrollador fullstack freelance en Colombia: aplicaciones web y MVP con JavaScript, React, Node.js y MySQL, desde el diseño hasta el despliegue.',
     h1: 'Desarrollo web *fullstack* de la idea a producción.',
     lead:
       'Aplicaciones web completas hechas por una sola persona responsable: interfaz, API, base de datos e infraestructura. Ideal para un MVP o para un sistema interno que tiene que funcionar desde el primer día.',
@@ -178,7 +178,7 @@ export const servicePages = [
     includes: [
       ['Interfaces', 'Frontends rápidos y accesibles con JavaScript, React o Astro, y CSS escrito a mano.'],
       ['Backend y APIs', 'Servicios REST en Node.js y Express con autenticación y validación.'],
-      ['Base de datos', 'Modelado en PostgreSQL pensado para crecer sin reescribirse.'],
+      ['Base de datos', 'Modelado en MySQL pensado para crecer sin reescribirse.'],
       ['Despliegue', 'Docker, Railway, servidores Linux y GitHub Actions para publicar en cada cambio.'],
       ['Iteración', 'Versiones pequeñas y frecuentes con notas de lo que cambió.'],
     ],
@@ -188,8 +188,8 @@ export const servicePages = [
       'Una aplicación web con funciones de IA integradas desde el diseño.',
       'Sitios y portafolios rápidos, accesibles y optimizados para buscadores.',
     ],
-    tech: ['JavaScript', 'TypeScript', 'React', 'Astro', 'Node.js', 'Express', 'PostgreSQL', 'Docker', 'GitHub Actions'],
-    projects: ['sistema-gestion-interna'],
+    tech: ['JavaScript', 'TypeScript', 'React', 'Astro', 'Node.js', 'Express', 'MySQL', 'Docker', 'GitHub Actions'],
+    projects: ['erp-sector-energetico', 'generador-informes-red-electrica'],
     faq: [
       ['¿Haces el diseño o solo programas?', 'Hago ambos: maquetas para teléfono y escritorio, y después la implementación completa.'],
       ['¿Puedo ver avances durante el proyecto?', 'Sí. Publico versiones en línea desde temprano para que pruebes el producto real, no capturas de pantalla.'],
@@ -201,13 +201,13 @@ export const servicePages = [
     nav: 'APIs y backend',
     title: 'Desarrollo de APIs REST y backend con Node.js · Freelance',
     description:
-      'Desarrollador backend freelance: APIs REST en Node.js y Express con JWT, rate limiting, validación, PostgreSQL y despliegue con Docker o Railway.',
+      'Desarrollador backend freelance: APIs REST en Node.js y Express con JWT, rate limiting, validación, MySQL y despliegue con Docker o Railway.',
     h1: 'APIs y *backend* con Node.js.',
     lead:
       'El backend es lo que no se ve y lo que más se nota cuando falla. Construyo APIs seguras, documentadas y listas para producción, con datos bien modelados desde el principio.',
     keywords: [
       'desarrollador backend freelance', 'desarrollo de API REST', 'API con Node.js', 'desarrollador Node.js freelance',
-      'Express JWT', 'backend para app móvil', 'PostgreSQL',
+      'Express JWT', 'backend para app móvil', 'MySQL',
     ],
     intro: [
       'Una API de producción necesita más que rutas que respondan: autenticación, validación de entrada, límites de peticiones, manejo de errores, documentación y un despliegue estable.',
@@ -216,7 +216,7 @@ export const servicePages = [
     includes: [
       ['Diseño de la API', 'Recursos, endpoints y contratos claros antes de escribir código.'],
       ['Seguridad', 'Autenticación con JWT, validación de entrada y rate limiting.'],
-      ['Base de datos', 'Esquemas SQL en PostgreSQL con migraciones.'],
+      ['Base de datos', 'Esquemas SQL en MySQL con migraciones.'],
       ['Documentación', 'Documentación integrada para quien consuma la API.'],
       ['Despliegue', 'Contenedores Docker y Railway o servidores Linux.'],
     ],
@@ -226,8 +226,8 @@ export const servicePages = [
       'Un servicio que expone funciones de IA a otras aplicaciones.',
       'La migración de un backend frágil a uno mantenible.',
     ],
-    tech: ['Node.js', 'Express', 'PostgreSQL', 'REST / JWT', 'Docker', 'Railway'],
-    projects: ['api-rest-jwt', 'sistema-gestion-interna'],
+    tech: ['Node.js', 'Express', 'MySQL', 'REST / JWT', 'Docker', 'Railway'],
+    projects: ['erp-sector-energetico', 'reportes-de-obra-telegram'],
     faq: [
       ['¿La API queda documentada?', 'Sí, con documentación integrada para que otros desarrolladores la usen.'],
       ['¿Dónde se despliega?', 'En Railway o en un servidor Linux con Docker, según tus necesidades y presupuesto.'],
@@ -238,33 +238,61 @@ export const servicePages = [
 
 // Detalle de los proyectos: se combina con "experience" de portfolio.js por "slug".
 export const projectPages = {
-  'agente-telegram': {
-    title: 'Agente de IA autogestionado en Telegram · Caso de estudio',
-    description: 'Caso de estudio: agente de IA que opera solo desde Telegram, construido en JavaScript sobre OpenClaw con modelos de Google AI Studio.',
-    problem: 'Que un agente pudiera recibir mensajes y ejecutar tareas por su cuenta, sin que una persona tuviera que intervenir en cada paso.',
-    solution: 'Un agente en JavaScript sobre OpenClaw que usa Telegram como canal de conversación: recibe mensajes, decide qué hacer con un modelo de Google AI Studio y ejecuta la tarea.',
+  'erp-sector-energetico': {
+    title: 'ERP a medida para el sector energético · Caso de estudio',
+    description: 'Caso de estudio: ERP en producción con 10 módulos, 327 endpoints y más de 1.000 archivos de pruebas, construido con Astro, React, Node.js, Express y MySQL.',
+    problem: 'La empresa llevaba proveedores, materiales, presupuestos, proyectos, operaciones y cartera en herramientas separadas y hojas de cálculo. Cada área tenía su versión de los datos y armar una oferta para un cliente tomaba trabajo manual.',
+    solution: 'Un panel en Astro con islas de React y una API REST en Node 24, Express 5 y MySQL, con roles por área, reportes PDF, mapas para visitas, notificaciones push, tareas programadas y un bot de Telegram para el planner de operaciones. Todo sigue un canon de arquitectura escrito y está cubierto por pruebas automáticas.',
+    result: 'Diez módulos en producción que la empresa usa a diario, más una oferta web que el cliente final abre desde un enlace. Más de 1.880 commits en 13 meses, publicados por versiones sin detener la operación.',
+    services: ['desarrollo-web-fullstack', 'apis-y-backend'],
+  },
+  'viernes-agente-telegram': {
+    title: 'Viernes: agente de IA en Telegram que se programa a sí mismo · Código abierto',
+    description: 'Caso de estudio: asistente de Telegram que escribe y activa sus propias herramientas en caliente, con Gemini, OpenClaw, Drive, Calendar y Notion. Código abierto.',
+    problem: 'Un asistente útil necesita conectarse a muchas herramientas distintas, y programar cada integración a mano no escala. Al mismo tiempo, un agente que toca código y APIs tiene que pedir permiso antes de hacer algo delicado.',
+    solution: 'Un agente en Node.js que planea, usa herramientas y observa el resultado en un ciclo. Cuando le falta una capacidad, investiga la API, escribe la herramienta, la carga sin reiniciar y la usa. Tiene modos de permiso (apagado, con confirmación por botones o automático), un panel en React para decidir quién puede usarlo y memoria que se resume sola para no crecer sin límite.',
+    result: 'Un asistente que maneja agenda, archivos, Notion y flujos de n8n desde el chat. El código es abierto: cualquiera puede clonarlo y correrlo con sus propias claves.',
     services: ['agentes-de-ia', 'chatbots-con-ia', 'automatizacion-con-ia'],
   },
-  'bot-claude': {
-    title: 'Bot de automatización con la API de Claude · Caso de estudio',
-    description: 'Caso de estudio: servicio en Node.js que usa la API de Claude para procesar texto, responder con contexto y ejecutar flujos condicionales, en Docker.',
-    problem: 'Procesar texto de forma automática, generar respuestas que tuvieran en cuenta el contexto y decidir qué flujo ejecutar en cada caso.',
-    solution: 'Un servicio en Node.js que llama a la API de Claude y ejecuta flujos condicionales según la respuesta. Corre dentro de Docker en un servidor Linux.',
-    services: ['integracion-de-ia', 'automatizacion-con-ia', 'chatbots-con-ia'],
+  'tcia-animaciones-con-claude': {
+    title: 'TCIA: plugin de Claude Code para animaciones interactivas · Código abierto',
+    description: 'Caso de estudio: plugin de Claude Code que convierte una historia en una animación 2D interactiva en un solo HTML, con guion JSON validado y motor propio.',
+    problem: 'Pedirle a un modelo que dibuje una animación completa da resultados inconsistentes: cada vez cambian el estilo, los personajes y la lógica de las decisiones.',
+    solution: 'Separar lo creativo de lo mecánico: Claude escribe solo un guion corto en JSON, un validador incluido lo revisa y un motor fijo lo dibuja con un estilo lowpoly constante. El resultado es un único archivo HTML que funciona sin conexión.',
+    result: 'Historias de varias escenas con decisiones y varios finales, en español, inglés y portugués, instalables como plugin en Claude Code con un comando. Código abierto con licencia MIT.',
+    services: ['integracion-de-ia', 'agentes-de-ia'],
   },
-  'api-rest-jwt': {
-    title: 'API REST con JWT y rate limiting en Node.js · Caso de estudio',
-    description: 'Caso de estudio: API de producción en Node.js y Express con JWT, límites de peticiones, validación de entrada y documentación, desplegada en Railway.',
-    problem: 'Una API pública necesitaba autenticación, protección contra abuso y documentación para quien la consumiera.',
-    solution: 'Una API en Node.js y Express con tokens JWT, rate limiting, validación de entrada y documentación integrada, operando en Railway.',
-    services: ['apis-y-backend', 'integracion-de-ia'],
+  'reportes-de-obra-telegram': {
+    title: 'Reportes de obra por Telegram con Google Drive · Caso de estudio',
+    description: 'Caso de estudio: bot de Telegram que registra reportes fotográficos de obra, los archiva en Google Drive y publica un enlace con el avance por fechas.',
+    problem: 'Los avances de obra llegaban como fotos sueltas por chat. Nadie sabía dónde quedaban y el cliente tenía que pedirlas una por una.',
+    solution: 'Un bot de Telegram y una API en Express: la cuadrilla manda la foto, la API registra el reporte, la archiva en Google Drive en una carpeta por obra y por mes, y responde con el enlace público del avance.',
+    result: 'Cada obra tiene una página que el cliente abre cuando quiere y donde ve el trabajo contado por fechas, sin pedirle nada a nadie.',
+    services: ['automatizacion-con-ia', 'chatbots-con-ia', 'apis-y-backend'],
   },
-  'sistema-gestion-interna': {
-    title: 'Sistema de gestión interna en Node.js · Caso de estudio',
-    description: 'Caso de estudio: aplicación web de gestión de recursos internos con autenticación, panel de administración y CRUD completo, desplegada con Docker.',
-    problem: 'Gestionar recursos internos en un solo lugar, con acceso seguro y un panel de administración.',
-    solution: 'Una aplicación web en Node.js, Express y PostgreSQL con autenticación segura, panel de administración y CRUD completo, desplegada con Docker.',
-    services: ['desarrollo-web-fullstack', 'apis-y-backend'],
+  'generador-informes-red-electrica': {
+    title: 'Generador de informes técnicos de calidad de red en Python · Caso de estudio',
+    description: 'Caso de estudio: herramienta en Python que convierte mediciones de un analizador de red en un informe técnico PDF, en el navegador o en servidor.',
+    problem: 'Cada informe de calidad de red se armaba a mano a partir de un Excel con miles de mediciones: lento y propenso a errores.',
+    solution: 'Un generador en Python que lee el Excel del analizador, calcula los indicadores y arma el PDF con gráficas. Tiene dos formas de correr con el mismo código: en el navegador con Pyodide, sin que los datos salgan del equipo, o en servidor detrás del inicio de sesión del ERP.',
+    result: 'El equipo de ingeniería genera el informe con el mismo formato siempre, desde el mismo panel donde trabaja.',
+    services: ['automatizacion-con-ia', 'desarrollo-web-fullstack'],
+  },
+  'asistente-requerimientos-claude': {
+    title: 'Asistente de requerimientos con Claude y GitHub · Caso de estudio',
+    description: 'Caso de estudio: bot de Telegram con Claude que convierte conversaciones en issues de GitHub priorizados, leyendo el código en solo lectura.',
+    problem: 'Los requerimientos llegaban como mensajes sueltos, sin contexto ni prioridad, y se perdían antes de llegar al código.',
+    solution: 'Un agente en Telegram sobre OpenClaw que usa Claude Code: pregunta el porqué y a quién afecta, revisa el código en solo lectura para ubicar el punto de partida y redacta el requerimiento. Al aprobarlo con un botón, crea el issue en GitHub con tipo, prioridad y repositorio.',
+    result: 'Cada pedido queda como un issue claro y priorizado, listo para trabajar, en vez de un mensaje perdido en un chat.',
+    services: ['agentes-de-ia', 'integracion-de-ia'],
+  },
+  'quickmin-vscode': {
+    title: 'Quickmin: extensión de VS Code para minificar · Código abierto',
+    description: 'Extensión de VS Code que minifica HTML y JavaScript moderno con un comando. Código abierto.',
+    problem: 'Minificar un archivo suelto obligaba a instalar y configurar una herramienta de build.',
+    solution: 'Un comando dentro de VS Code que detecta si el archivo es HTML o JavaScript, lo minifica con la especificación actual y quita los console.log, salvo que el archivo pida conservarlos con un comentario.',
+    result: 'Minificado en un paso, sin salir del editor. Código abierto con licencia MIT.',
+    services: ['desarrollo-web-fullstack'],
   },
 };
 
