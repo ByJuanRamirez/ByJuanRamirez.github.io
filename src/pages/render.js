@@ -257,7 +257,7 @@ function projectsIndex() {
   ].join('');
   return {
     path, type: 'Página', title: 'Proyectos y casos de estudio · Juan Diego Cabrera',
-    description: 'Casos de estudio de un desarrollador freelance de IA: un ERP en producción, agentes de IA en Telegram, un plugin de Claude Code y automatizaciones con Python.',
+    description: 'Casos de estudio de un desarrollador freelance de IA: un ERP en producción, agentes de IA en Telegram, un plugin de Claude Code y automatizaciones con Telegram.',
     h1: 'Proyectos', keywords: ['proyectos', 'casos de estudio', 'portafolio'], text: projects.map((p) => p.name).join(' '),
     html: shell(body),
     jsonLd: [
