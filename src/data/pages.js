@@ -9,9 +9,9 @@ export const servicePages = [
   {
     slug: 'agentes-de-ia',
     nav: 'Agentes de IA',
-    title: 'Desarrollo de agentes de IA a medida · Desarrollador freelance',
+    title: 'Desarrollo de agentes de IA a medida · Freelance',
     description:
-      'Desarrollador freelance de agentes de IA: agentes autónomos que reciben mensajes, deciden y ejecutan tareas solos, con Claude o Gemini, desplegados en tu servidor.',
+      'Desarrollo freelance de agentes de IA autónomos que reciben mensajes, deciden y ejecutan tareas solos, con Claude o Gemini, desplegados en tu servidor.',
     h1: 'Desarrollo de *agentes de IA* a medida.',
     lead:
       'Construyo agentes de inteligencia artificial que trabajan por su cuenta: reciben una petición, deciden qué hacer, usan herramientas y te devuelven el resultado. No es un prototipo en un notebook, es un servicio que corre en producción.',
@@ -247,15 +247,15 @@ export const projectPages = {
     services: ['desarrollo-web-fullstack', 'apis-y-backend'],
   },
   'viernes-agente-telegram': {
-    title: 'Viernes: agente de IA en Telegram que se programa a sí mismo · Código abierto',
-    description: 'Caso de estudio: asistente de Telegram que escribe y activa sus propias herramientas en caliente, con Gemini, OpenClaw, Drive, Calendar y Notion. Código abierto.',
+    title: 'Viernes: agente de IA en Telegram que se autoprograma',
+    description: 'Asistente de Telegram de código abierto que escribe y activa sus propias herramientas en caliente, con Gemini, OpenClaw, Drive, Calendar y Notion.',
     problem: 'Un asistente útil necesita conectarse a muchas herramientas distintas, y programar cada integración a mano no escala. Al mismo tiempo, un agente que toca código y APIs tiene que pedir permiso antes de hacer algo delicado.',
     solution: 'Un agente en Node.js que planea, usa herramientas y observa el resultado en un ciclo. Cuando le falta una capacidad, investiga la API, escribe la herramienta, la carga sin reiniciar y la usa. Tiene modos de permiso (apagado, con confirmación por botones o automático), un panel en React para decidir quién puede usarlo y memoria que se resume sola para no crecer sin límite.',
     result: 'Un asistente que maneja agenda, archivos, Notion y flujos de n8n desde el chat. El código es abierto: cualquiera puede clonarlo y correrlo con sus propias claves.',
     services: ['agentes-de-ia', 'chatbots-con-ia', 'automatizacion-con-ia'],
   },
   'tcia-animaciones-con-claude': {
-    title: 'TCIA: plugin de Claude Code para animaciones interactivas · Código abierto',
+    title: 'TCIA: animaciones interactivas con Claude Code',
     description: 'Caso de estudio: plugin de Claude Code que convierte una historia en una animación 2D interactiva en un solo HTML, con guion JSON validado y motor propio.',
     problem: 'Pedirle a un modelo que dibuje una animación completa da resultados inconsistentes: cada vez cambian el estilo, los personajes y la lógica de las decisiones.',
     solution: 'Separar lo creativo de lo mecánico: Claude escribe solo un guion corto en JSON, un validador incluido lo revisa y un motor fijo lo dibuja con un estilo lowpoly constante. El resultado es un único archivo HTML que funciona sin conexión.',
@@ -263,7 +263,7 @@ export const projectPages = {
     services: ['integracion-de-ia', 'agentes-de-ia'],
   },
   'reportes-de-obra-telegram': {
-    title: 'Reportes de obra por Telegram con Google Drive · Caso de estudio',
+    title: 'Bot de reportes de obra por Telegram · Caso de estudio',
     description: 'Caso de estudio: bot de Telegram que registra reportes fotográficos de obra, los archiva en Google Drive y publica un enlace con el avance por fechas.',
     problem: 'Los avances de obra llegaban como fotos sueltas por chat. Nadie sabía dónde quedaban y el cliente tenía que pedirlas una por una.',
     solution: 'Un bot de Telegram y una API en Express: la cuadrilla manda la foto, la API registra el reporte, la archiva en Google Drive en una carpeta por obra y por mes, y responde con el enlace público del avance.',
@@ -271,7 +271,7 @@ export const projectPages = {
     services: ['automatizacion-con-ia', 'chatbots-con-ia', 'apis-y-backend'],
   },
   'asistente-requerimientos-claude': {
-    title: 'Asistente de requerimientos con Claude y GitHub · Caso de estudio',
+    title: 'Asistente de requerimientos con Claude · Caso de estudio',
     description: 'Caso de estudio: bot de Telegram con Claude que convierte conversaciones en issues de GitHub priorizados, leyendo el código en solo lectura.',
     problem: 'Los requerimientos llegaban como mensajes sueltos, sin contexto ni prioridad, y se perdían antes de llegar al código.',
     solution: 'Un agente en Telegram sobre OpenClaw que usa Claude Code: pregunta el porqué y a quién afecta, revisa el código en solo lectura para ubicar el punto de partida y redacta el requerimiento. Al aprobarlo con un botón, crea el issue en GitHub con tipo, prioridad y repositorio.',
@@ -279,7 +279,7 @@ export const projectPages = {
     services: ['agentes-de-ia', 'integracion-de-ia'],
   },
   'quickmin-vscode': {
-    title: 'Quickmin: extensión de VS Code para minificar · Código abierto',
+    title: 'Quickmin: extensión de VS Code para minificar',
     description: 'Extensión de VS Code que minifica HTML y JavaScript moderno con un comando. Código abierto.',
     problem: 'Minificar un archivo suelto obligaba a instalar y configurar una herramienta de build.',
     solution: 'Un comando dentro de VS Code que detecta si el archivo es HTML o JavaScript, lo minifica con la especificación actual y quita los console.log, salvo que el archivo pida conservarlos con un comentario.',
@@ -292,7 +292,7 @@ export const hirePage = {
   slug: 'contratar-desarrollador-freelance-ia',
   title: 'Contratar un desarrollador freelance de IA en Colombia',
   description:
-    'Cómo trabajar con un desarrollador freelance de IA remoto desde Colombia: servicios, proceso en seis etapas, horario compatible con EE. UU. y cómo pedir una propuesta.',
+    'Cómo trabajar con un desarrollador freelance de IA remoto en Colombia: servicios, proceso en seis etapas, horario compatible con EE. UU. y cómo cotizar.',
   h1: 'Contrata un *desarrollador freelance* de IA.',
   lead:
     'Si buscas a alguien que construya tu agente, tu chatbot o tu aplicación con IA y además la deje funcionando en producción, aquí tienes todo lo que necesitas saber antes de escribirme.',

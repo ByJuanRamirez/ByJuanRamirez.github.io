@@ -9,7 +9,7 @@
   --paper-2:    #e8eef7;
   --ink:        #0b1526;
   --ink-2:      #3d4b61;
-  --ink-3:      #6f7d93;
+  --ink-3:      #5a687e;
   --rule:       rgba(11, 21, 38, 0.12);
   --rule-strong: rgba(11, 21, 38, 0.82);
   --accent:     #1f5eff;
@@ -24,7 +24,7 @@
   --inv-muted:  #8d9cb6;
   --inv-rule:   rgba(234, 241, 252, 0.14);
 
-  --font:       'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font:       'Schibsted Grotesk Variable', 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono:       'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --gutter:     clamp(1.25rem, 4vw, 3rem);
@@ -41,7 +41,7 @@
   --paper-2:    #0d1526;
   --ink:        #e7eef9;
   --ink-2:      #a7b4c9;
-  --ink-3:      #6b7a92;
+  --ink-3:      #7d8ba3;
   --rule:       rgba(231, 238, 249, 0.12);
   --rule-strong: rgba(231, 238, 249, 0.78);
   --accent:     #4f8cff;
@@ -1094,7 +1094,6 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
 
 /* Entrada del hero */
 .js .nav,
-.js .hero__intro,
 .js .hero__cta,
 .js .hero__photo figcaption,
 .js .hero__meta > * {
@@ -1105,13 +1104,11 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
 }
 .js .nav { transform: translate3d(0, -10px, 0); transition-property: opacity, filter, transform, border-color, background-color; }
 .js .hero__meta { background-size: 0 1px; transition: background-size 1.4s var(--ease-out) 0.1s; }
-.js .hero__intro            { transition-delay: 0.75s; }
 .js .hero__cta              { transition-delay: 0.9s; }
 .js .hero__meta > *         { transition-delay: 0.3s; }
 .js .hero__photo figcaption { transition-delay: 1.3s; }
 
 .js .is-loaded .nav,
-.js .is-loaded .hero__intro,
 .js .is-loaded .hero__cta,
 .js .is-loaded .hero__photo figcaption,
 .js .is-loaded .hero__meta > * {
@@ -1216,7 +1213,7 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
 @media (max-width: 600px) {
   body { font-size: 1rem; }
   .nav__inner { height: 3.75rem; }
-  .nav__name { display: none; }
+  .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   .hero__grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .hero__title { font-size: clamp(2.2rem, 10.5vw, 3.2rem); line-height: 1; }

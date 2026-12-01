@@ -238,7 +238,7 @@ function servicesIndex() {
   ].join('');
   return {
     path, type: 'Página', title: 'Servicios de desarrollo con IA · Freelance en Colombia',
-    description: 'Servicios de un desarrollador freelance de IA: agentes de IA, chatbots para Telegram y web, integración de Claude y Gemini, automatización, desarrollo fullstack y APIs.',
+    description: 'Servicios de un freelance de IA: agentes, chatbots para Telegram y web, integración de Claude y Gemini, automatización, desarrollo fullstack y APIs.',
     h1: 'Servicios de IA y desarrollo web', keywords: ['servicios', 'desarrollo con IA'], text: servicePages.map((s) => s.nav).join(' '),
     html: shell(body),
     jsonLd: [

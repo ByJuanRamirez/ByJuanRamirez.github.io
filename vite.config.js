@@ -108,7 +108,10 @@ const ldScript = (graph) =>
 // <head> de una página. Sin "page" es la portada.
 function seoHead(data, page) {
   const { site, profile } = data;
-  const og = `${site.url}${site.ogImage}`;
+  // Imagen para compartir propia de la página si existe en public/og/, si no la general
+  const slug = page ? page.path.replace(/^\/|\/$/g, '').replace(/\//g, '-') : '';
+  const og = page && fs.existsSync(path.join(process.cwd(), 'public', 'og', `${slug}.jpg`))
+    ? `${site.url}og/${slug}.jpg` : `${site.url}${site.ogImage}`;
   const url = page ? new URL(page.path, site.url).href : site.url;
   const title = page ? page.title : site.title;
   const description = page ? page.description : site.description;
@@ -144,6 +147,8 @@ function seoHead(data, page) {
     `<meta name="author" content="${esc(profile.name)}" />`,
     `<meta name="robots" content="${page?.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}" />`,
     `<link rel="canonical" href="${url}" />`,
+    `<link rel="alternate" hreflang="es" href="${url}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${url}" />`,
     `<link rel="me" href="${profile.linkedin}" />`,
     site.github && `<link rel="me" href="${site.github}" />`,
     site.googleVerification && `<meta name="google-site-verification" content="${esc(site.googleVerification)}" />`,
@@ -157,7 +162,7 @@ function seoHead(data, page) {
     `<meta property="og:image" content="${og}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${esc(`${profile.name}, ${profile.role.charAt(0).toLowerCase()}${profile.role.slice(1)}`)}" />`,
+    `<meta property="og:image:alt" content="${esc(page ? shareTitle : `${profile.name}, ${profile.role.charAt(0).toLowerCase()}${profile.role.slice(1)}`)}" />`,
     `<meta property="og:locale" content="${site.locale}" />`,
     !page && `<meta property="profile:first_name" content="Juan Diego" />`,
     !page && `<meta property="profile:last_name" content="Cabrera Ramírez" />`,
@@ -176,8 +181,8 @@ function seoHead(data, page) {
     tags.push(
       `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(site.ga4Id)}"></script>`,
       `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(site.ga4Id)}');` +
-        // Clics en LinkedIn = contacto: se registran como evento "generate_lead"
-        `document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="linkedin.com"]');if(a)gtag('event','generate_lead',{method:'linkedin',link_url:a.href});});</script>`,
+        // Clics en correo o LinkedIn = contacto: se registran como evento "generate_lead"
+        `document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"],a[href*="linkedin.com"]');if(a)gtag('event','generate_lead',{method:a.href.indexOf('mailto:')===0?'email':'linkedin',link_url:a.href});});</script>`,
     );
   }
 
@@ -195,6 +200,31 @@ function searchIndex(data, pages, render) {
     ...render.homeSearchEntries(data.faq),
     ...pages.filter((p) => !p.skipIndex),
   ].map((p) => ({ path: p.path, type: p.type, title: String(p.h1 || p.title).replace(/\.$/, ''), keywords: p.keywords || [], text: clip(p.text || p.description) })));
+}
+
+// llms.txt: resumen del sitio para buscadores y asistentes con IA (llmstxt.org)
+function llmsTxt({ site, profile, services, faq }, pages) {
+  const abs = (p) => new URL(p, site.url).href;
+  const list = (type) => pages.filter((p) => p.type === type && !p.noindex)
+    .map((p) => `- [${String(p.h1 || p.title).replace(/\.$/, '')}](${abs(p.path)}): ${p.description}`).join('\n');
+  return `# ${profile.name} — ${profile.role}
+
+> ${site.description}
+
+Freelance remoto desde ${profile.location} (${profile.timezone}). Contacto: ${profile.email} · ${profile.linkedin}
+
+## Servicios
+${list('Servicio')}
+
+## Proyectos
+${list('Proyecto')}
+
+## Contratar
+- [Cómo trabajar conmigo](${abs('/contratar-desarrollador-freelance-ia/')}): proceso, tiempos y cómo pedir una propuesta.
+
+## Preguntas frecuentes
+${faq.map((f) => `- ${f.q} ${f.a}`).join('\n')}
+`;
 }
 
 function sitemap(data, pages) {
@@ -228,6 +258,19 @@ function seo() {
   return {
     name: 'seo-prerender',
     configResolved(c) { root = c.root; outDir = path.resolve(c.root, c.build.outDir); },
+
+    // Precarga las fuentes latinas (texto normal y mono) para pintar el texto sin saltos
+    generateBundle: {
+      order: 'post',
+      handler(_, bundle) {
+        const html = bundle['index.html'];
+        if (!html) return;
+        const want = [/schibsted-grotesk-latin-wght-normal.*\.woff2$/, /ibm-plex-mono-latin-400-normal.*\.woff2$/];
+        const fonts = Object.keys(bundle).filter((f) => want.some((re) => re.test(f)));
+        const links = fonts.map((f) => `<link rel="preload" href="/${f}" as="font" type="font/woff2" crossorigin />`).join('\n    ');
+        html.source = String(html.source).replace('<meta name="viewport"', `${links}\n    <meta name="viewport"`);
+      },
+    },
 
     configureServer(s) {
       server = s;
@@ -271,6 +314,7 @@ function seo() {
       }
       fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap(data, pages));
       fs.writeFileSync(path.join(outDir, 'search-index.json'), searchIndex(data, pages, render));
+      fs.writeFileSync(path.join(outDir, 'llms.txt'), llmsTxt(data, pages));
       console.log(`seo-prerender: ${pages.length} páginas internas, sitemap.xml y search-index.json`);
     },
   };

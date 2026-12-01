@@ -9,7 +9,7 @@ export const site = {
   url: 'https://byjuanramirez.github.io/',
   lang: 'es',
   locale: 'es_CO',
-  title: 'Desarrollador freelance de IA en Colombia · Juan Diego Cabrera',
+  title: 'Desarrollador freelance de IA, Colombia · Juan Diego Cabrera',
   description:
     'Desarrollador freelance de IA en Colombia: agentes de IA, chatbots e integraciones con Claude y Gemini listos para producción, con API, base de datos y deploy.',
   shareTitle: 'Juan Diego Cabrera — Desarrollador freelance de IA',

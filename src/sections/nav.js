@@ -15,8 +15,8 @@ export function navHTML() {
       <a class="skip-link" href="#contenido">Saltar al contenido</a>
       <span class="nav__progress" aria-hidden="true"></span>
       <div class="nav__inner wrap">
-        <a href="/" class="nav__brand" aria-label="Inicio">
-          <span class="nav__mono">${profile.initials}</span>
+        <a href="/" class="nav__brand" title="Inicio">
+          <span class="nav__mono" aria-hidden="true">${profile.initials}</span>
           <span class="nav__name">${profile.name}</span>
         </a>
         <nav class="nav__links" aria-label="Secciones">
