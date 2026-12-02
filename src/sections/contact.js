@@ -12,9 +12,9 @@ export function contactHTML() {
         <p class="mono contact__index"><span>06</span> Contacto</p>
         <h2 class="contact__title split reveal" id="contact-title" aria-label="¿Tienes algo en mente? Hablemos.">${splitWords('¿Tienes algo en mente?\n*Hablemos.*')}</h2>
 
-        <a href="mailto:${profile.email}?subject=${encodeURIComponent('Proyecto: ')}" class="contact__link reveal">
+        <a href="${profile.linkedin}" data-mail="${profile.emailCode}" class="contact__link reveal">
           <span class="contact__link-icon">${ICONS.mail}</span>
-          <span class="contact__link-text">${profile.email.replace('@', '<wbr>@')}</span>
+          <span class="contact__link-text" data-mail-text>Escríbeme por correo</span>
           <span class="contact__link-arrow">${ICONS.arrow}</span>
         </a>
         <a href="${profile.linkedin}" target="_blank" rel="noopener" class="contact__alt reveal">
@@ -62,4 +62,14 @@ export function contactHTML() {
       </footer>
     </section>
   `;
+}
+
+// El correo solo existe ya decodificado en el navegador: sin JS el enlace lleva a LinkedIn.
+export function mountContact() {
+  document.querySelectorAll('[data-mail]').forEach((a) => {
+    const email = atob(a.dataset.mail).split('').reverse().join('');
+    a.href = `mailto:${email}?subject=${encodeURIComponent('Proyecto: ')}`;
+    const text = a.querySelector('[data-mail-text]');
+    if (text) text.innerHTML = email.replace('@', '<wbr>@');
+  });
 }

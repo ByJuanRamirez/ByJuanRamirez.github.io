@@ -31,7 +31,9 @@ export const profile = {
   role: 'Desarrollador freelance de IA',
   avatar: '/perfil.jpeg',
   initials: 'JDC',
-  email: 'juanchoramirez2001@gmail.com',
+  // Correo invertido + base64: no aparece en texto plano ni en el HTML ni en el bundle.
+  // Se arma en el navegador (mountContact), fuera del alcance de los recolectores de correos.
+  emailCode: 'bW9jLmxpYW1nQDEwMDJ6ZXJpbWFyb2hjbmF1ag==',
   linkedin: 'https://www.linkedin.com/in/byjuanramirez/',
   location: 'Colombia',
   timezone: 'UTC−5',

@@ -35,7 +35,6 @@ function jsonLd({ site, profile, services, skills, faq }) {
       ...skills.map((s) => s.name),
     ],
     knowsLanguage: ['es'],
-    email: profile.email ? `mailto:${profile.email}` : undefined,
     sameAs: [profile.linkedin, site.github].filter(Boolean),
   };
 
@@ -211,7 +210,7 @@ function llmsTxt({ site, profile, services, faq }, pages) {
 
 > ${site.description}
 
-Freelance remoto desde ${profile.location} (${profile.timezone}). Contacto: ${profile.email} · ${profile.linkedin}
+Freelance remoto desde ${profile.location} (${profile.timezone}). Contacto: ${abs('/#contacto')} · ${profile.linkedin}
 
 ## Servicios
 ${list('Servicio')}

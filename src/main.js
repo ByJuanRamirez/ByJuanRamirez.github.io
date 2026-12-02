@@ -6,6 +6,7 @@ import './style.css';
 import { renderApp } from './app.js';
 import { mountProcess } from './sections/process.js';
 import { mountSearch } from './search.js';
+import { mountContact } from './sections/contact.js';
 
 // ── Montar ─────────────────────────────────────────────────
 // En producción el HTML ya viene prerenderizado (ver vite.config.js);
@@ -14,6 +15,7 @@ const app = document.getElementById('app');
 if (!app.firstElementChild) app.innerHTML = renderApp();
 mountProcess();
 mountSearch();
+mountContact();
 
 // ── Tema ───────────────────────────────────────────────────
 // El tema inicial se aplica en index.html antes del primer render
