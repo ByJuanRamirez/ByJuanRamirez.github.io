@@ -211,21 +211,13 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
   white-space: nowrap;
 }
 
-.nav__mono {
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  background: var(--ink);
-  color: var(--paper);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  border-radius: 50%;
-  transition: background-color 0.2s ease;
+.nav__logo {
+  display: block;
+  height: 2rem;
+  width: auto;
+  transition: transform 0.25s ease;
 }
-.nav__brand:hover .nav__mono { background: var(--accent); color: var(--accent-ink); }
+.nav__brand:hover .nav__logo { transform: scale(1.06); }
 
 .nav__links {
   display: flex;

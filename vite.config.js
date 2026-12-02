@@ -45,6 +45,7 @@ function jsonLd({ site, profile, services, skills, faq }) {
     description: site.description,
     url,
     image: `${url}${site.ogImage}`,
+    logo: `${url}logo.png`,
     founder: { '@id': `${url}#person` },
     provider: { '@id': `${url}#person` },
     areaServed: [

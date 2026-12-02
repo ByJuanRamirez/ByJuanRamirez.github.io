@@ -30,7 +30,6 @@ export const profile = {
   handle: '@ByJuanRamirez',
   role: 'Desarrollador freelance de IA',
   avatar: '/perfil.jpeg',
-  initials: 'JDC',
   // Correo invertido + base64: no aparece en texto plano ni en el HTML ni en el bundle.
   // Se arma en el navegador (mountContact), fuera del alcance de los recolectores de correos.
   emailCode: 'bW9jLnplcmltYXJuYXVqeWJAYWxvaA==',
