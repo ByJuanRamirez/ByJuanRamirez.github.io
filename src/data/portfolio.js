@@ -6,7 +6,7 @@
 // Datos del sitio para SEO, analítica y verificación de buscadores.
 // Deja un campo vacío ('') para desactivarlo.
 export const site = {
-  url: 'https://byjuanramirez.github.io/',
+  url: 'https://byjuanramirez.com/',
   lang: 'es',
   locale: 'es_CO',
   title: 'Desarrollador freelance de IA, Colombia · Juan Diego Cabrera',

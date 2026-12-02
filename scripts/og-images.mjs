@@ -59,7 +59,7 @@ for (const file of pages) {
     .f span{font-family:M;font-size:18px;color:#a7b4c9}
     .u{margin-left:auto;font-family:M;font-size:18px;color:#a7b4c9}
   </style><body><p class="k">${kicker}</p><h1>${esc(h1)}</h1>
-  <div class="f"><img src="${photo}"><div><b>Juan Diego Cabrera Ramírez</b><span>Desarrollador freelance de IA · Colombia</span></div><span class="u">byjuanramirez.github.io</span></div></body>`);
+  <div class="f"><img src="${photo}"><div><b>Juan Diego Cabrera Ramírez</b><span>Desarrollador freelance de IA · Colombia</span></div><span class="u">byjuanramirez.com</span></div></body>`);
   await tab.evaluate(() => document.fonts.ready);
   await tab.waitForTimeout(150);
   await tab.screenshot({ path: path.join(out, `${slug}.jpg`), type: 'jpeg', quality: 86 });

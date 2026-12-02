@@ -1,7 +1,7 @@
-# byjuanramirez.github.io
+# byjuanramirez.com
 
 Portafolio de **Juan Diego Cabrera Ramírez**, desarrollador freelance de IA en Colombia.
-Sitio estático hecho con Vite y desplegado en GitHub Pages con GitHub Actions (`.github/workflows/deploy.yml`).
+Sitio estático hecho con Vite, servido con Caddy en Railway (`Dockerfile`, `Caddyfile`) en [byjuanramirez.com](https://byjuanramirez.com). Railway se redespliega con cada push a `main`; GitHub Pages (`byjuanramirez.github.io`) solo redirige al dominio, página por página (`scripts/pages-redirect.mjs`), y el workflow avisa a IndexNow.
 
 ```bash
 npm install
@@ -33,7 +33,7 @@ Todo se genera al compilar, desde `src/data/portfolio.js` (ver `vite.config.js`)
 
 ### Activar Search Console y analítica
 
-1. **Google Search Console** → [search.google.com/search-console](https://search.google.com/search-console): agrega la propiedad *Prefijo de URL* `https://byjuanramirez.github.io/`, elige el método **Etiqueta HTML** y copia solo el valor de `content="..."` en `site.googleVerification`. Publica, pulsa *Verificar* y envía `sitemap.xml` en *Sitemaps*.
+1. **Google Search Console** → [search.google.com/search-console](https://search.google.com/search-console): agrega la propiedad *Prefijo de URL* `https://byjuanramirez.com/`, elige el método **Etiqueta HTML** y copia solo el valor de `content="..."` en `site.googleVerification`. Publica, pulsa *Verificar* y envía `sitemap.xml` en *Sitemaps*.
 2. **Google Analytics 4** → [analytics.google.com](https://analytics.google.com): crea una propiedad con un flujo web para la URL del sitio y copia el ID de medición (`G-…`) en `site.ga4Id`. Los clics en LinkedIn se registran como el evento `generate_lead`; márcalo como *evento clave* para medir contactos.
 3. **Bing Webmaster Tools** (opcional) → [bing.com/webmasters](https://www.bing.com/webmasters): puedes importar el sitio desde Search Console o pegar el valor de `msvalidate.01` en `site.bingVerification`.
 

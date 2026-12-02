@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy
 
 on:
   push:
@@ -32,10 +32,14 @@ jobs:
       - name: Build
         run: npm run build
 
+      # El sitio se sirve desde Railway (byjuanramirez.com); Pages solo redirige
+      - name: Generar redirecciones
+        run: node scripts/pages-redirect.mjs
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./dist-pages
 
   deploy:
     needs: build
@@ -52,11 +56,12 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     env:
-      HOST: byjuanramirez.github.io
+      HOST: byjuanramirez.com
       KEY: 2b98269b6773f08c94d026c2421ef53e
     steps:
       - name: Enviar URLs a IndexNow
         run: |
+          sleep 120  # Railway despliega en paralelo; espera a que publique la versión nueva
           urls=$(curl -fsSL "https://$HOST/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | jq -R . | jq -sc .)
           echo "URLs: $urls"
           curl -sS -w '\nHTTP %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
