@@ -17,7 +17,7 @@ export const site = {
   ogImage: 'og-image.jpg',
   github: 'https://github.com/ByJuanRamirez',
   // Google Analytics 4: ID de medición, p. ej. 'G-XXXXXXXXXX'
-  ga4Id: '',
+  ga4Id: 'G-48TM3CP4E5',
   // Google Search Console: valor del meta tag de verificación (solo el content)
   googleVerification: '',
   // Bing Webmaster Tools: valor del meta tag msvalidate.01 (solo el content)
