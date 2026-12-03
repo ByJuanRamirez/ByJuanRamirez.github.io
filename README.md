@@ -1,6 +1,6 @@
 # byjuanramirez.com
 
-Portafolio de **Juan Diego Cabrera Ramírez**, desarrollador freelance de IA en Colombia.
+Sitio de **Juan Diego Cabrera Ramírez**: páginas web, automatización de procesos y software a la medida para empresas en Colombia y Latam.
 Sitio estático hecho con Vite, servido con Caddy en Railway (`Dockerfile`, `Caddyfile`) en [byjuanramirez.com](https://byjuanramirez.com). Railway se redespliega con cada push a `main`; GitHub Pages (`byjuanramirez.github.io`) solo redirige al dominio, página por página (`scripts/pages-redirect.mjs`), y el workflow avisa a IndexNow.
 
 ```bash
@@ -14,7 +14,7 @@ npm run preview  # sirve dist/ en local
 
 | Qué | Dónde |
 | --- | --- |
-| Textos, servicios, proyectos, stack, preguntas frecuentes | `src/data/portfolio.js` |
+| Textos, servicios, precios, proyectos, testimonios, stack, preguntas frecuentes, enlace de agenda (`profile.booking`) | `src/data/portfolio.js` |
 | Páginas de servicio, casos de estudio y página de contratación | `src/data/pages.js` (y `src/data/service-nav.js` para el menú) |
 | Título, descripción, imagen para redes, IDs de analítica | `site` en `src/data/portfolio.js` |
 | Secciones (HTML) | `src/sections/*.js` |
@@ -34,7 +34,7 @@ Todo se genera al compilar, desde `src/data/portfolio.js` (ver `vite.config.js`)
 ### Activar Search Console y analítica
 
 1. **Google Search Console** → [search.google.com/search-console](https://search.google.com/search-console): agrega la propiedad *Prefijo de URL* `https://byjuanramirez.com/`, elige el método **Etiqueta HTML** y copia solo el valor de `content="..."` en `site.googleVerification`. Publica, pulsa *Verificar* y envía `sitemap.xml` en *Sitemaps*.
-2. **Google Analytics 4** → [analytics.google.com](https://analytics.google.com): crea una propiedad con un flujo web para la URL del sitio y copia el ID de medición (`G-…`) en `site.ga4Id`. Los clics en LinkedIn se registran como el evento `generate_lead`; márcalo como *evento clave* para medir contactos.
+2. **Google Analytics 4** → [analytics.google.com](https://analytics.google.com): crea una propiedad con un flujo web para la URL del sitio y copia el ID de medición (`G-…`) en `site.ga4Id`. Los clics en agendar llamada, correo o LinkedIn se registran como el evento `generate_lead`; márcalo como *evento clave* para medir contactos.
 3. **Bing Webmaster Tools** (opcional) → [bing.com/webmasters](https://www.bing.com/webmasters): puedes importar el sitio desde Search Console o pegar el valor de `msvalidate.01` en `site.bingVerification`.
 
 Cada push a `main` vuelve a compilar y publica.

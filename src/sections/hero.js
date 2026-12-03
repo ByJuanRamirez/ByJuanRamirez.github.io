@@ -1,22 +1,22 @@
-import { profile, hero } from '../data/portfolio.js';
+import { profile, hero, bookingHref } from '../data/portfolio.js';
 import { ICONS } from '../icons.js';
 import { splitWords } from '../text.js';
 
-const BADGE_TEXT = 'Disponible · Freelance IA · Colombia · ';
+const BADGE_TEXT = 'Disponible · Freelance · Colombia · ';
 
 export function heroHTML() {
   // Cifras verificables del ERP en producción (ver experience y process)
   const facts = [
-    { value: '1880+', label: 'commits en un ERP en producción, en 13 meses' },
-    { value: '327', label: 'endpoints de API que diseñé y mantengo' },
-    { value: '1000+', label: 'archivos de pruebas automáticas' },
-    { value: profile.timezone, label: `${profile.location}, horario compatible con EE. UU.` },
+    { value: '13', label: 'meses operando el sistema central de una empresa del sector energético' },
+    { value: '10', label: 'procesos que salieron de hojas de cálculo a un solo sistema' },
+    { value: '3', label: 'áreas (comercial, operaciones y contabilidad) sobre los mismos datos' },
+    { value: profile.timezone, label: 'En tu mismo horario: Colombia y Latam' },
   ];
 
   return `
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero__meta mono">
-        <span>${profile.role}</span>
+        <span>Páginas web · Procesos · Software a la medida</span>
         ${profile.available ? `<span class="status"><i aria-hidden="true"></i>Disponible para proyectos</span>` : ''}
       </div>
 
@@ -25,8 +25,8 @@ export function heroHTML() {
           <h1 class="hero__title split" id="hero-title" aria-label="${hero.headline.replace(/\*/g, '')}">${splitWords(hero.headline)}</h1>
           <p class="hero__intro">${hero.intro}</p>
           <div class="hero__cta">
-            <a href="#contacto" class="btn">Cuéntame tu proyecto ${ICONS.arrow}</a>
-            <a href="#proyectos" class="link-under">Ver trabajo reciente</a>
+            <a href="${bookingHref}" class="btn"${profile.booking ? ' target="_blank" rel="noopener" data-lead="booking"' : ''}>Agenda una llamada de 20 min ${ICONS.arrow}</a>
+            <a href="#proyectos" class="link-under">Ver casos reales</a>
           </div>
         </div>
 

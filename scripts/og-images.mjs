@@ -19,7 +19,8 @@ const sans = inline(path.join(root, 'node_modules/@fontsource-variable/schibsted
 const mono = inline(path.join(root, 'node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2'), 'font/woff2');
 const photo = inline(path.join(root, 'public', 'perfil-640.webp'), 'image/webp');
 
-const pages = [];
+// La portada va primero y se guarda como public/og-image.jpg
+const pages = [path.join(dist, 'index.html')];
 for (const dir of ['servicios', 'proyectos', 'contratar-desarrollador-freelance-ia']) {
   const walk = (d) => {
     for (const f of fs.readdirSync(d, { withFileTypes: true })) {
@@ -40,9 +41,10 @@ for (const file of pages) {
   const html = fs.readFileSync(file, 'utf8');
   if (/name="robots" content="noindex/.test(html)) continue;
   const rel = path.relative(dist, path.dirname(file)).split(path.sep).join('/');
+  const home = rel === '';
   const slug = rel.replace(/\//g, '-');
-  const h1 = decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]).replace(/\.$/, '');
-  const kicker = rel.startsWith('servicios/') ? 'Servicio' : rel.startsWith('proyectos/') ? 'Caso de estudio' : rel === 'servicios' ? 'Servicios' : rel === 'proyectos' ? 'Proyectos' : 'Contratar';
+  const h1 = (home ? decode(html.match(/<h1[^>]*aria-label="([^"]*)"/)[1]) : decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1])).replace(/\.$/, '');
+  const kicker = home ? 'Freelance · Colombia y Latam' : rel.startsWith('servicios/') ? 'Servicio' : rel.startsWith('proyectos/') ? 'Caso de estudio' : rel === 'servicios' ? 'Servicios' : rel === 'proyectos' ? 'Proyectos' : 'Contratar';
   const size = h1.length > 48 ? 58 : h1.length > 30 ? 68 : 80;
   await tab.setContent(`<!doctype html><meta charset="utf-8"><style>
     @font-face{font-family:S;src:url(${sans}) format('woff2');font-weight:100 900}
@@ -59,10 +61,10 @@ for (const file of pages) {
     .f span{font-family:M;font-size:18px;color:#a7b4c9}
     .u{margin-left:auto;font-family:M;font-size:18px;color:#a7b4c9}
   </style><body><p class="k">${kicker}</p><h1>${esc(h1)}</h1>
-  <div class="f"><img src="${photo}"><div><b>Juan Diego Cabrera Ramírez</b><span>Desarrollador freelance de IA · Colombia</span></div><span class="u">byjuanramirez.com</span></div></body>`);
+  <div class="f"><img src="${photo}"><div><b>Juan Diego Cabrera Ramírez</b><span>Páginas web y software a la medida · Colombia</span></div><span class="u">byjuanramirez.com</span></div></body>`);
   await tab.evaluate(() => document.fonts.ready);
   await tab.waitForTimeout(150);
-  await tab.screenshot({ path: path.join(out, `${slug}.jpg`), type: 'jpeg', quality: 86 });
-  console.log('og:', slug);
+  await tab.screenshot({ path: home ? path.join(root, 'public', 'og-image.jpg') : path.join(out, `${slug}.jpg`), type: 'jpeg', quality: 86 });
+  console.log('og:', home ? 'og-image (portada)' : slug);
 }
 await browser.close();

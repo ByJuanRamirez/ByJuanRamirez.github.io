@@ -18,7 +18,7 @@ const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/"/g, '&quot;')
   .replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function jsonLd({ site, profile, services, skills, faq }) {
+function jsonLd({ site, profile, services, skills, faq, pricing }) {
   const url = site.url;
   const person = {
     '@type': 'Person',
@@ -31,7 +31,7 @@ function jsonLd({ site, profile, services, skills, faq }) {
     image: `${url}perfil.jpeg`,
     address: { '@type': 'PostalAddress', addressCountry: 'CO' },
     knowsAbout: [
-      'Inteligencia artificial', 'Agentes de IA', 'Chatbots', 'Modelos de lenguaje (LLM)',
+      'Páginas web a la medida', 'Software a la medida', 'Automatización de procesos', 'ERP', 'CRM', 'Inteligencia artificial',
       ...skills.map((s) => s.name),
     ],
     knowsLanguage: ['es'],
@@ -51,16 +51,21 @@ function jsonLd({ site, profile, services, skills, faq }) {
     areaServed: [
       { '@type': 'Country', name: 'Colombia' },
       { '@type': 'Place', name: 'Latinoamérica' },
-      { '@type': 'Country', name: 'Estados Unidos' },
     ],
     availableLanguage: 'es',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Servicios',
-      itemListElement: services.map((s) => ({
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: s.title, description: s.text },
-      })),
+      itemListElement: services.map((s) => {
+        const price = pricing.items.find((p) => p.service === s.page);
+        return {
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: s.title, description: s.text },
+          ...(price && {
+            priceSpecification: { '@type': 'PriceSpecification', minPrice: price.price, priceCurrency: pricing.currency },
+          }),
+        };
+      }),
     },
   };
 
@@ -181,8 +186,8 @@ function seoHead(data, page) {
     tags.push(
       `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(site.ga4Id)}"></script>`,
       `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(site.ga4Id)}');` +
-        // Clics en correo o LinkedIn = contacto: se registran como evento "generate_lead"
-        `document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"],a[href*="linkedin.com"]');if(a)gtag('event','generate_lead',{method:a.href.indexOf('mailto:')===0?'email':'linkedin',link_url:a.href});});</script>`,
+        // Clics en agenda, correo o LinkedIn = contacto: se registran como evento "generate_lead"
+        `document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lead],a[href^="mailto:"],a[href*="linkedin.com"]');if(a)gtag('event','generate_lead',{method:a.dataset.lead||(a.href.indexOf('mailto:')===0?'email':'linkedin'),link_url:a.href});});</script>`,
     );
   }
 
@@ -203,7 +208,7 @@ function searchIndex(data, pages, render) {
 }
 
 // llms.txt: resumen del sitio para buscadores y asistentes con IA (llmstxt.org)
-function llmsTxt({ site, profile, services, faq }, pages) {
+function llmsTxt({ site, profile, services, faq, pricing }, pages) {
   const abs = (p) => new URL(p, site.url).href;
   const list = (type) => pages.filter((p) => p.type === type && !p.noindex)
     .map((p) => `- [${String(p.h1 || p.title).replace(/\.$/, '')}](${abs(p.path)}): ${p.description}`).join('\n');
@@ -211,7 +216,11 @@ function llmsTxt({ site, profile, services, faq }, pages) {
 
 > ${site.description}
 
-Freelance remoto desde ${profile.location} (${profile.timezone}). Contacto: ${abs('/#contacto')} · ${profile.linkedin}
+Freelance remoto desde ${profile.location} (${profile.timezone}). Contacto: ${abs('/#contacto')} · ${profile.email}
+
+## Precios de referencia
+${pricing.items.map((p) => `- ${p.name}: desde ${p.from} ${pricing.currency}, ${p.time}. ${p.text}`).join('\n')}
+- ${pricing.monthlyNote} ${pricing.note}
 
 ## Servicios
 ${list('Servicio')}

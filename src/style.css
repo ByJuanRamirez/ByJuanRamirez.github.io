@@ -498,6 +498,62 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
 .service__text  { grid-area: text; color: var(--ink-2); max-width: 30rem; }
 .service__tags  { grid-area: tags; color: var(--ink-3); font-size: 0.7rem; margin-top: 0.5rem; }
 
+/* ---------- Problemas ---------- */
+.pains {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rule-strong);
+}
+.pains__item { display: grid; align-content: start; gap: 0.75rem; padding: 2rem 2rem 2.25rem 0; border-bottom: 1px solid var(--rule); }
+.pains__item + .pains__item { padding-left: 2rem; border-left: 1px solid var(--rule); }
+.pains__title { font-size: 1.45rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.pains__text { color: var(--ink-2); }
+.pains__num { color: var(--ink-3); }
+.section-more svg { width: 0.9em; height: 0.9em; vertical-align: -0.05em; }
+
+/* ---------- Precios ---------- */
+.pricing {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.pricing__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.6rem 1.5rem 1.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+.pricing__name { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+.pricing__name a:hover { color: var(--accent); }
+.pricing__price { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; }
+.pricing__price .mono { font-size: 0.72rem; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
+.pricing__time { color: var(--accent); font-size: 0.72rem; }
+.pricing__text { color: var(--ink-2); font-size: 0.95rem; }
+.pricing--plans { margin-top: 1rem; }
+.pricing__monthly { margin-top: 1.5rem; max-width: 46rem; color: var(--ink-2); }
+.pricing__monthly strong { color: var(--ink); }
+.pricing__note { margin-top: 1rem; color: var(--ink-3); font-size: 0.72rem; }
+#precios .hero__cta { margin-top: 2rem; }
+
+/* ---------- Testimonios ---------- */
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+.quotes__item { padding: 1.5rem; border: 1px solid var(--rule); border-radius: 14px; }
+.quotes__item blockquote p { font-size: 1.1rem; line-height: 1.5; }
+.quotes__who { margin-top: 1rem; color: var(--ink-3); font-size: 0.7rem; }
+
+@media (max-width: 860px) {
+  .pains, .pricing { grid-template-columns: minmax(0, 1fr); }
+  .pains__item + .pains__item { padding-left: 0; border-left: 0; }
+  .quotes { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Caso: problema → qué construí → resultado */
+.project__case { display: grid; gap: 0.7rem; margin-top: 0.9rem; max-width: 40rem; }
+.project__case dt { color: var(--accent); font-size: 0.66rem; margin-bottom: 0.15rem; }
+.project__case dd { color: var(--ink-2); text-wrap: pretty; }
+
 /* ---------- Proyectos ---------- */
 .projects { border-top: 1px solid var(--rule-strong); }
 

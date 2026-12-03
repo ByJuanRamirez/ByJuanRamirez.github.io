@@ -6,7 +6,7 @@ const STATUS = { 'Producción': 'live', 'Código abierto': 'oss', 'Entregado': '
 const hasLink = (url) => url && url !== '#';
 
 export function workHTML() {
-  const rows = experience.map((p) => {
+  const rows = experience.filter((p) => p.featured).map((p) => {
     const links = [
       hasLink(p.links?.live)   && `<a href="${p.links.live}" target="_blank" rel="noopener">Ver sitio ${ICONS.arrow}</a>`,
       hasLink(p.links?.github) && `<a href="${p.links.github}" target="_blank" rel="noopener">Código ${ICONS.arrow}</a>`,
@@ -16,10 +16,14 @@ export function workHTML() {
       <li class="project reveal">
         <span class="project__year mono">${p.date}</span>
         <div class="project__main">
-          <h3 class="project__title">${p.slug ? `<a href="/proyectos/${p.slug}/">${p.title}</a>` : p.title}</h3>
-          <p class="project__desc">${p.description}</p>
+          <h3 class="project__title">${p.slug ? `<a href="/proyectos/${p.slug}/">${p.homeTitle || p.title}</a>` : p.homeTitle || p.title}</h3>
+          ${p.case ? `<dl class="project__case">
+            <div><dt class="mono">Problema</dt><dd>${p.case.problem}</dd></div>
+            <div><dt class="mono">Qué construí</dt><dd>${p.case.built}</dd></div>
+            <div><dt class="mono">Resultado</dt><dd>${p.case.result}</dd></div>
+          </dl>` : `<p class="project__desc">${p.description}</p>`}
           ${links ? `<div class="project__links">${links}</div>` : ''}
-          ${p.confidential ? `<p class="project__nda mono">Código bajo confidencialidad · cliente anonimizado</p>` : ''}
+          ${p.confidential ? `<p class="project__nda mono">Cliente confidencial · sin nombres por acuerdo</p>` : ''}
         </div>
         <ul class="project__tech mono" aria-label="Tecnologías">
           ${p.tech.map(t => `<li>${t}</li>`).join('')}
@@ -34,8 +38,9 @@ export function workHTML() {
 
   return `
     <section class="section wrap" id="proyectos">
-      ${sectionHead('02', 'Proyectos', 'Trabajo reciente.', 'Proyectos reales: los de empresa van sin nombres por confidencialidad; los de código abierto tienen enlace para que los revises.')}
+      ${sectionHead('03', 'Casos', 'Casos reales.', 'Empresas que dejaron las hojas de cálculo y los chats sueltos. Van sin nombre por confidencialidad.')}
       <ol class="projects">${rows}</ol>
+      <p class="section-more"><a class="link-under" href="/proyectos/">Ver todos los proyectos</a></p>
     </section>
   `;
 }

@@ -4,7 +4,7 @@ import { sectionHead } from './section-head.js';
 export function faqHTML() {
   return `
     <section class="section wrap" id="preguntas">
-      ${sectionHead('05', 'Preguntas', 'Preguntas frecuentes.', 'Lo que suelen preguntarme antes de empezar un proyecto de IA.')}
+      ${sectionHead('07', 'Preguntas', 'Preguntas frecuentes.', 'Lo que me preguntan los gerentes antes de empezar.')}
       <div class="faq reveal">
         ${faq.map((f, i) => `
           <details class="faq__item reveal-child"${i === 0 ? ' open' : ''}>

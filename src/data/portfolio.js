@@ -9,11 +9,11 @@ export const site = {
   url: 'https://byjuanramirez.com/',
   lang: 'es',
   locale: 'es_CO',
-  title: 'Desarrollador freelance de IA, Colombia · Juan Diego Cabrera',
+  title: 'Páginas web y software a la medida en Colombia · Juan Diego Cabrera',
   description:
-    'Desarrollador freelance de IA en Colombia: agentes de IA, chatbots e integraciones con Claude y Gemini listos para producción, con API, base de datos y deploy.',
-  shareTitle: 'Juan Diego Cabrera — Desarrollador freelance de IA',
-  shareDescription: 'Agentes de IA, chatbots e integraciones con LLMs que llegan a producción. Freelance desde Colombia, horario compatible con EE. UU.',
+    'Páginas web a la medida, automatización de procesos y software web (ERP, CRM, paneles) para empresas en Colombia y Latam, con soporte mensual. Agenda una llamada de 20 min sin costo.',
+  shareTitle: 'Juan Diego Cabrera — Páginas web y software a la medida',
+  shareDescription: 'Menos Excel, WhatsApp y copiar y pegar. Páginas web, procesos automatizados y software a la medida para empresas en Colombia y Latam.',
   ogImage: 'og-image.jpg',
   github: 'https://github.com/ByJuanRamirez',
   // Google Analytics 4: ID de medición, p. ej. 'G-XXXXXXXXXX'
@@ -28,11 +28,12 @@ export const profile = {
   name: 'Juan Diego Cabrera Ramírez',
   shortName: 'Juan Diego',
   handle: '@ByJuanRamirez',
-  role: 'Desarrollador freelance de IA',
+  role: 'Desarrollador de software a la medida',
   avatar: '/perfil.jpeg',
-  // Correo invertido + base64: no aparece en texto plano ni en el HTML ni en el bundle.
-  // Se arma en el navegador (mountContact), fuera del alcance de los recolectores de correos.
-  emailCode: 'bW9jLnplcmltYXJuYXVqeWJAYWxvaA==',
+  email: 'hola@byjuanramirez.com',
+  // [DATO: enlace para agendar la llamada (Cal.com, Calendly, Google Calendar)].
+  // Vacío: los botones "Agenda una llamada" abren un correo con el asunto ya escrito.
+  booking: '',
   linkedin: 'https://www.linkedin.com/in/byjuanramirez/',
   location: 'Colombia',
   timezone: 'UTC−5',
@@ -40,39 +41,106 @@ export const profile = {
   available: true,
 };
 
+// Destino de todos los botones "Agenda una llamada"
+export const bookingHref = profile.booking
+  || `mailto:${profile.email}?subject=${encodeURIComponent('Agendar llamada de 20 min')}`;
+
 export const hero = {
   // Las palabras entre *asteriscos* se resaltan con el color de acento
-  headline: 'Construyo *agentes de IA* y productos web, de la primera línea al *deploy*.',
+  headline: 'Páginas web y *software a la medida* para que tu empresa crezca *sin desorden.*',
   intro:
-    'Soy Juan Diego, desarrollador freelance de IA en Colombia. Integro modelos como Claude y Gemini en productos reales: agentes que trabajan solos, chatbots y automatizaciones, con su interfaz, su API, su base de datos y todo corriendo en producción.',
+    'Para startups y empresas de 20 a 200 personas en Colombia y Latam. Creo tu página web, ordeno y automatizo tus procesos y construyo el sistema que tu equipo necesita. Lo dejo funcionando y lo sigo mejorando cada mes.',
 };
+
+// Dolores del cliente, en su lenguaje (sección "¿Te suena esto?")
+export const pains = [
+  {
+    title: 'Tu página web no te trae clientes.',
+    text: 'No explica bien lo que haces, no aparece en Google o no tienes una. Quien te busca no encuentra cómo escribirte.',
+  },
+  {
+    title: 'Todo vive en Excel y WhatsApp.',
+    text: 'Cada área tiene su versión de los datos. Para saber cómo va un proyecto hay que preguntar en tres chats.',
+  },
+  {
+    title: 'Tu equipo pierde horas copiando y pegando.',
+    text: 'Tus sistemas no se hablan. Alguien pasa datos a mano todos los días, arma reportes y a veces se equivoca.',
+  },
+];
 
 export const services = [
   {
-    title: 'Agentes e IA aplicada',
-    page: 'agentes-de-ia',
-    text: 'Asistentes que atienden por Telegram o tu web, ejecutan tareas y se conectan a tus herramientas (Drive, Calendar, Notion, GitHub) con Claude o Gemini. Menos trabajo manual para tu equipo.',
-    tags: ['Agentes de IA', 'Claude', 'Gemini', 'Telegram'],
+    title: 'Páginas web a la medida',
+    page: 'paginas-web-a-la-medida',
+    text: 'Una web que explica lo que haces, aparece en Google y convierte visitas en clientes. Diseño propio, rápida y fácil de actualizar.',
+    tags: ['Diseño a la medida', 'SEO', 'Formularios', 'Agenda'],
   },
   {
-    title: 'Sistemas a medida',
+    title: 'Mejora y automatización de procesos',
+    page: 'automatizacion-con-ia',
+    text: 'Reviso cómo trabaja tu equipo, conecto tus sistemas y elimino el copiar y pegar. Reportes que se generan solos y menos errores.',
+    tags: ['Procesos', 'Integraciones', 'Reportes'],
+  },
+  {
+    title: 'Software web a la medida',
     page: 'desarrollo-web-fullstack',
-    text: 'ERP, CRM y paneles internos que reemplazan hojas de cálculo: presupuestos, proyectos, inventario y cartera en un solo lugar, con roles, reportes PDF y pruebas automáticas.',
-    tags: ['Astro', 'React', 'Tailwind', 'Vitest'],
+    text: 'Un ERP, CRM o panel que reemplaza las hojas de cálculo, con permisos por área y reportes listos.',
+    tags: ['ERP', 'CRM', 'Paneles'],
   },
   {
-    title: 'APIs y backend',
-    page: 'apis-y-backend',
-    text: 'APIs REST seguras en Node y Express con autenticación, validación y MySQL, documentadas y probadas para que tu producto crezca sin reescribirse.',
-    tags: ['Node.js', 'Express', 'MySQL', 'JWT'],
-  },
-  {
-    title: 'Despliegue y operación',
-    page: 'desarrollo-web-fullstack',
-    text: 'Contenedores con Docker en Railway o servidores Linux, tareas programadas y versiones controladas. Lo que entrego queda en línea y documentado, no en una carpeta.',
-    tags: ['Docker', 'Railway', 'Linux', 'Cron'],
+    title: 'Soporte y mejora cada mes',
+    page: '',
+    text: 'Lo que construyo no se entrega y se olvida. Lo vigilo, corrijo lo que falle y agrego mejoras cada mes para que crezca con tu empresa.',
+    tags: ['Monitoreo', 'Soporte', 'Mejoras'],
   },
 ];
+
+// Precios de referencia del proyecto inicial (COP). "price" en número para los datos estructurados.
+export const pricing = {
+  items: [
+    {
+      name: 'Página web a la medida',
+      service: 'paginas-web-a-la-medida',
+      from: '$3.000.000',
+      price: 3000000,
+      time: '2–4 semanas',
+      text: 'Diseño propio, hasta 6 secciones, SEO básico, formulario y botón de WhatsApp.',
+    },
+    {
+      name: 'Mejora de procesos',
+      service: 'automatizacion-con-ia',
+      from: '$4.000.000',
+      price: 4000000,
+      time: '2–4 semanas',
+      text: 'Diagnóstico de un proceso + automatización: integraciones, reportes automáticos o flujos sin copiar y pegar.',
+    },
+    {
+      name: 'Software web a la medida',
+      service: 'desarrollo-web-fullstack',
+      from: '$18.000.000',
+      price: 18000000,
+      time: '2–4 meses',
+      text: 'ERP, CRM o panel, entregado por módulos.',
+    },
+  ],
+  currency: 'COP',
+  // [DATO: planes mensuales (nombre, precio y qué incluye)]. Mientras esté vacío se muestra solo la nota general.
+  monthlyPlans: [],
+  monthlyNote: 'Al terminar el proyecto sigue el plan mensual: monitoreo, soporte y mejoras para que el sistema crezca con tu empresa. Te lo detallo en la propuesta.',
+  note: 'Los servidores y el dominio quedan a nombre de tu empresa.',
+};
+
+// Razones para confiar (sección "Por qué confiar en mí")
+export const trust = [
+  ['Un sistema en producción hace 13 meses.', 'No es un prototipo: una empresa del sector energético opera con él todos los días.'],
+  ['Hablas con quien construye.', 'Sin intermediarios ni cuentas que pasan de mano en mano.'],
+  ['Queda funcionando y documentado.', 'No te entrego una carpeta: te entrego algo que tu equipo ya usa.'],
+  ['Todo queda a tu nombre.', 'El código es tuyo, y los servidores y el dominio quedan a nombre de tu empresa.'],
+];
+
+// [DATO: testimonios]. Formato: { quote: '...', name: '...', role: 'Cargo', company: 'Empresa o sector' }.
+// El bloque solo aparece cuando hay al menos uno.
+export const testimonials = [];
 
 export const skills = [
   { name: 'JavaScript',   category: 'Frontend' },
@@ -105,18 +173,66 @@ export const skills = [
 
 // Proyectos reales. Los de empresa van anonimizados (sector, stack y cifras;
 // sin nombres, clientes, URLs ni código): confidential: true.
+// "case" (problema → qué construí → resultado) es lo que se muestra en el inicio;
+// solo aparecen ahí los que tienen featured: true.
 export const experience = [
   // Del más relevante al menos relevante
   {
     slug: 'erp-sector-energetico',
     title: 'ERP a medida para una empresa del sector energético',
+    homeTitle: 'De hojas de cálculo a un sistema central, en una empresa del sector energético',
     date: 'Nov 2025 — hoy',
     duration: '13 meses · en curso',
     description: 'Panel y API que llevan la operación completa: proveedores, materiales, presupuestos, prospectos comerciales, proyectos, planner de operaciones, cartera y contabilidad, más una oferta web que ve el cliente final. 327 endpoints, más de 1.000 archivos de pruebas y un bot de Telegram para el equipo de campo.',
+    case: {
+      problem: 'Cada área llevaba sus datos en hojas de cálculo y herramientas sueltas. Armar una oferta para un cliente era trabajo manual.',
+      built: 'Un solo sistema con 10 módulos, de proveedores y presupuestos a cartera y contabilidad, más una oferta web que el cliente final abre desde un enlace y un bot para el equipo de campo.',
+      // [DATO: tiempo para armar una oferta antes vs. ahora, u otro ahorro medible]
+      result: 'Comercial, operaciones y contabilidad trabajan sobre los mismos datos. La empresa lo usa a diario hace 13 meses.',
+    },
     tech: ['Astro', 'React 19', 'Node.js', 'Express 5', 'MySQL', 'Docker'],
     links: {},
     status: 'Producción',
     confidential: true,
+    featured: true,
+  },
+  {
+    slug: 'reportes-de-obra-telegram',
+    title: 'Reportes de obra por Telegram',
+    homeTitle: 'Reportes de obra que le llegan solos al cliente',
+    date: 'Ago 2026',
+    duration: '4 semanas',
+    description: 'La cuadrilla manda una foto por Telegram; el sistema registra el reporte, archiva la imagen en Google Drive por obra y por mes, y devuelve un enlace donde el cliente ve el avance contado por fechas.',
+    case: {
+      problem: 'Las fotos de avance llegaban sueltas por chat. Nadie sabía dónde quedaban y el cliente las pedía una por una.',
+      built: 'La cuadrilla manda la foto por Telegram y queda registrada y archivada en Google Drive, por obra y por mes.',
+      // [DATO: número de obras o de reportes al mes]
+      result: 'El cliente ve el avance por fechas desde un enlace, sin pedirle nada a nadie.',
+    },
+    tech: ['Node.js', 'Express', 'Telegraf', 'Google Drive API', 'MySQL'],
+    links: {},
+    status: 'Entregado',
+    confidential: true,
+    featured: true,
+  },
+  {
+    slug: 'asistente-requerimientos-claude',
+    title: 'Pedidos del equipo que ya no se pierden en el chat',
+    homeTitle: 'Los pedidos del equipo dejaron de perderse en el chat',
+    date: 'Oct 2026',
+    duration: '',
+    description: 'Mejora de un proceso interno: los pedidos que llegaban como mensajes sueltos ahora se completan con las preguntas correctas y, con un botón de aprobación, quedan registrados como tareas con tipo y prioridad.',
+    case: {
+      problem: 'Los pedidos llegaban como mensajes sueltos por chat, sin contexto ni prioridad, y se perdían antes de llegar a quien los tenía que resolver.',
+      built: 'Un flujo en Telegram que hace las preguntas que faltan (para qué, a quién afecta) y, al aprobarlo con un botón, registra el pedido como tarea con tipo y prioridad.',
+      // [DATO: pedidos procesados o tiempo ahorrado]
+      result: 'Cada pedido queda claro, priorizado y listo para trabajar, en vez de un mensaje perdido.',
+    },
+    tech: ['Telegram', 'GitHub', 'Claude'],
+    links: {},
+    status: 'Uso interno',
+    confidential: true,
+    featured: true,
   },
   {
     slug: 'viernes-agente-telegram',
@@ -139,28 +255,6 @@ export const experience = [
     status: 'Código abierto',
   },
   {
-    slug: 'reportes-de-obra-telegram',
-    title: 'Reportes de obra por Telegram',
-    date: 'Ago 2026',
-    duration: '4 semanas',
-    description: 'La cuadrilla manda una foto por Telegram; la API registra el reporte, archiva la imagen en Google Drive por obra y por mes, y devuelve un enlace público donde el cliente ve el avance contado por fechas.',
-    tech: ['Node.js', 'Express', 'Telegraf', 'Google Drive API', 'MySQL'],
-    links: {},
-    status: 'Entregado',
-    confidential: true,
-  },
-  {
-    slug: 'asistente-requerimientos-claude',
-    title: 'Asistente de requerimientos con Claude',
-    date: 'Oct 2026',
-    duration: '',
-    description: 'Bot de Telegram para convertir una conversación en requerimientos claros: Claude pregunta el porqué, lee el código en solo lectura para ubicar el punto de partida y, al aprobar el borrador con un botón, crea el issue en GitHub con tipo, prioridad y repositorio.',
-    tech: ['Claude Code', 'OpenClaw', 'Telegram', 'GitHub API'],
-    links: {},
-    status: 'Uso interno',
-    confidential: true,
-  },
-  {
     slug: 'quickmin-vscode',
     title: 'Quickmin: extensión de VS Code',
     date: 'Ago 2025',
@@ -175,73 +269,85 @@ export const experience = [
 // Preguntas frecuentes: se muestran en la página y como datos estructurados (FAQPage).
 export const faq = [
   {
-    q: '¿Qué tipo de proyectos de IA desarrollas?',
-    a: 'Agentes de IA que ejecutan tareas por su cuenta, chatbots con contexto para Telegram y otros canales, y automatizaciones que procesan texto con modelos como Claude o Gemini. También integro IA en aplicaciones web que ya existen.',
+    q: '¿Cuánto cuesta?',
+    a: 'Una página web a la medida arranca desde $3.000.000 COP, una mejora de procesos desde $4.000.000 COP y un software web a la medida desde $18.000.000 COP. Después de la llamada recibes el costo exacto por escrito, sin sorpresas.',
   },
   {
-    q: '¿Solo haces la parte de IA o también el resto del producto?',
-    a: 'El producto completo: interfaz, API, base de datos, contenedores y despliegue. Un agente o un chatbot necesita un backend fiable, autenticación y un servidor donde correr, y me encargo de todo eso.',
+    q: '¿Cuánto se demora?',
+    a: 'Una página web o una mejora de procesos toma de 2 a 4 semanas. Un software web a la medida, de 2 a 4 meses, y se entrega por módulos: tu equipo lo empieza a usar antes de que esté completo.',
   },
   {
-    q: '¿Trabajas de forma remota con clientes fuera de Colombia?',
-    a: 'Sí. Trabajo en remoto desde Colombia (UTC−5), un horario compatible con Estados Unidos y Latinoamérica, y publico versiones que puedes abrir y probar desde las primeras semanas.',
+    q: '¿Qué pasa cuando termina el proyecto?',
+    a: 'No desaparezco. Con el plan mensual vigilo que todo funcione, corrijo errores y agrego mejoras. Y si algún día quieres seguir con otro equipo, todo queda documentado y el código es tuyo.',
   },
   {
-    q: '¿Cómo empezamos un proyecto?',
-    a: 'Escríbeme al correo o por LinkedIn contándome qué quieres construir, para cuándo y con qué presupuesto. Con eso preparo una propuesta concreta con alcance, entregables, tiempos y costo.',
+    q: '¿Puedes mejorar la página que ya tenemos?',
+    a: 'Sí. Reviso lo que tienes y te digo si conviene mejorarla o hacerla de nuevo.',
+  },
+  {
+    q: 'No sé de tecnología. ¿Igual puedo trabajar contigo?',
+    a: 'Sí. Tú me explicas cómo funciona tu operación y yo me encargo de lo técnico. Hablamos de horas, errores y clientes, no de código.',
+  },
+  {
+    q: '¿Mis datos están seguros?',
+    a: 'Sí. Los servidores tienen acceso restringido y copias de seguridad, las cuentas quedan a nombre de tu empresa y el código es tuyo.',
+  },
+  {
+    q: '¿Trabajas con empresas fuera de Colombia?',
+    a: 'Sí. Trabajo en remoto con empresas de toda Latinoamérica, en horario de Colombia (UTC−5).',
   },
 ];
 
-// Proceso de un producto desde cero con un cliente.
-// Cada ejemplo sale del ERP para el sector energético (ver experience).
+// Cómo trabajamos: proyecto inicial + plan mensual.
+// Los "caso real" salen del ERP para el sector energético (ver experience).
+// readout: "cifra principal · nota"
 export const process = [
   {
-    step: 'Planear',
-    title: 'Plan y requerimientos',
-    text: 'Una conversación para aterrizar el problema: quién usa el sistema, qué puede hacer cada rol y qué significa "terminado".',
-    output: 'Alcance, roles, requerimientos y propuesta con tiempos y costo.',
-    example: 'Diez módulos definidos con las áreas comercial, de operaciones y contable: proveedores, materiales, presupuestos, prospectos, proyectos, planner, cartera, contabilidad, usuarios y la oferta web para el cliente.',
-    readout: '10 módulos · 3 áreas',
+    step: 'Diagnóstico',
+    title: 'Llamada de diagnóstico',
+    text: 'Me cuentas qué proceso te quita más tiempo o qué necesitas de tu web. Te digo si vale la pena y cómo lo resolvería.',
+    output: 'Una idea clara de qué se puede hacer, qué no y por dónde empezar.',
+    example: 'En el ERP, los 10 módulos se definieron con las áreas comercial, de operaciones y contable.',
+    readout: '20 min · sin costo',
   },
   {
-    step: 'Mapear',
-    title: 'Arquitectura y reglas',
-    text: 'Antes de escribir código definimos los datos, las reglas de negocio y cómo se conectan las piezas.',
-    output: 'Modelo de datos y reglas de arquitectura por escrito.',
-    example: 'Un canon de arquitectura de 11 secciones, igual para el panel y la API: capas, contrato de respuesta, errores, autenticación, validación y pruebas. Cualquier persona o agente de IA que toque el código lo sigue.',
-    readout: '11 reglas · panel y API',
+    step: 'Propuesta',
+    title: 'Propuesta por escrito',
+    text: 'Lo que entra, lo que no, cuánto cuesta y cuándo lo ves funcionando. Sin letra pequeña.',
+    output: 'Alcance, tiempos y costo por escrito.',
+    example: 'Diez módulos definidos y priorizados antes de empezar: proveedores, materiales, presupuestos, prospectos, proyectos, planner, cartera, contabilidad, usuarios y la oferta web.',
+    readout: 'Por escrito · alcance, tiempos y costo',
   },
   {
-    step: 'Diseñar',
-    title: 'Diseño y maquetación',
-    text: 'De las reglas a pantallas reales: jerarquía, estados vacíos, errores y cómo se ve en cada tamaño.',
-    output: 'Guía de marca y UI, y pantallas navegables.',
-    example: 'Una guía de marca y de interfaz propia antes de las pantallas. Más de 15 vistas en Astro con islas de React, mapas para las visitas y reportes PDF del planner y la oferta.',
-    readout: '15+ vistas · reportes PDF',
+    step: 'Construcción',
+    title: 'Avances que puedes probar',
+    text: 'Ves el sistema funcionando desde las primeras semanas, no capturas de pantalla.',
+    output: 'Versiones en línea que tu equipo puede abrir y usar.',
+    example: 'Más de 15 pantallas y reportes PDF, con un entorno de prueba en línea desde el principio.',
+    readout: '2–4 semanas · páginas web y procesos',
   },
   {
-    step: 'Construir',
-    title: 'Implementación',
-    text: 'API, base de datos y app, con pruebas desde el primer día y avances que el cliente puede abrir y tocar.',
-    output: 'Código, pruebas y un entorno de prueba en línea.',
-    example: 'Una API en Node 24 y Express 5 sobre MySQL con 327 endpoints, y más de 1.000 archivos de pruebas automáticas entre el panel (Vitest) y la API (Jest).',
-    readout: '327 endpoints · 1.000+ pruebas',
+    step: 'Lanzamiento',
+    title: 'Sin detener la operación',
+    text: 'Lo pongo en marcha mientras tu equipo sigue trabajando y dejo todo documentado.',
+    output: 'Sistema en uso y documentación de cómo funciona.',
+    example: 'El ERP se publica por versiones, sin detener la operación diaria de la empresa.',
+    readout: 'Por módulos · sin parar la operación',
   },
   {
-    step: 'Lanzar',
-    title: 'Despliegue',
-    text: 'Producción desde temprano: el cliente usa la versión real, no capturas de pantalla.',
-    output: 'Sistema en producción y documentación de operación.',
-    example: 'Panel y API en contenedores Docker en Railway, con la versión de Node fijada en la imagen para que ningún parche llegue a producción sin control. Tareas programadas y un bot de Telegram corren junto a la API.',
-    readout: 'Docker · Railway',
+    step: 'Plan mensual',
+    title: 'Soporte y monitoreo',
+    text: 'Vigilo que todo funcione, corrijo errores y resuelvo las dudas de tu equipo.',
+    output: 'Un sistema que no se queda solo después de la entrega.',
+    example: 'En el ERP, las tareas programadas y el bot del equipo de campo corren todos los días junto al sistema.',
+    readout: 'Cada mes · soporte y monitoreo',
   },
   {
-    step: 'Iterar',
-    title: 'Iterar con el cliente',
-    text: 'Cada comentario del cliente entra como una versión nueva, pequeña y publicada sin detener la operación.',
-    output: 'Versiones cortas con notas de lo nuevo.',
-    example: 'Más de 1.880 commits en 13 meses, publicados por versiones con nombre y sin detener la operación diaria de la empresa.',
-    readout: '1.880+ commits en 13 meses',
+    step: 'Plan mensual',
+    title: 'Mejoras continuas',
+    text: 'Cada mes agregamos lo que tu equipo pide: un reporte, un proceso más, una integración.',
+    output: 'Versiones pequeñas con notas de lo nuevo.',
+    example: '13 meses de mejoras continuas en el ERP: más de 1.880 cambios publicados sin detener la operación.',
+    readout: '13 meses · mejorando el mismo sistema',
   },
-
 ];

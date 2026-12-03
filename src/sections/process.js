@@ -37,7 +37,7 @@ const tile = (p, i) => {
 export function processHTML() {
   return `
     <section class="section wrap" id="proceso">
-      ${sectionHead('04', 'Proceso', 'Cómo trabajamos juntos.', 'Seis etapas, de la primera conversación a la versión que el cliente usa todos los días. Cada una trae cifras reales de una app de gestión que llevé de cero a producción.')}
+      ${sectionHead('04', 'Cómo trabajamos', 'Empezamos con un proyecto. Seguimos con un plan mensual.', 'Primero resolvemos lo que más te duele. Después lo mantengo, lo vigilo y lo mejoro cada mes para que no se quede viejo. Cada etapa trae un caso real.')}
       <div class="bento reveal">
         ${process.map(tile).join('')}
       </div>

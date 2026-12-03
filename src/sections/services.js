@@ -4,7 +4,7 @@ import { sectionHead } from './section-head.js';
 export function servicesHTML() {
   return `
     <section class="section wrap" id="servicios">
-      ${sectionHead('01', 'Servicios', 'IA aplicada, del diseño al despliegue.', 'Trabajo en las capas que necesita un producto con IA para salir a producción: el modelo, la interfaz, la API y la infraestructura. Me adapto al stack y al equipo que ya tienes.')}
+      ${sectionHead('02', 'Servicios', 'Menos desorden, más operación.', 'Tres formas de ordenar tu empresa, y un plan mensual para que lo que construimos siga funcionando y mejorando.')}
       <div class="services">
         ${services.map((s, i) => `
           <article class="service reveal">
@@ -15,7 +15,7 @@ export function servicesHTML() {
           </article>
         `).join('')}
       </div>
-      <p class="section-more"><a class="link-under" href="/servicios/">Ver todos los servicios: agentes, chatbots, integración y automatización con IA</a></p>
+      <p class="section-more"><a class="link-under" href="/servicios/">Ver todos los servicios</a></p>
     </section>
   `;
 }

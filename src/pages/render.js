@@ -1,11 +1,14 @@
 // Páginas internas: servicios, proyectos, contratación, buscador e índices.
 // Devuelve, para cada página, su marcado y sus metadatos SEO.
 // No depende del navegador: se usa al compilar (vite.config.js).
-import { profile, site, experience, process, services, skills } from '../data/portfolio.js';
+import { profile, site, experience, process, services, skills, pricing, bookingHref } from '../data/portfolio.js';
 import { servicePages, projectPages, hirePage } from '../data/pages.js';
 import { serviceNav } from '../data/service-nav.js';
 
-if (JSON.stringify(serviceNav) !== JSON.stringify(servicePages.map(({ slug, nav }) => ({ slug, nav })))) {
+// Servicios visibles: los "hidden" se generan con noindex, pero no se enlazan desde ningún lado
+const visibleServices = servicePages.filter((s) => !s.hidden);
+
+if (JSON.stringify(serviceNav) !== JSON.stringify(visibleServices.map(({ slug, nav }) => ({ slug, nav })))) {
   throw new Error('src/data/service-nav.js no coincide con los servicios de src/data/pages.js');
 }
 import { navHTML } from '../sections/nav.js';
@@ -16,7 +19,7 @@ const em = (s) => s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
 const plain = (s) => s.replace(/\*/g, '');
 const abs = (path) => new URL(path, site.url).href;
 
-const serviceBySlug = Object.fromEntries(servicePages.map((s) => [s.slug, s]));
+const serviceBySlug = Object.fromEntries(visibleServices.map((s) => [s.slug, s]));
 
 // Proyectos con página: los de "experience" que tienen slug
 export const projects = experience.filter((p) => p.slug).map((p) => ({
@@ -62,7 +65,7 @@ function pageHero({ trail, kicker, h1, lead, cta = true }) {
       <h1 class="page-hero__title">${em(h1)}</h1>
       ${lead ? `<p class="page-hero__lead">${lead}</p>` : ''}
       ${cta ? `<div class="hero__cta page-hero__cta">
-        <a href="${profile.linkedin}" target="_blank" rel="noopener" class="btn">Cuéntame tu proyecto ${ICONS.arrow}</a>
+        <a href="${bookingHref}" class="btn"${profile.booking ? ' target="_blank" rel="noopener" data-lead="booking"' : ''}>Agenda una llamada de 20 min ${ICONS.arrow}</a>
         <a href="/${hirePage.slug}/" class="link-under">Cómo trabajo</a>
       </div>` : ''}
     </header>`;
@@ -124,7 +127,7 @@ function servicePage(s) {
   const path = servicePath(s.slug);
   const trail = [HOME, SERVICES, { name: s.nav, path }];
   const related = s.projects.map((slug) => projectBySlug[slug]).filter(Boolean);
-  const others = servicePages.filter((o) => o.slug !== s.slug);
+  const others = visibleServices.filter((o) => o.slug !== s.slug);
 
   const body = [
     pageHero({ trail, kicker: `Servicio · ${profile.role}`, h1: s.h1, lead: s.lead }),
@@ -139,6 +142,7 @@ function servicePage(s) {
 
   return {
     path, type: 'Servicio', title: s.title, description: s.description, h1: plain(s.h1),
+    noindex: Boolean(s.hidden), skipIndex: Boolean(s.hidden),
     keywords: s.keywords, text: [s.lead, ...s.intro, ...s.includes.flat(), ...s.useCases, ...s.faq.flat(), s.tech.join(' ')].join(' '),
     html: shell(body),
     jsonLd: [
@@ -150,8 +154,8 @@ function servicePage(s) {
         description: s.description,
         url: abs(path),
         provider: { '@id': `${site.url}#person` },
-        areaServed: ['Colombia', 'Latinoamérica', 'Estados Unidos'],
-        availableChannel: { '@type': 'ServiceChannel', serviceUrl: profile.linkedin },
+        areaServed: ['Colombia', 'Latinoamérica'],
+        availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs('/#contacto') },
       },
       breadcrumbLd(trail),
       faqLd(s.faq, path),
@@ -214,11 +218,12 @@ function hire() {
   const body = [
     pageHero({ trail, kicker: `Freelance · ${profile.location} · ${profile.timezone}`, h1: hirePage.h1, lead: hirePage.lead }),
     block('Por qué', 'Qué obtienes.', defList(hirePage.why)),
-    block('Servicios', 'Qué puedo construir para ti.', cardList(servicePages.map(serviceCard))),
+    block('Servicios', 'Qué puedo hacer por tu empresa.', cardList(visibleServices.map(serviceCard))),
+    block('Precios', 'Desde cuánto.', `${defList(pricing.items.map((p) => [p.name, `Desde ${p.from} ${pricing.currency} · ${p.time}. ${p.text}`]))}<p class="page-prose" style="margin-top:1rem">${pricing.monthlyNote} ${pricing.note}</p>`),
     block('Cómo empezamos', 'Cuatro pasos.', `<ol class="page-steps">${hirePage.steps.map(([t, d], i) => `
       <li><p class="page-steps__num mono">${String(i + 1).padStart(2, '0')}</p><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`),
-    block('Proceso', 'Seis etapas, un ejemplo real.', `<p class="page-prose">${process.map((s) => s.step).join(' → ')}. Puedes ver cada etapa con cifras reales en la <a class="link-under" href="/#proceso">línea de proceso</a>.</p>`),
-    block('Trabajo', 'Proyectos recientes.', cardList(projects.map(projectCard))),
+    block('Proceso', 'Proyecto inicial y plan mensual.', `<p class="page-prose">${[...new Set(process.map((s) => s.step))].join(' → ')}. Puedes ver cada etapa con un caso real en <a class="link-under" href="/#proceso">cómo trabajamos</a>.</p>`),
+    block('Trabajo', 'Casos reales.', cardList(projects.filter((p) => p.featured).map(projectCard))),
   ].join('');
 
   return {
@@ -233,17 +238,17 @@ function servicesIndex() {
   const path = SERVICES.path;
   const trail = [HOME, SERVICES];
   const body = [
-    pageHero({ trail, kicker: profile.role, h1: 'Servicios de *IA* y desarrollo web.', lead: 'Agentes, chatbots, integraciones y automatizaciones con IA, y el producto completo alrededor: interfaz, API, base de datos y despliegue.' }),
-    block('Todos', null, cardList(servicePages.map(serviceCard))),
+    pageHero({ trail, kicker: profile.role, h1: 'Páginas web, procesos y *software a la medida*.', lead: 'Creo tu página web, ordeno y automatizo tus procesos y construyo el sistema que tu equipo necesita. Lo dejo funcionando y lo sigo mejorando cada mes.' }),
+    block('Todos', null, cardList(visibleServices.map(serviceCard))),
   ].join('');
   return {
-    path, type: 'Página', title: 'Servicios de desarrollo con IA · Freelance en Colombia',
-    description: 'Servicios de un freelance de IA: agentes, chatbots para Telegram y web, integración de Claude y Gemini, automatización, desarrollo fullstack y APIs.',
-    h1: 'Servicios de IA y desarrollo web', keywords: ['servicios', 'desarrollo con IA'], text: servicePages.map((s) => s.nav).join(' '),
+    path, type: 'Página', title: 'Servicios: páginas web, procesos y software a la medida · Colombia',
+    description: 'Páginas web a la medida, mejora y automatización de procesos y software web (ERP, CRM, paneles) para empresas en Colombia y Latam, con soporte mensual.',
+    h1: 'Páginas web, procesos y software a la medida', keywords: ['servicios', 'software a la medida', 'páginas web'], text: visibleServices.map((s) => s.nav).join(' '),
     html: shell(body),
     jsonLd: [
       breadcrumbLd(trail),
-      { '@type': 'ItemList', itemListElement: servicePages.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(servicePath(s.slug)), name: s.nav })) },
+      { '@type': 'ItemList', itemListElement: visibleServices.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(servicePath(s.slug)), name: s.nav })) },
     ],
   };
 }
@@ -252,13 +257,13 @@ function projectsIndex() {
   const path = PROJECTS.path;
   const trail = [HOME, PROJECTS];
   const body = [
-    pageHero({ trail, kicker: 'Casos de estudio', h1: 'Proyectos con *IA* y desarrollo web.', lead: 'Agentes, bots y aplicaciones que construí y que hoy están en producción o en mantenimiento.' }),
+    pageHero({ trail, kicker: 'Casos de estudio', h1: '*Casos* reales.', lead: 'Sistemas, procesos automatizados y proyectos propios que construí y que hoy están en uso. Los de empresa van sin nombre por confidencialidad.' }),
     block('Todos', null, cardList(projects.map(projectCard))),
   ].join('');
   return {
     path, type: 'Página', title: 'Proyectos y casos de estudio · Juan Diego Cabrera',
-    description: 'Casos de estudio de un desarrollador freelance de IA: un ERP en producción, agentes de IA en Telegram, un plugin de Claude Code y automatizaciones con Telegram.',
-    h1: 'Proyectos', keywords: ['proyectos', 'casos de estudio', 'portafolio'], text: projects.map((p) => p.name).join(' '),
+    description: 'Casos de estudio: un ERP a la medida en producción, reportes de obra automáticos, un proceso de pedidos ordenado y proyectos de código abierto.',
+    h1: 'Casos reales', keywords: ['proyectos', 'casos de estudio', 'portafolio'], text: projects.map((p) => p.name).join(' '),
     html: shell(body),
     jsonLd: [
       breadcrumbLd(trail),
@@ -275,7 +280,7 @@ function searchPage() {
     <section class="wrap search-page">
       <form class="search-page__form" action="/buscar/" method="get" role="search">
         <label class="sr-only" for="searchPageInput">Buscar</label>
-        <input id="searchPageInput" class="search-input" type="search" name="q" placeholder="Ej.: chatbot para Telegram" autocomplete="off" />
+        <input id="searchPageInput" class="search-input" type="search" name="q" placeholder="Ej.: página web, ERP, reportes" autocomplete="off" />
         <button class="btn" type="submit">Buscar</button>
       </form>
       <ul class="search-results" id="searchPageResults" aria-live="polite"></ul>
@@ -303,8 +308,9 @@ export function homeSearchEntries(faq) {
   return [
     { path: '/', type: 'Inicio', title: `${profile.name} — ${profile.role}`, text: site.description, keywords: services.map((s) => s.title) },
     ...faq.map((f) => ({ path: '/#preguntas', type: 'Pregunta', title: f.q, text: f.a, keywords: [] })),
-    { path: '/#stack', type: 'Sección', title: 'Stack: herramientas que uso a diario', text: skills.map((s) => s.name).join(' '), keywords: [] },
-    { path: '/#proceso', type: 'Sección', title: 'Proceso: cómo trabajamos juntos', text: process.map((p) => `${p.title} ${p.text}`).join(' '), keywords: [] },
+    { path: '/#precios', type: 'Sección', title: 'Precios', text: pricing.items.map((p) => `${p.name} desde ${p.from} ${pricing.currency}, ${p.time}. ${p.text}`).join(' '), keywords: ['precio', 'cuánto cuesta', 'tarifas'] },
+    { path: '/#stack', type: 'Sección', title: 'Para tu equipo técnico: tecnología que uso', text: skills.map((s) => s.name).join(' '), keywords: [] },
+    { path: '/#proceso', type: 'Sección', title: 'Cómo trabajamos: proyecto inicial y plan mensual', text: process.map((p) => `${p.title} ${p.text}`).join(' '), keywords: [] },
   ];
 }
 
