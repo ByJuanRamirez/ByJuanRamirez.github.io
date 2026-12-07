@@ -1,16 +1,16 @@
 import { Link } from 'react-router';
 import { useApi } from '../../lib/api.js';
-import { dateLabel, money, monthLabel, timeAgo } from '../../lib/format.js';
+import { dateLabel, KIND_LABEL, money, monthLabel } from '../../lib/format.js';
 import { useBoard, useBoardChange } from '../Board.jsx';
 
 export default function Overview() {
   const { board } = useBoard();
   const { data, reload } = useApi(`/boards/${board.id}/summary`);
-  useBoardChange(['goals', 'budget', 'pages'], reload);
+  useBoardChange(['goals', 'budget'], reload);
   if (!data) return <p className="muted">Cargando resumen…</p>;
 
   const cur = board.currency;
-  const { savings, actual, planned, next, pages } = data;
+  const { savings, actual, planned, next, recent } = data;
   const pct = savings.target ? Math.min(100, (savings.saved / savings.target) * 100) : 0;
   const balance = actual.ingreso - actual.gasto - actual.egreso;
   const base = `/app/tableros/${board.id}`;
@@ -61,17 +61,24 @@ export default function Overview() {
             </ul>
           </section>
         )}
-        <section className="card">
-          <h2 className="h3">Páginas recientes</h2>
-          <ul className="list">
-            {pages.map((p) => (
-              <li key={p.id}>
-                <Link to={`${base}/paginas/${p.id}`}>{p.icon || '📄'} {p.title}</Link>
-                <small className="muted">{timeAgo(p.updated_at)}</small>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {board.mode !== 'ahorro' && (
+          <section className="card">
+            <h2 className="h3">Últimos movimientos</h2>
+            {!recent.length && <p className="muted">Aún no hay movimientos.</p>}
+            <ul className="list">
+              {recent.map((e) => (
+                <li key={e.id}>
+                  <span className="entry-main">
+                    <strong>{e.description}</strong>
+                    <small className="muted">{dateLabel(e.entry_date, { day: 'numeric', month: 'short' })} · {KIND_LABEL[e.kind].slice(0, -1)} · {e.created_by_name.split(' ')[0]}</small>
+                    {e.note && <small className="note-inline">{e.note}</small>}
+                  </span>
+                  <span className={e.kind === 'ingreso' ? 'pos' : 'neg'}>{e.kind === 'ingreso' ? '+' : '−'}{money(e.amount, cur)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </div>
   );

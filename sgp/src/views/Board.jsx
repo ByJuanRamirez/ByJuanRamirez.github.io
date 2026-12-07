@@ -9,7 +9,6 @@ import Cursors from '../components/Cursors.jsx';
 import Overview from './board/Overview.jsx';
 import Savings from './board/Savings.jsx';
 import Budget from './board/Budget.jsx';
-import Pages from './board/Pages.jsx';
 import Members from './board/Members.jsx';
 
 const BoardContext = createContext(null);
@@ -47,7 +46,7 @@ export default function Board() {
     const onChanged = (evt) => {
       if (evt.boardId !== Number(boardId)) return;
       if (evt.scope === 'deleted') return navigate('/app', { replace: true });
-      if (evt.scope === 'board' || evt.scope === 'tags') reload();
+      if (evt.scope === 'board') reload();
       listeners.current.forEach((fn) => fn(evt));
     };
     join();
@@ -69,17 +68,16 @@ export default function Board() {
   if (error) return <main className="page"><p className="error">{error.message}</p></main>;
   if (!data) return <main className="page"><p className="muted">Cargando tablero…</p></main>;
 
-  const { board, members, tags } = data;
+  const { board, members } = data;
   const live = online.length >= 2;
   const base = `/app/tableros/${board.id}`;
   const tabs = [
     ['', 'Resumen'],
     ...(board.mode !== 'presupuesto' ? [['ahorro', 'Ahorro']] : []),
     ...(board.mode !== 'ahorro' ? [['presupuesto', 'Presupuesto']] : []),
-    ['paginas', 'Páginas'],
     ['miembros', `Miembros (${members.length})`],
   ];
-  const ctx = { board, members, tags, reloadBoard: reload, subscribe, online, me: user, canvasRef };
+  const ctx = { board, members, reloadBoard: reload, subscribe, online, me: user, canvasRef };
 
   return (
     <BoardContext.Provider value={ctx}>
@@ -108,8 +106,6 @@ export default function Board() {
             <Route index element={<Overview />} />
             <Route path="ahorro" element={<Savings />} />
             <Route path="presupuesto" element={<Budget />} />
-            <Route path="paginas" element={<Pages />} />
-            <Route path="paginas/:pageId" element={<Pages />} />
             <Route path="miembros" element={<Members />} />
           </Routes>
           <Cursors canvasRef={canvasRef} active={live} />

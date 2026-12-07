@@ -103,7 +103,7 @@ export default function Wizard() {
         {step === 'nombre' && (
           <>
             <h1>Crear tablero de trabajo</h1>
-            <p className="muted">Un tablero agrupa metas, presupuesto, páginas y las personas que trabajan en él.</p>
+            <p className="muted">Un tablero agrupa metas, presupuesto y las personas que trabajan en él.</p>
             <label className="field">
               <span>Nombre del tablero</span>
               <input autoFocus required maxLength={120} placeholder="Ej. Hogar 2027, Mis finanzas…" value={name} onChange={(e) => setName(e.target.value)} />

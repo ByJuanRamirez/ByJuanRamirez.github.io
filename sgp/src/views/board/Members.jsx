@@ -69,7 +69,7 @@ export default function Members() {
           <button className="btn btn-ghost btn-sm">Guardar nombre</button>
         </form>
         {isOwner && (
-          <button className="btn btn-ghost btn-sm danger" onClick={() => confirm(`¿Eliminar «${board.name}» con todas sus metas, movimientos y páginas? No se puede deshacer.`)
+          <button className="btn btn-ghost btn-sm danger" onClick={() => confirm(`¿Eliminar «${board.name}» con todas sus metas y movimientos? No se puede deshacer.`)
             && api(`/boards/${board.id}`, { method: 'DELETE' }).then(() => navigate('/app'))}>
             Eliminar tablero
           </button>

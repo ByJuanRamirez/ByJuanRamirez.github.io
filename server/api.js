@@ -37,6 +37,7 @@ function oneOf(v, list, field) {
   if (!list.includes(v)) throw httpError(400, `${field} no es válido`);
   return v;
 }
+const noteInput = (v) => str(v, 'La nota', { max: 2000, required: false }) || null;
 const id = (v) => {
   const n = Number(v);
   if (!Number.isInteger(n) || n <= 0) throw httpError(404, 'No encontrado');
@@ -65,28 +66,7 @@ const BOARD_OF = {
   installment: 'SELECT g.board_id FROM savings_installments i JOIN savings_goals g ON g.id = i.goal_id WHERE i.id = ?',
   category: 'SELECT board_id FROM budget_categories WHERE id = ?',
   entry: 'SELECT board_id FROM budget_entries WHERE id = ?',
-  tag: 'SELECT board_id FROM tags WHERE id = ?',
-  page: 'SELECT board_id FROM pages WHERE id = ?',
 };
-
-// ---------- Tags ----------
-async function setTags(q, entity, entityId, tagIds, boardId) {
-  if (!Array.isArray(tagIds)) return;
-  await q('DELETE FROM taggings WHERE entity = ? AND entity_id = ?', [entity, entityId]);
-  const ids = [...new Set(tagIds.map(Number).filter(Number.isInteger))];
-  if (!ids.length) return;
-  const valid = await q('SELECT id FROM tags WHERE board_id = ? AND id IN (?)', [boardId, ids]);
-  if (valid.length) {
-    await q('INSERT INTO taggings (tag_id, entity, entity_id) VALUES ?', [valid.map((t) => [t.id, entity, entityId])]);
-  }
-}
-async function withTags(entity, rows) {
-  if (!rows.length) return rows;
-  const links = await query('SELECT tag_id, entity_id FROM taggings WHERE entity = ? AND entity_id IN (?)', [
-    entity, rows.map((r) => r.id),
-  ]);
-  return rows.map((r) => ({ ...r, tags: links.filter((l) => l.entity_id === r.id).map((l) => l.tag_id) }));
-}
 
 // ---------- CSRF: toda petición que modifica exige un encabezado propio ----------
 api.use((req, _res, next) => {
@@ -180,7 +160,7 @@ function goalInput(g) {
   return goal;
 }
 
-async function insertGoal(q, boardId, userId, goal, tags) {
+async function insertGoal(q, boardId, userId, goal) {
   const r = await q(
     `INSERT INTO savings_goals (board_id, name, target_amount, start_date, end_date, frequency, reminder_time, notes, created_by)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -188,7 +168,6 @@ async function insertGoal(q, boardId, userId, goal, tags) {
   );
   const rows = buildInstallments(goal).map((i) => [r.insertId, i.seq, i.due_date, i.amount]);
   await q('INSERT INTO savings_installments (goal_id, seq, due_date, amount) VALUES ?', [rows]);
-  await setTags(q, 'goal', r.insertId, tags, boardId);
   return r.insertId;
 }
 
@@ -214,21 +193,12 @@ api.post('/boards', ah(async (req, res) => {
     await q('INSERT INTO board_members (board_id, user_id, role) VALUES ?', [[
       [r.insertId, req.user.id, 'owner'], ...valid.map((u) => [r.insertId, u.id, 'member']),
     ]]);
-    if (goal) await insertGoal(q, r.insertId, req.user.id, goal, []);
+    if (goal) await insertGoal(q, r.insertId, req.user.id, goal);
     if (categories.length) {
       await q('INSERT INTO budget_categories (board_id, name, kind, planned_amount) VALUES ?', [
         categories.map((c) => [r.insertId, c.name, c.kind, c.planned_amount]),
       ]);
     }
-    await q('INSERT INTO pages (board_id, title, icon, content, created_by) VALUES (?, ?, ?, ?, ?)', [
-      r.insertId, 'Bienvenida', '📌',
-      JSON.stringify([
-        { id: 'b1', type: 'h1', text: `Tablero «${name}»` },
-        { id: 'b2', type: 'p', text: 'Usa las páginas para describir proyectos, anotar acuerdos y llevar el paso a paso de tus ahorros.' },
-        { id: 'b3', type: 'todo', text: 'Definir el primer objetivo', checked: false },
-      ]),
-      req.user.id,
-    ]);
     return { boardId: r.insertId, added: valid };
   });
   for (const u of added) {
@@ -245,8 +215,7 @@ api.get('/boards/:id', ah(async (req, res) => {
      WHERE m.board_id = ? ORDER BY m.role DESC, u.name`,
     [board.id],
   );
-  const tags = await query('SELECT id, name, color FROM tags WHERE board_id = ? ORDER BY name', [board.id]);
-  res.json({ board, members, tags });
+  res.json({ board, members });
 }));
 
 api.patch('/boards/:id', ah(async (req, res) => {
@@ -289,29 +258,10 @@ api.delete('/boards/:id/members/:userId', ah(async (req, res) => {
   res.json({ ok: true });
 }));
 
-// ---------- Tags ----------
-api.post('/boards/:id/tags', ah(async (req, res) => {
-  const board = await boardFor(req, req.params.id);
-  const name = str(req.body?.name, 'El nombre del tag', { max: 60 });
-  const color = /^#[0-9a-f]{6}$/i.test(req.body?.color || '') ? req.body.color : '#1f5eff';
-  const existing = await one('SELECT id, name, color FROM tags WHERE board_id = ? AND name = ?', [board.id, name]);
-  if (existing) return res.json({ tag: existing });
-  const r = await query('INSERT INTO tags (board_id, name, color) VALUES (?, ?, ?)', [board.id, name, color]);
-  emitBoard(board.id, 'tags');
-  res.status(201).json({ tag: { id: r.insertId, name, color } });
-}));
-
-api.delete('/tags/:id', ah(async (req, res) => {
-  const boardId = await ownerBoard(req, BOARD_OF.tag, req.params.id);
-  await query('DELETE FROM tags WHERE id = ?', [id(req.params.id)]);
-  emitBoard(boardId, 'tags');
-  res.json({ ok: true });
-}));
-
 // ---------- Ahorro ----------
 api.get('/boards/:id/goals', ah(async (req, res) => {
   const board = await boardFor(req, req.params.id);
-  const goals = await withTags('goal', await query('SELECT * FROM savings_goals WHERE board_id = ? ORDER BY created_at', [board.id]));
+  const goals = await query('SELECT * FROM savings_goals WHERE board_id = ? ORDER BY created_at', [board.id]);
   const inst = goals.length
     ? await query(
         `SELECT i.*, u.name AS paid_by_name FROM savings_installments i LEFT JOIN users u ON u.id = i.paid_by
@@ -325,7 +275,7 @@ api.get('/boards/:id/goals', ah(async (req, res) => {
 api.post('/boards/:id/goals', ah(async (req, res) => {
   const board = await boardFor(req, req.params.id);
   const goal = goalInput(req.body || {});
-  const goalId = await tx((q) => insertGoal(q, board.id, req.user.id, goal, req.body?.tags));
+  const goalId = await tx((q) => insertGoal(q, board.id, req.user.id, goal));
   emitBoard(board.id, 'goals');
   res.status(201).json({ id: goalId });
 }));
@@ -341,7 +291,6 @@ api.patch('/goals/:id', ah(async (req, res) => {
       await q('UPDATE savings_goals SET reminder_time = ? WHERE id = ?', [`${b.reminder_time}:00`, goalId]);
       await q('UPDATE savings_installments SET notified_at = NULL WHERE goal_id = ? AND paid_at IS NULL AND due_date >= CURDATE()', [goalId]);
     }
-    await setTags(q, 'goal', goalId, b.tags, boardId);
   });
   emitBoard(boardId, 'goals');
   res.json({ ok: true });
@@ -350,7 +299,6 @@ api.patch('/goals/:id', ah(async (req, res) => {
 api.delete('/goals/:id', ah(async (req, res) => {
   const boardId = await ownerBoard(req, BOARD_OF.goal, req.params.id);
   await query('DELETE FROM savings_goals WHERE id = ?', [id(req.params.id)]);
-  await query("DELETE FROM taggings WHERE entity = 'goal' AND entity_id = ?", [id(req.params.id)]);
   emitBoard(boardId, 'goals');
   res.json({ ok: true });
 }));
@@ -361,6 +309,7 @@ api.post('/installments/:id/pay', ah(async (req, res) => {
   const inst = await one('SELECT * FROM savings_installments WHERE id = ?', [id(req.params.id)]);
   const paid = req.body?.amount !== undefined ? amount(req.body.amount) : inst.amount;
   await query('UPDATE savings_installments SET paid_amount = ?, paid_at = UTC_TIMESTAMP(), paid_by = ? WHERE id = ?', [paid, req.user.id, inst.id]);
+  if (req.body?.note !== undefined) await query('UPDATE savings_installments SET note = ? WHERE id = ?', [noteInput(req.body.note), inst.id]);
   emitBoard(boardId, 'goals');
   res.json({ ok: true });
 }));
@@ -379,6 +328,7 @@ api.patch('/installments/:id', ah(async (req, res) => {
   const instId = id(req.params.id);
   if (b.due_date !== undefined) await query('UPDATE savings_installments SET due_date = ?, notified_at = NULL WHERE id = ?', [date(b.due_date), instId]);
   if (b.amount !== undefined) await query('UPDATE savings_installments SET amount = ? WHERE id = ?', [amount(b.amount), instId]);
+  if (b.note !== undefined) await query('UPDATE savings_installments SET note = ? WHERE id = ?', [noteInput(b.note), instId]);
   emitBoard(boardId, 'goals');
   res.json({ ok: true });
 }));
@@ -388,12 +338,12 @@ api.get('/boards/:id/budget', ah(async (req, res) => {
   const board = await boardFor(req, req.params.id);
   const month = /^\d{4}-\d{2}$/.test(req.query.month || '') ? req.query.month : new Date().toISOString().slice(0, 7);
   const categories = await query('SELECT * FROM budget_categories WHERE board_id = ? ORDER BY kind, name', [board.id]);
-  const entries = await withTags('entry', await query(
+  const entries = await query(
     `SELECT e.*, u.name AS created_by_name FROM budget_entries e JOIN users u ON u.id = e.created_by
      WHERE e.board_id = ? AND e.entry_date >= ? AND e.entry_date < DATE_ADD(?, INTERVAL 1 MONTH)
      ORDER BY e.entry_date DESC, e.id DESC`,
     [board.id, `${month}-01`, `${month}-01`],
-  ));
+  );
   res.json({ month, categories, entries });
 }));
 
@@ -432,6 +382,7 @@ async function entryInput(b, boardId) {
     kind,
     category_id: categoryId,
     description: str(b.description, 'La descripción', { max: 255 }),
+    note: noteInput(b.note),
     amount: amount(b.amount),
     entry_date: date(b.entry_date),
   };
@@ -440,16 +391,12 @@ async function entryInput(b, boardId) {
 api.post('/boards/:id/entries', ah(async (req, res) => {
   const board = await boardFor(req, req.params.id);
   const e = await entryInput(req.body || {}, board.id);
-  const entryId = await tx(async (q) => {
-    const r = await q(
-      'INSERT INTO budget_entries (board_id, category_id, kind, description, amount, entry_date, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)',
-      [board.id, e.category_id, e.kind, e.description, e.amount, e.entry_date, req.user.id],
-    );
-    await setTags(q, 'entry', r.insertId, req.body?.tags, board.id);
-    return r.insertId;
-  });
+  const r = await query(
+    'INSERT INTO budget_entries (board_id, category_id, kind, description, note, amount, entry_date, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    [board.id, e.category_id, e.kind, e.description, e.note, e.amount, e.entry_date, req.user.id],
+  );
   emitBoard(board.id, 'budget');
-  res.status(201).json({ id: entryId });
+  res.status(201).json({ id: r.insertId });
 }));
 
 api.patch('/entries/:id', ah(async (req, res) => {
@@ -457,12 +404,9 @@ api.patch('/entries/:id', ah(async (req, res) => {
   const entryId = id(req.params.id);
   const current = await one('SELECT * FROM budget_entries WHERE id = ?', [entryId]);
   const e = await entryInput({ ...current, ...req.body }, boardId);
-  await tx(async (q) => {
-    await q('UPDATE budget_entries SET category_id = ?, kind = ?, description = ?, amount = ?, entry_date = ? WHERE id = ?', [
-      e.category_id, e.kind, e.description, e.amount, e.entry_date, entryId,
-    ]);
-    await setTags(q, 'entry', entryId, req.body?.tags, boardId);
-  });
+  await query('UPDATE budget_entries SET category_id = ?, kind = ?, description = ?, note = ?, amount = ?, entry_date = ? WHERE id = ?', [
+    e.category_id, e.kind, e.description, e.note, e.amount, e.entry_date, entryId,
+  ]);
   emitBoard(boardId, 'budget');
   res.json({ ok: true });
 }));
@@ -470,7 +414,6 @@ api.patch('/entries/:id', ah(async (req, res) => {
 api.delete('/entries/:id', ah(async (req, res) => {
   const boardId = await ownerBoard(req, BOARD_OF.entry, req.params.id);
   await query('DELETE FROM budget_entries WHERE id = ?', [id(req.params.id)]);
-  await query("DELETE FROM taggings WHERE entity = 'entry' AND entity_id = ?", [id(req.params.id)]);
   emitBoard(boardId, 'budget');
   res.json({ ok: true });
 }));
@@ -498,75 +441,13 @@ api.get('/boards/:id/summary', ah(async (req, res) => {
     [board.id, `${month}-01`, `${month}-01`],
   );
   const planned = await query('SELECT kind, SUM(planned_amount) AS total FROM budget_categories WHERE board_id = ? GROUP BY kind', [board.id]);
-  const pages = await query('SELECT id, title, icon, updated_at FROM pages WHERE board_id = ? ORDER BY updated_at DESC LIMIT 5', [board.id]);
   const byKind = (rows) => Object.fromEntries(KINDS.map((k) => [k, Number(rows.find((r) => r.kind === k)?.total || 0)]));
-  res.json({ month, savings, next, actual: byKind(totals), planned: byKind(planned), pages });
-}));
-
-// ---------- Páginas tipo Notion ----------
-api.get('/boards/:id/pages', ah(async (req, res) => {
-  const board = await boardFor(req, req.params.id);
-  const pages = await withTags('page', await query(
-    'SELECT id, parent_id, title, icon, updated_at FROM pages WHERE board_id = ? ORDER BY created_at',
+  const recent = await query(
+    `SELECT e.id, e.kind, e.description, e.note, e.amount, e.entry_date, u.name AS created_by_name
+     FROM budget_entries e JOIN users u ON u.id = e.created_by WHERE e.board_id = ? ORDER BY e.entry_date DESC, e.id DESC LIMIT 5`,
     [board.id],
-  ));
-  res.json({ pages });
-}));
-
-api.post('/boards/:id/pages', ah(async (req, res) => {
-  const board = await boardFor(req, req.params.id);
-  let parentId = req.body?.parent_id ? Number(req.body.parent_id) : null;
-  if (parentId && !(await one('SELECT id FROM pages WHERE id = ? AND board_id = ?', [parentId, board.id]))) parentId = null;
-  const r = await query('INSERT INTO pages (board_id, parent_id, title, icon, content, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?)', [
-    board.id, parentId, str(req.body?.title || 'Sin título', 'El título'), req.body?.icon || null,
-    JSON.stringify([{ id: 'b1', type: 'p', text: '' }]), req.user.id, req.user.id,
-  ]);
-  emitBoard(board.id, 'pages');
-  res.status(201).json({ id: r.insertId });
-}));
-
-api.get('/pages/:id', ah(async (req, res) => {
-  await ownerBoard(req, BOARD_OF.page, req.params.id);
-  const [page] = await withTags('page', await query(
-    `SELECT p.*, u.name AS updated_by_name FROM pages p LEFT JOIN users u ON u.id = p.updated_by WHERE p.id = ?`,
-    [id(req.params.id)],
-  ));
-  let content = [];
-  try { content = JSON.parse(page.content || '[]'); } catch { /* contenido dañado: página vacía */ }
-  res.json({ page: { ...page, content } });
-}));
-
-api.patch('/pages/:id', ah(async (req, res) => {
-  const boardId = await ownerBoard(req, BOARD_OF.page, req.params.id);
-  const pageId = id(req.params.id);
-  const b = req.body || {};
-  await tx(async (q) => {
-    if (b.title !== undefined) await q('UPDATE pages SET title = ? WHERE id = ?', [str(b.title, 'El título', { required: false }) || 'Sin título', pageId]);
-    if (b.icon !== undefined) await q('UPDATE pages SET icon = ? WHERE id = ?', [String(b.icon || '').slice(0, 16) || null, pageId]);
-    if (b.content !== undefined) {
-      if (!Array.isArray(b.content)) throw httpError(400, 'Contenido inválido');
-      const json = JSON.stringify(b.content);
-      if (json.length > 2_000_000) throw httpError(413, 'La página es demasiado grande');
-      await q('UPDATE pages SET content = ? WHERE id = ?', [json, pageId]);
-    }
-    if (b.parent_id !== undefined) {
-      const parentId = b.parent_id ? Number(b.parent_id) : null;
-      if (parentId === pageId) throw httpError(400, 'Una página no puede estar dentro de sí misma');
-      await q('UPDATE pages SET parent_id = ? WHERE id = ?', [parentId, pageId]);
-    }
-    await q('UPDATE pages SET updated_by = ? WHERE id = ?', [req.user.id, pageId]);
-    await setTags(q, 'page', pageId, b.tags, boardId);
-  });
-  // El contenido ya viaja por socket mientras se escribe; aquí solo se avisa que la lista cambió
-  emitBoard(boardId, 'pages', { pageId, by: req.user.id, structural: b.title !== undefined || b.icon !== undefined || b.tags !== undefined || b.parent_id !== undefined });
-  res.json({ ok: true });
-}));
-
-api.delete('/pages/:id', ah(async (req, res) => {
-  const boardId = await ownerBoard(req, BOARD_OF.page, req.params.id);
-  await query('DELETE FROM pages WHERE id = ?', [id(req.params.id)]);
-  emitBoard(boardId, 'pages', { structural: true });
-  res.json({ ok: true });
+  );
+  res.json({ month, savings, next, actual: byKind(totals), planned: byKind(planned), recent });
 }));
 
 // ---------- Notificaciones y Web Push ----------

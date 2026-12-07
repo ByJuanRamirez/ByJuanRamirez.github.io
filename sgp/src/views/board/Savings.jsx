@@ -4,7 +4,7 @@ import { dateLabel, money } from '../../lib/format.js';
 import { FREQUENCIES, todayISO } from '../../shared/schedule.js';
 import { useBoard, useBoardChange } from '../Board.jsx';
 import GoalFields, { emptyGoal } from '../../components/GoalFields.jsx';
-import TagPicker, { TagList } from '../../components/TagPicker.jsx';
+import Note from '../../components/Note.jsx';
 import Modal from '../../components/Modal.jsx';
 
 function Goal({ goal, currency, onChange }) {
@@ -19,8 +19,8 @@ function Goal({ goal, currency, onChange }) {
 
   const run = async (fn) => { try { await fn(); onChange(); } catch (e) { alert(e.message); } };
   const togglePaid = (i) => run(() => api(`/installments/${i.id}/pay`, { method: i.paid_at ? 'DELETE' : 'POST' }));
+  const saveNote = (i, note) => run(() => api(`/installments/${i.id}`, { method: 'PATCH', body: { note } }));
   const moveDate = (i, due_date) => run(() => api(`/installments/${i.id}`, { method: 'PATCH', body: { due_date } }));
-  const setTags = (tags) => run(() => api(`/goals/${goal.id}`, { method: 'PATCH', body: { tags } }));
   const setReminder = (reminder_time) => run(() => api(`/goals/${goal.id}`, { method: 'PATCH', body: { reminder_time } }));
   const saveNotes = () => run(() => api(`/goals/${goal.id}`, { method: 'PATCH', body: { notes } }));
   const remove = () => confirm(`¿Eliminar la meta «${goal.name}» y todas sus cuotas?`) && run(() => api(`/goals/${goal.id}`, { method: 'DELETE' }));
@@ -33,7 +33,6 @@ function Goal({ goal, currency, onChange }) {
           <p className="muted tiny">
             {FREQUENCIES[goal.frequency]} · {goal.installments.length} cuotas · hasta {dateLabel(goal.end_date)} · aviso {goal.reminder_time.slice(0, 5)}
           </p>
-          <TagList ids={goal.tags} />
         </div>
         <div className="goal-amount">
           <strong>{money(saved, currency)}</strong>
@@ -49,13 +48,12 @@ function Goal({ goal, currency, onChange }) {
 
       <div className="goal-actions">
         <button className="btn btn-ghost btn-sm" onClick={() => setOpen(!open)}>{open ? 'Ocultar cuotas' : 'Ver cuotas'}</button>
-        <button className="btn btn-ghost btn-sm" onClick={() => setEditing(!editing)}>{editing ? 'Cerrar' : 'Tags y notas'}</button>
+        <button className="btn btn-ghost btn-sm" onClick={() => setEditing(!editing)}>{editing ? 'Cerrar' : 'Recordatorio y notas'}</button>
         <button className="btn btn-ghost btn-sm danger" onClick={remove}>Eliminar</button>
       </div>
 
       {editing && (
         <div className="stack goal-edit">
-          <TagPicker value={goal.tags} onChange={setTags} />
           <label className="field field-inline">
             <span>Hora del recordatorio</span>
             <input type="time" defaultValue={goal.reminder_time.slice(0, 5)} onBlur={(e) => e.target.value && setReminder(e.target.value)} />
@@ -72,7 +70,7 @@ function Goal({ goal, currency, onChange }) {
       {open && (
         <div className="table-wrap">
           <table className="table">
-            <thead><tr><th>#</th><th>Fecha</th><th>Cuota</th><th>Estado</th><th /></tr></thead>
+            <thead><tr><th>#</th><th>Fecha</th><th>Cuota</th><th>Estado</th><th>Nota</th><th /></tr></thead>
             <tbody>
               {goal.installments.map((i) => {
                 const status = i.paid_at ? 'ok' : i.due_date < today ? 'late' : i.due_date === today ? 'today' : '';
@@ -89,6 +87,7 @@ function Goal({ goal, currency, onChange }) {
                         : status === 'late' ? <span className="neg">Atrasada</span>
                           : status === 'today' ? <strong>Hoy</strong> : <span className="muted">Pendiente</span>}
                     </td>
+                    <td className="td-note"><Note value={i.note} onSave={(note) => saveNote(i, note)} /></td>
                     <td><button className={`btn btn-sm ${i.paid_at ? 'btn-ghost' : 'btn-primary'}`} onClick={() => togglePaid(i)}>{i.paid_at ? 'Deshacer' : 'Ya ahorré'}</button></td>
                   </tr>
                 );
@@ -106,7 +105,6 @@ export default function Savings() {
   const { data, reload } = useApi(`/boards/${board.id}/goals`);
   const [creating, setCreating] = useState(false);
   const [goal, setGoal] = useState(emptyGoal);
-  const [tags, setTags] = useState([]);
   const [error, setError] = useState('');
   useBoardChange('goals', reload);
 
@@ -114,10 +112,9 @@ export default function Savings() {
     e.preventDefault();
     setError('');
     try {
-      await api(`/boards/${board.id}/goals`, { method: 'POST', body: { ...goal, tags } });
+      await api(`/boards/${board.id}/goals`, { method: 'POST', body: goal });
       setCreating(false);
       setGoal(emptyGoal());
-      setTags([]);
       reload();
     } catch (err) {
       setError(err.message);
@@ -138,7 +135,6 @@ export default function Savings() {
         <Modal title="Nueva meta de ahorro" onClose={() => setCreating(false)}>
           <form onSubmit={create} className="stack">
             <GoalFields goal={goal} onChange={setGoal} currency={board.currency} />
-            <div className="field"><span>Tags</span><TagPicker value={tags} onChange={setTags} /></div>
             {error && <p className="error">{error}</p>}
             <div className="wizard-actions">
               <button type="button" className="btn btn-ghost" onClick={() => setCreating(false)}>Cancelar</button>

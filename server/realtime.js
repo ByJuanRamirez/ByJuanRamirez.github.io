@@ -83,12 +83,6 @@ export function initRealtime(httpServer) {
       });
     });
 
-    // Edición en vivo de una página: se reenvía a los demás; se guarda por la API
-    socket.on('page:edit', ({ pageId, title, icon, content, blockId } = {}) => {
-      if (!socket.data.boardId) return;
-      socket.to(room(socket.data.boardId)).emit('page:edit', { pageId, title, icon, content, blockId: blockId ?? null, user });
-    });
-
     socket.on('disconnect', () => leave(socket));
   });
 

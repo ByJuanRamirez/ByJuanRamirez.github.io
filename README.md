@@ -51,8 +51,8 @@ npm run down        # detiene los contenedores (los datos quedan en el volumen s
 - **Sin registro abierto.** El primer administrador se crea al arrancar si la base está vacía, con `SGP_ADMIN_EMAIL` y `SGP_ADMIN_PASSWORD` (en local: `admin@sgp.local` / `cambia-esta-clave`; cámbialos en `.env`, ver `.env.example`). Después, los usuarios los crea un administrador en `/app/admin`, o desde la terminal: `docker compose exec app npm run sgp:user -- --email ana@correo.com --name "Ana"`.
 - **Flujo:** iniciar sesión → crear tablero → anclar usuarios validados (se salta si eres la única persona; se pueden anclar después) → elegir ahorro, presupuesto o ambos → meta, plazo y cuotas, o ingresos, gastos y egresos.
 - **Recordatorios:** cada cuota de ahorro se avisa en su fecha, a la hora elegida, por Web Push (PWA) y dentro de la app. Cada persona los activa en «Mi cuenta». Las llaves VAPID se generan y guardan en la base la primera vez.
-- **Tags y páginas** tipo Notion (bloques, atajos `# `, `- `, `[] `, `/` para el menú, subpáginas).
-- **En vivo:** con dos o más personas en el mismo tablero se ven los punteros de los demás y las ediciones de páginas en tiempo real.
+- **Notas:** cada movimiento (ingreso, gasto, egreso) y cada cuota de ahorro puede llevar una nota opcional, editable en el lugar.
+- **En vivo:** con dos o más personas en el mismo tablero se ven los punteros de los demás y los cambios aparecen al instante.
 
 | Parte | Dónde |
 | --- | --- |
