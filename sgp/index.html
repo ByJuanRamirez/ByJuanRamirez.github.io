@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SGP · Sistema de Gestión Personal</title>
+    <meta name="description" content="Tableros de ahorro y presupuesto personal, individuales o compartidos." />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f5f8fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#060b16" media="(prefers-color-scheme: dark)" />
+    <link rel="manifest" href="/sgp.webmanifest" />
+    <link rel="icon" type="image/png" href="/sgp-192.png" />
+    <link rel="apple-touch-icon" href="/sgp-apple.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SGP" />
+    <script>
+      (function () {
+        var d = document.documentElement, t;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.dataset.theme = t;
+      })();
+    </script>
+    <!--ssr-state-->
+  </head>
+  <body>
+    <div id="root"><!--ssr-outlet--></div>
+    <script type="module" src="/src/entry-client.jsx"></script>
+  </body>
+</html>

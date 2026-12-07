@@ -1,0 +1,39 @@
+# Un solo comando levanta todo: docker compose up --build  (o npm run up)
+# Portafolio + SGP en http://localhost:8080 · login en http://localhost:8080/login
+name: sgp
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: sgp
+      MYSQL_USER: sgp
+      MYSQL_PASSWORD: ${SGP_DB_PASSWORD:-sgp_local}
+      MYSQL_ROOT_PASSWORD: ${SGP_DB_ROOT_PASSWORD:-sgp_root_local}
+    volumes:
+      - sgp-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Para usar la base de Railway en local, define DATABASE_URL en .env con la URL pública de MySQL
+      DATABASE_URL: ${DATABASE_URL:-mysql://sgp:${SGP_DB_PASSWORD:-sgp_local}@db:3306/sgp}
+      SGP_ADMIN_EMAIL: ${SGP_ADMIN_EMAIL:-admin@sgp.local}
+      SGP_ADMIN_PASSWORD: ${SGP_ADMIN_PASSWORD:-cambia-esta-clave}
+      SGP_ADMIN_NAME: ${SGP_ADMIN_NAME:-Administrador}
+      SGP_TZ: ${SGP_TZ:-America/Bogota}
+    ports:
+      - "${PORT:-8080}:8080"
+
+volumes:
+  sgp-mysql:

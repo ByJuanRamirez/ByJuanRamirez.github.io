@@ -1,7 +1,11 @@
 node_modules
 dist
+dist-sgp
+dist-pages
 .git
 .github
-.agents
 .claude
+.agents
+.env
+*.log
 skills-lock.json
