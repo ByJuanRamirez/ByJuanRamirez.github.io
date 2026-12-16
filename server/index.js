@@ -94,6 +94,10 @@ async function renderSgp(req, res, next) {
 app.get(['/login', '/app', '/app/*splat'], attachUser, renderSgp);
 
 // ---------- Portafolio estático ----------
+// El sitio dejó de ofrecer servicios: las páginas viejas (servicios y contratación) van al perfil
+app.get(['/servicios', '/servicios/*splat', '/contratar-desarrollador-freelance-ia', '/contratar-desarrollador-freelance-ia/*splat'],
+  (_req, res) => res.redirect(301, '/'));
+
 app.use('/assets', express.static(path.join(PORTFOLIO, 'assets'), { maxAge: '1y', immutable: true, index: false }));
 app.use(express.static(PORTFOLIO, { extensions: ['html'] }));
 

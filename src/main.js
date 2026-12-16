@@ -4,7 +4,6 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import './style.css';
 import { renderApp } from './app.js';
-import { mountProcess } from './sections/process.js';
 import { mountSearch } from './search.js';
 
 // ── Montar ─────────────────────────────────────────────────
@@ -12,7 +11,6 @@ import { mountSearch } from './search.js';
 // en desarrollo se pinta aquí. Las páginas internas siempre llegan prerenderizadas.
 const app = document.getElementById('app');
 if (!app.firstElementChild) app.innerHTML = renderApp();
-mountProcess();
 mountSearch();
 
 // ── Tema ───────────────────────────────────────────────────
@@ -76,17 +74,20 @@ if (timeEl) { tick(); setInterval(tick, 30_000); }
 
 // ── Contadores ─────────────────────────────────────────────
 function countUp(el) {
-  const match = el.textContent.match(/^(\d+)(.*)$/);
+  // "13", "1.880+" o "2,5+": se anima la parte entera; el resto queda como sufijo
+  const match = el.textContent.match(/^(\d{1,3}(?:\.\d{3})+|\d+)(.*)$/);
   if (!match || reduceMotion) return;
   const [, num, suffix] = match;
-  const target = parseInt(num, 10);
-  const pad = num.length;
+  const grouped = num.includes('.');
+  const target = parseInt(num.replace(/\./g, ''), 10);
+  const pad = grouped ? 0 : num.length;
+  const show = (n) => (grouped ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : String(n).padStart(pad, '0'));
   const t0 = performance.now();
   const dur = 1100;
   const step = (now) => {
     const p = Math.min((now - t0) / dur, 1);
     const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = String(Math.round(target * eased)).padStart(pad, '0') + suffix;
+    el.textContent = show(Math.round(target * eased)) + suffix;
     if (p < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -96,9 +97,6 @@ function countUp(el) {
 // Escalonar hijos dentro de cada grupo
 document.querySelectorAll('.reveal-child').forEach((el) => {
   el.style.setProperty('--d', `${[...el.parentElement.children].indexOf(el) * 90}ms`);
-});
-document.querySelectorAll('.services').forEach((group) => {
-  [...group.children].forEach((el, i) => el.style.setProperty('--d', `${(i % 4) * 90}ms`));
 });
 
 const reveal = (el) => {

@@ -4,7 +4,7 @@
 // - El índice (/search-index.json) se genera al compilar y se carga al abrir.
 // - Si Google Analytics está activo, cada búsqueda se registra como evento "search".
 
-const SUGGESTIONS = ['página web', 'automatización de procesos', 'ERP', 'precios', 'plan mensual', 'reportes'];
+const SUGGESTIONS = ['ERP', 'Node.js', 'React', 'Python', 'automatización', 'Telegram'];
 
 let indexPromise;
 const loadIndex = () =>
@@ -39,7 +39,7 @@ export function search(items, q) {
       if (s) hits++;
       score += s;
     }
-    if (it.type === 'Servicio') score *= 1.15;
+    if (it.type === 'Proyecto') score *= 1.15;
     return { it, score: hits === qs.length ? score * 2 : score, hits };
   }).filter((r) => r.score > 0);
   scored.sort((a, b) => b.hits - a.hits || b.score - a.score);
@@ -83,7 +83,7 @@ function resultsHTML(results, q) {
     return `<li class="search-hint mono">Prueba con: ${SUGGESTIONS.map((s) => `<button type="button" class="search-chip" data-suggest="${s}">${s}</button>`).join('')}</li>`;
   }
   if (!results.length) {
-    return `<li class="search-hint">Sin resultados para «${escapeHTML(q)}». Mira todos los <a class="link-under" href="/servicios/">servicios</a> o <a class="link-under" href="/proyectos/">proyectos</a>.</li>`;
+    return `<li class="search-hint">Sin resultados para «${escapeHTML(q)}». Mira todos los <a class="link-under" href="/proyectos/">proyectos</a>.</li>`;
   }
   return results.map((r, i) => `
     <li>
@@ -139,7 +139,7 @@ function mountDialog() {
   dialog.innerHTML = `
     <form class="search-dialog__form" action="/buscar/" method="get" role="search">
       <label class="sr-only" for="searchDialogInput">Buscar</label>
-      <input id="searchDialogInput" class="search-input" type="search" name="q" placeholder="Busca un servicio, proyecto o tecnología…" autocomplete="off" />
+      <input id="searchDialogInput" class="search-input" type="search" name="q" placeholder="Busca un proyecto, tecnología o experiencia…" autocomplete="off" />
       <button type="button" class="search-dialog__close mono" data-close>Esc</button>
     </form>
     <ul class="search-results" aria-live="polite"></ul>`;

@@ -1,4 +1,4 @@
-import { experience } from '../data/portfolio.js';
+import { projects } from '../data/portfolio.js';
 import { ICONS } from '../icons.js';
 import { sectionHead } from './section-head.js';
 
@@ -6,7 +6,7 @@ const STATUS = { 'Producción': 'live', 'Código abierto': 'oss', 'Entregado': '
 const hasLink = (url) => url && url !== '#';
 
 export function workHTML() {
-  const rows = experience.filter((p) => p.featured).map((p) => {
+  const rows = projects.filter((p) => p.featured).map((p) => {
     const links = [
       hasLink(p.links?.live)   && `<a href="${p.links.live}" target="_blank" rel="noopener">Ver sitio ${ICONS.arrow}</a>`,
       hasLink(p.links?.github) && `<a href="${p.links.github}" target="_blank" rel="noopener">Código ${ICONS.arrow}</a>`,
@@ -18,7 +18,7 @@ export function workHTML() {
         <div class="project__main">
           <h3 class="project__title">${p.slug ? `<a href="/proyectos/${p.slug}/">${p.homeTitle || p.title}</a>` : p.homeTitle || p.title}</h3>
           ${p.case ? `<dl class="project__case">
-            <div><dt class="mono">Problema</dt><dd>${p.case.problem}</dd></div>
+            <div><dt class="mono">Contexto</dt><dd>${p.case.problem}</dd></div>
             <div><dt class="mono">Qué construí</dt><dd>${p.case.built}</dd></div>
             <div><dt class="mono">Resultado</dt><dd>${p.case.result}</dd></div>
           </dl>` : `<p class="project__desc">${p.description}</p>`}
@@ -38,7 +38,7 @@ export function workHTML() {
 
   return `
     <section class="section wrap" id="proyectos">
-      ${sectionHead('03', 'Casos', 'Casos reales.', 'Empresas que dejaron las hojas de cálculo y los chats sueltos. Van sin nombre por confidencialidad.')}
+      ${sectionHead('03', 'Proyectos', 'Proyectos destacados.', 'Sistemas en producción y proyectos de código abierto. Los de empresa van sin nombre por confidencialidad.')}
       <ol class="projects">${rows}</ol>
       <p class="section-more"><a class="link-under" href="/proyectos/">Ver todos los proyectos</a></p>
     </section>

@@ -1,6 +1,6 @@
 // ============================================================
-// DATOS DEL PORTAFOLIO — Juan Diego Cabrera Ramírez
-// Edita este archivo para actualizar el contenido del sitio
+// DATOS DEL PERFIL — Juan Diego Cabrera Ramírez
+// Edita este archivo para actualizar el contenido del sitio.
 // ============================================================
 
 // Datos del sitio para SEO, analítica y verificación de buscadores.
@@ -9,11 +9,11 @@ export const site = {
   url: 'https://byjuanramirez.com/',
   lang: 'es',
   locale: 'es_CO',
-  title: 'Páginas web y software a la medida en Colombia · Juan Diego Cabrera',
+  title: 'Juan Diego Cabrera Ramírez · Desarrollador de software full stack en Colombia',
   description:
-    'Páginas web a la medida, automatización de procesos y software web (ERP, CRM, paneles) para empresas en Colombia y Latam, con soporte mensual. Agenda una llamada de 20 min sin costo.',
-  shareTitle: 'Juan Diego Cabrera — Páginas web y software a la medida',
-  shareDescription: 'Menos Excel, WhatsApp y copiar y pegar. Páginas web, procesos automatizados y software a la medida para empresas en Colombia y Latam.',
+    'Desarrollador de software en Colombia con más de 2 años y medio de experiencia: aplicaciones web con Node.js, React y MySQL, automatización de procesos con Python y Google Apps Script, e integración de IA. Experiencia, proyectos y contacto.',
+  shareTitle: 'Juan Diego Cabrera Ramírez — Desarrollador de software',
+  shareDescription: 'Desarrollador full stack en Colombia: aplicaciones web, automatización de procesos e IA. Mantengo en producción el ERP de una empresa del sector energético.',
   ogImage: 'og-image.jpg',
   github: 'https://github.com/ByJuanRamirez',
   // Google Analytics 4: ID de medición, p. ej. 'G-XXXXXXXXXX'
@@ -28,154 +28,168 @@ export const profile = {
   name: 'Juan Diego Cabrera Ramírez',
   shortName: 'Juan Diego',
   handle: '@ByJuanRamirez',
-  role: 'Desarrollador de software a la medida',
+  role: 'Desarrollador de software',
+  focus: 'Full stack · Automatización · IA',
   avatar: '/perfil.jpeg',
   email: 'hola@byjuanramirez.com',
-  // [DATO: enlace para agendar la llamada (Cal.com, Calendly, Google Calendar)].
-  // Vacío: los botones "Agenda una llamada" abren un correo con el asunto ya escrito.
-  booking: '',
   linkedin: 'https://www.linkedin.com/in/byjuanramirez/',
+  github: 'https://github.com/ByJuanRamirez',
+  // Hoja de vida en PDF dentro de public/ (p. ej. '/cv-juan-diego-cabrera.pdf').
+  // Vacío: no se muestra el botón "Descargar CV".
+  cv: '',
   location: 'Colombia',
   timezone: 'UTC−5',
-  yearsExperience: '3+',
-  available: true,
+  yearsExperience: 'más de 2 años y medio',
+  // true: muestra "Abierto a oportunidades" en la portada
+  openToWork: true,
 };
 
-// Destino de todos los botones "Agenda una llamada"
-export const bookingHref = profile.booking
-  || `mailto:${profile.email}?subject=${encodeURIComponent('Agendar llamada de 20 min')}`;
+// Destino de los botones "Escríbeme"
+export const contactHref = `mailto:${profile.email}?subject=${encodeURIComponent('Oportunidad laboral')}`;
 
 export const hero = {
   // Las palabras entre *asteriscos* se resaltan con el color de acento
-  headline: 'Páginas web y *software a la medida* para que tu empresa crezca *sin desorden.*',
+  headline: 'Desarrollador de software que convierte *procesos manuales* en *sistemas que se usan.*',
   intro:
-    'Para startups y empresas de 20 a 200 personas en Colombia y Latam. Creo tu página web, ordeno y automatizo tus procesos y construyo el sistema que tu equipo necesita. Lo dejo funcionando y lo sigo mejorando cada mes.',
+    'Soy Juan Diego, desarrollador full stack en Colombia. Construyo aplicaciones web con Node.js, React y MySQL, automatizo procesos con Python, JavaScript y Google Apps Script, e integro IA donde aporta. Hoy mantengo en producción el ERP de una empresa del sector energético.',
 };
 
-// Dolores del cliente, en su lenguaje (sección "¿Te suena esto?")
-export const pains = [
-  {
-    title: 'Tu página web no te trae clientes.',
-    text: 'No explica bien lo que haces, no aparece en Google o no tienes una. Quien te busca no encuentra cómo escribirte.',
-  },
-  {
-    title: 'Todo vive en Excel y WhatsApp.',
-    text: 'Cada área tiene su versión de los datos. Para saber cómo va un proyecto hay que preguntar en tres chats.',
-  },
-  {
-    title: 'Tu equipo pierde horas copiando y pegando.',
-    text: 'Tus sistemas no se hablan. Alguien pasa datos a mano todos los días, arma reportes y a veces se equivoca.',
-  },
+// Cifras verificables (ERP en producción y experiencia)
+export const facts = [
+  { value: '2,5+', label: 'años de experiencia como desarrollador de software' },
+  { value: '13', label: 'meses manteniendo en producción el ERP de una empresa del sector energético' },
+  { value: '327', label: 'endpoints de API diseñados y cubiertos con pruebas en ese sistema' },
+  { value: '1.880+', label: 'commits publicados por versiones, sin detener la operación' },
 ];
 
-export const services = [
-  {
-    title: 'Páginas web a la medida',
-    page: 'paginas-web-a-la-medida',
-    text: 'Una web que explica lo que haces, aparece en Google y convierte visitas en clientes. Diseño propio, rápida y fácil de actualizar.',
-    tags: ['Diseño a la medida', 'SEO', 'Formularios', 'Agenda'],
-  },
-  {
-    title: 'Mejora y automatización de procesos',
-    page: 'automatizacion-con-ia',
-    text: 'Reviso cómo trabaja tu equipo, conecto tus sistemas y elimino el copiar y pegar. Reportes que se generan solos y menos errores.',
-    tags: ['Procesos', 'Integraciones', 'Reportes'],
-  },
-  {
-    title: 'Software web a la medida',
-    page: 'desarrollo-web-fullstack',
-    text: 'Un ERP, CRM o panel que reemplaza las hojas de cálculo, con permisos por área y reportes listos.',
-    tags: ['ERP', 'CRM', 'Paneles'],
-  },
-  {
-    title: 'Soporte y mejora cada mes',
-    page: '',
-    text: 'Lo que construyo no se entrega y se olvida. Lo vigilo, corrijo lo que falle y agrego mejoras cada mes para que crezca con tu empresa.',
-    tags: ['Monitoreo', 'Soporte', 'Mejoras'],
-  },
-];
-
-// Precios de referencia del proyecto inicial (COP). "price" en número para los datos estructurados.
-export const pricing = {
-  items: [
-    {
-      name: 'Página web a la medida',
-      service: 'paginas-web-a-la-medida',
-      from: '$3.000.000',
-      price: 3000000,
-      time: '2–4 semanas',
-      text: 'Diseño propio, hasta 6 secciones, SEO básico, formulario y botón de WhatsApp.',
-    },
-    {
-      name: 'Mejora de procesos',
-      service: 'automatizacion-con-ia',
-      from: '$4.000.000',
-      price: 4000000,
-      time: '2–4 semanas',
-      text: 'Diagnóstico de un proceso + automatización: integraciones, reportes automáticos o flujos sin copiar y pegar.',
-    },
-    {
-      name: 'Software web a la medida',
-      service: 'desarrollo-web-fullstack',
-      from: '$18.000.000',
-      price: 18000000,
-      time: '2–4 meses',
-      text: 'ERP, CRM o panel, entregado por módulos.',
-    },
+// Sección "Perfil profesional"
+export const about = {
+  paragraphs: [
+    'Desarrollador de software con más de 2 años y medio de experiencia en desarrollo web y automatización de procesos. Me especializo en transformar tareas manuales en flujos de trabajo eficientes con Python, JavaScript y Google Apps Script, y en construir aplicaciones web completas: base de datos, API y la interfaz que usa el equipo.',
+    'Empecé automatizando procesos internos en la UNAD y hoy trabajo como freelance, donde diseño y mantengo sistemas que empresas usan a diario. Me importa que el código quede probado, documentado y fácil de continuar por otra persona.',
+    'Aprendo de forma continua en Platzi, con foco en integrar inteligencia artificial al desarrollo: prompt engineering, agentes y herramientas como Claude Code para escribir, revisar y depurar código más rápido.',
   ],
-  currency: 'COP',
-  // [DATO: planes mensuales (nombre, precio y qué incluye)]. Mientras esté vacío se muestra solo la nota general.
-  monthlyPlans: [],
-  monthlyNote: 'Al terminar el proyecto sigue el plan mensual: monitoreo, soporte y mejoras para que el sistema crezca con tu empresa. Te lo detallo en la propuesta.',
-  note: 'Los servidores y el dominio quedan a nombre de tu empresa.',
+  details: [
+    ['Rol', 'Desarrollador de software full stack'],
+    ['Experiencia', 'Más de 2 años y medio'],
+    ['Ubicación', 'Colombia (UTC−5)'],
+    ['Fuerte en', 'Node.js, React, MySQL, Python, Google Apps Script, automatización e IA'],
+    ['Disponibilidad', 'Abierto a ofertas de empleo y proyectos'],
+  ],
 };
 
-// Razones para confiar (sección "Por qué confiar en mí")
-export const trust = [
-  ['Un sistema en producción hace 13 meses.', 'No es un prototipo: una empresa del sector energético opera con él todos los días.'],
-  ['Hablas con quien construye.', 'Sin intermediarios ni cuentas que pasan de mano en mano.'],
-  ['Queda funcionando y documentado.', 'No te entrego una carpeta: te entrego algo que tu equipo ya usa.'],
-  ['Todo queda a tu nombre.', 'El código es tuyo, y los servidores y el dominio quedan a nombre de tu empresa.'],
+// Experiencia laboral, de la más reciente a la más antigua
+export const jobs = [
+  {
+    role: 'Desarrollador de software freelance',
+    org: 'Independiente',
+    place: 'Remoto',
+    period: '2025 — hoy',
+    current: true,
+    summary: 'Desarrollo de proyectos independientes de software y soluciones web a la medida para empresas.',
+    bullets: [
+      'Diseño y mantengo el ERP de una empresa del sector energético: 10 módulos, 327 endpoints y más de 1.000 archivos de pruebas, en uso diario desde hace 13 meses.',
+      'Construí un sistema de reportes de obra por Telegram que archiva cada foto en Google Drive por obra y por mes, y le da al cliente un enlace con el avance por fechas.',
+      'Automaticé la recepción de pedidos internos con Claude y Telegram: cada pedido se completa con las preguntas que faltan y queda como tarea en GitHub con tipo y prioridad.',
+      'Publico herramientas de código abierto: un agente de Telegram que escribe sus propias integraciones, un plugin de Claude Code y una extensión de VS Code.',
+    ],
+    tech: ['Node.js', 'Express', 'React', 'Astro', 'MySQL', 'Docker', 'Claude API', 'Telegram'],
+  },
+  {
+    role: 'Gestor y desarrollador de software',
+    org: 'UNAD',
+    orgFull: 'Universidad Nacional Abierta y a Distancia',
+    place: 'Colombia',
+    period: 'Mar 2024 — Dic 2025',
+    summary: 'Desarrollo de herramientas internas y automatización de procesos institucionales.',
+    bullets: [
+      'Automaticé procesos repetitivos con Python y Google Apps Script, agilizando la operación interna.',
+      'Desarrollé interfaces web internas e intuitivas con HTML5, CSS3 y Bootstrap.',
+      'Integré las herramientas de Google Workspace con JavaScript para centralizar y conectar datos institucionales.',
+      'Trabajé con equipos internos para identificar cuellos de botella operativos y proponer soluciones de software.',
+      'Me encargué del mantenimiento preventivo y la optimización del código de las herramientas existentes.',
+    ],
+    tech: ['Python', 'Google Apps Script', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap'],
+  },
 ];
 
-// [DATO: testimonios]. Formato: { quote: '...', name: '...', role: 'Cargo', company: 'Empresa o sector' }.
-// El bloque solo aparece cuando hay al menos uno.
-export const testimonials = [];
-
+// Habilidades técnicas, agrupadas por categoría
 export const skills = [
   { name: 'JavaScript',   category: 'Frontend' },
   { name: 'TypeScript',   category: 'Frontend' },
   { name: 'React',        category: 'Frontend' },
   { name: 'Astro',        category: 'Frontend' },
-  { name: 'Tailwind CSS', category: 'Frontend' },
+  { name: 'HTML5 · CSS3', category: 'Frontend' },
+  { name: 'Tailwind CSS · Bootstrap', category: 'Frontend' },
 
   { name: 'Node.js',      category: 'Backend' },
   { name: 'Express',      category: 'Backend' },
+  { name: 'APIs REST',    category: 'Backend' },
   { name: 'MySQL',        category: 'Backend' },
   { name: 'Jest · Vitest', category: 'Backend' },
+
+  { name: 'Python',             category: 'Automatización' },
+  { name: 'Google Apps Script', category: 'Automatización' },
+  { name: 'Google Workspace APIs', category: 'Automatización' },
+  { name: 'Notion API',         category: 'Automatización' },
+  { name: 'Bots de Telegram',   category: 'Automatización' },
 
   { name: 'Claude API',   category: 'IA' },
   { name: 'Claude Code',  category: 'IA' },
   { name: 'Gemini',       category: 'IA' },
-  { name: 'OpenClaw',     category: 'IA' },
-  { name: 'Bots de Telegram', category: 'IA' },
+  { name: 'Prompt engineering', category: 'IA' },
+  { name: 'Agentes de IA', category: 'IA' },
 
-  { name: 'Docker',       category: 'Infra' },
-  { name: 'Railway',      category: 'Infra' },
-  { name: 'Linux',        category: 'Infra' },
+  { name: 'Git · GitHub',  category: 'Infra' },
+  { name: 'Docker',        category: 'Infra' },
+  { name: 'Linux · Bash',  category: 'Infra' },
+  { name: 'Railway',       category: 'Infra' },
   { name: 'GitHub Actions', category: 'Infra' },
-
-  { name: 'Google Drive API', category: 'Integraciones' },
-  { name: 'Google Calendar',  category: 'Integraciones' },
-  { name: 'Notion API',       category: 'Integraciones' },
-  { name: 'GitHub API',       category: 'Integraciones' },
 ];
 
-// Proyectos reales. Los de empresa van anonimizados (sector, stack y cifras;
+// Formación académica y certificados
+export const education = {
+  title: 'Desarrollo web e IA',
+  school: 'Platzi',
+  mode: 'Aprendizaje activo y continuo',
+  bullets: [
+    'Certificaciones en JavaScript (incluido asincronismo), HTML, CSS, Mobile First, ingeniería de software y diseño para programadores.',
+    'Enfoque actual: prompt engineering y uso avanzado de herramientas de inteligencia artificial para escribir código y depurar más rápido.',
+  ],
+  courses: [
+    'Curso de Vite.js',
+    'Curso de Python',
+    'Curso de Docker: Fundamentos',
+    'Curso de Configuración de Entorno de Desarrollo en Windows',
+    'Curso Básico de Programación Orientada a Objetos con JavaScript',
+    'Curso de Closures y Scope en JavaScript',
+    'Curso Práctico de JavaScript',
+    'Curso de Gestión de Dependencias y Paquetes con NPM',
+    'Curso de Asincronismo con JavaScript',
+    'Curso de ECMAScript 6+',
+    'Curso de Transformaciones y Transiciones en CSS',
+    'Curso de Diseño para Developers',
+    'Curso de Diseño Web con CSS Grid y Flexbox',
+    'Curso Básico de JavaScript',
+    'Curso Práctico de HTML y CSS',
+    'Curso de Introducción a la Terminal y Línea de Comandos',
+    'Curso de Responsive Design: Maquetación Mobile First',
+  ],
+};
+
+// Cómo trabajo (bloque inferior de contacto)
+export const principles = [
+  ['Código probado.', 'Pruebas automáticas desde el principio: el ERP tiene más de 1.000 archivos de pruebas.'],
+  ['En producción, no en prototipo.', 'Publico por versiones pequeñas y sin detener la operación de quien usa el sistema.'],
+  ['Documentado para el equipo.', 'Arquitectura escrita y decisiones explicadas, para que cualquiera pueda continuar el trabajo.'],
+  ['IA como herramienta.', 'Uso Claude Code y prompt engineering para escribir, revisar y depurar código más rápido.'],
+];
+
+// Proyectos. Los de empresa van anonimizados (sector, stack y cifras;
 // sin nombres, clientes, URLs ni código): confidential: true.
-// "case" (problema → qué construí → resultado) es lo que se muestra en el inicio;
+// "case" (contexto → qué construí → resultado) es lo que se muestra en el inicio;
 // solo aparecen ahí los que tienen featured: true.
-export const experience = [
+export const projects = [
   // Del más relevante al menos relevante
   {
     slug: 'erp-sector-energetico',
@@ -243,6 +257,7 @@ export const experience = [
     tech: ['Node.js', 'React', 'Gemini', 'OpenClaw', 'Telegram', 'Docker'],
     links: { github: 'https://github.com/ByJuanRamirez/viernes-ia' },
     status: 'Código abierto',
+    featured: true,
   },
   {
     slug: 'tcia-animaciones-con-claude',
@@ -263,91 +278,5 @@ export const experience = [
     tech: ['JavaScript', 'VS Code API'],
     links: { github: 'https://github.com/ByJuanRamirez/quickmin-vscode' },
     status: 'Código abierto',
-  },
-];
-
-// Preguntas frecuentes: se muestran en la página y como datos estructurados (FAQPage).
-export const faq = [
-  {
-    q: '¿Cuánto cuesta?',
-    a: 'Una página web a la medida arranca desde $3.000.000 COP, una mejora de procesos desde $4.000.000 COP y un software web a la medida desde $18.000.000 COP. Después de la llamada recibes el costo exacto por escrito, sin sorpresas.',
-  },
-  {
-    q: '¿Cuánto se demora?',
-    a: 'Una página web o una mejora de procesos toma de 2 a 4 semanas. Un software web a la medida, de 2 a 4 meses, y se entrega por módulos: tu equipo lo empieza a usar antes de que esté completo.',
-  },
-  {
-    q: '¿Qué pasa cuando termina el proyecto?',
-    a: 'No desaparezco. Con el plan mensual vigilo que todo funcione, corrijo errores y agrego mejoras. Y si algún día quieres seguir con otro equipo, todo queda documentado y el código es tuyo.',
-  },
-  {
-    q: '¿Puedes mejorar la página que ya tenemos?',
-    a: 'Sí. Reviso lo que tienes y te digo si conviene mejorarla o hacerla de nuevo.',
-  },
-  {
-    q: 'No sé de tecnología. ¿Igual puedo trabajar contigo?',
-    a: 'Sí. Tú me explicas cómo funciona tu operación y yo me encargo de lo técnico. Hablamos de horas, errores y clientes, no de código.',
-  },
-  {
-    q: '¿Mis datos están seguros?',
-    a: 'Sí. Los servidores tienen acceso restringido y copias de seguridad, las cuentas quedan a nombre de tu empresa y el código es tuyo.',
-  },
-  {
-    q: '¿Trabajas con empresas fuera de Colombia?',
-    a: 'Sí. Trabajo en remoto con empresas de toda Latinoamérica, en horario de Colombia (UTC−5).',
-  },
-];
-
-// Cómo trabajamos: proyecto inicial + plan mensual.
-// Los "caso real" salen del ERP para el sector energético (ver experience).
-// readout: "cifra principal · nota"
-export const process = [
-  {
-    step: 'Diagnóstico',
-    title: 'Llamada de diagnóstico',
-    text: 'Me cuentas qué proceso te quita más tiempo o qué necesitas de tu web. Te digo si vale la pena y cómo lo resolvería.',
-    output: 'Una idea clara de qué se puede hacer, qué no y por dónde empezar.',
-    example: 'En el ERP, los 10 módulos se definieron con las áreas comercial, de operaciones y contable.',
-    readout: '20 min · sin costo',
-  },
-  {
-    step: 'Propuesta',
-    title: 'Propuesta por escrito',
-    text: 'Lo que entra, lo que no, cuánto cuesta y cuándo lo ves funcionando. Sin letra pequeña.',
-    output: 'Alcance, tiempos y costo por escrito.',
-    example: 'Diez módulos definidos y priorizados antes de empezar: proveedores, materiales, presupuestos, prospectos, proyectos, planner, cartera, contabilidad, usuarios y la oferta web.',
-    readout: 'Por escrito · alcance, tiempos y costo',
-  },
-  {
-    step: 'Construcción',
-    title: 'Avances que puedes probar',
-    text: 'Ves el sistema funcionando desde las primeras semanas, no capturas de pantalla.',
-    output: 'Versiones en línea que tu equipo puede abrir y usar.',
-    example: 'Más de 15 pantallas y reportes PDF, con un entorno de prueba en línea desde el principio.',
-    readout: '2–4 semanas · páginas web y procesos',
-  },
-  {
-    step: 'Lanzamiento',
-    title: 'Sin detener la operación',
-    text: 'Lo pongo en marcha mientras tu equipo sigue trabajando y dejo todo documentado.',
-    output: 'Sistema en uso y documentación de cómo funciona.',
-    example: 'El ERP se publica por versiones, sin detener la operación diaria de la empresa.',
-    readout: 'Por módulos · sin parar la operación',
-  },
-  {
-    step: 'Plan mensual',
-    title: 'Soporte y monitoreo',
-    text: 'Vigilo que todo funcione, corrijo errores y resuelvo las dudas de tu equipo.',
-    output: 'Un sistema que no se queda solo después de la entrega.',
-    example: 'En el ERP, las tareas programadas y el bot del equipo de campo corren todos los días junto al sistema.',
-    readout: 'Cada mes · soporte y monitoreo',
-  },
-  {
-    step: 'Plan mensual',
-    title: 'Mejoras continuas',
-    text: 'Cada mes agregamos lo que tu equipo pide: un reporte, un proceso más, una integración.',
-    output: 'Versiones pequeñas con notas de lo nuevo.',
-    example: '13 meses de mejoras continuas en el ERP: más de 1.880 cambios publicados sin detener la operación.',
-    readout: '13 meses · mejorando el mismo sistema',
   },
 ];

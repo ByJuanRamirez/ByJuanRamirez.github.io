@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 //   de IA reciben el contenido completo sin ejecutar JavaScript.
 // - Genera <head> (title, description, Open Graph, Twitter, JSON-LD,
 //   verificación de buscadores y Google Analytics) desde src/data/portfolio.js.
-// - Genera las páginas internas (servicios, proyectos, contratación, buscador)
+// - Genera las páginas internas (proyectos y buscador)
 //   a partir de src/pages/render.js, usando dist/index.html como plantilla.
 // - Emite sitemap.xml y search-index.json (índice del buscador).
 // ============================================================
@@ -18,55 +18,31 @@ const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/"/g, '&quot;')
   .replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function jsonLd({ site, profile, services, skills, faq, pricing }) {
+function jsonLd({ site, profile, skills, jobs, education }) {
   const url = site.url;
   const person = {
     '@type': 'Person',
     '@id': `${url}#person`,
     name: profile.name,
+    givenName: 'Juan Diego',
+    familyName: 'Cabrera Ramírez',
     alternateName: profile.handle.replace('@', ''),
     jobTitle: profile.role,
     description: site.description,
     url,
     image: `${url}perfil.jpeg`,
     address: { '@type': 'PostalAddress', addressCountry: 'CO' },
-    knowsAbout: [
-      'Páginas web a la medida', 'Software a la medida', 'Automatización de procesos', 'ERP', 'CRM', 'Inteligencia artificial',
-      ...skills.map((s) => s.name),
-    ],
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: profile.role,
+      occupationLocation: { '@type': 'Country', name: 'Colombia' },
+      skills: skills.map((s) => s.name).join(', '),
+    },
+    worksFor: jobs.filter((j) => j.current).map((j) => ({ '@type': 'Organization', name: j.org })),
+    alumniOf: { '@type': 'EducationalOrganization', name: education.school },
+    knowsAbout: ['Desarrollo de software', 'Desarrollo web full stack', 'Automatización de procesos', 'Inteligencia artificial', ...skills.map((s) => s.name)],
     knowsLanguage: ['es'],
     sameAs: [profile.linkedin, site.github].filter(Boolean),
-  };
-
-  const service = {
-    '@type': 'ProfessionalService',
-    '@id': `${url}#service`,
-    name: `${profile.name} — ${profile.role}`,
-    description: site.description,
-    url,
-    image: `${url}${site.ogImage}`,
-    logo: `${url}logo.png`,
-    founder: { '@id': `${url}#person` },
-    provider: { '@id': `${url}#person` },
-    areaServed: [
-      { '@type': 'Country', name: 'Colombia' },
-      { '@type': 'Place', name: 'Latinoamérica' },
-    ],
-    availableLanguage: 'es',
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Servicios',
-      itemListElement: services.map((s) => {
-        const price = pricing.items.find((p) => p.service === s.page);
-        return {
-          '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: s.title, description: s.text },
-          ...(price && {
-            priceSpecification: { '@type': 'PriceSpecification', minPrice: price.price, priceCurrency: pricing.currency },
-          }),
-        };
-      }),
-    },
   };
 
   const website = {
@@ -94,17 +70,7 @@ function jsonLd({ site, profile, services, skills, faq, pricing }) {
     dateModified: new Date().toISOString(),
   };
 
-  const faqPage = {
-    '@type': 'FAQPage',
-    '@id': `${url}#faq`,
-    mainEntity: faq.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  };
-
-  return [person, service, website, page, faqPage];
+  return [person, website, page];
 }
 
 const ldScript = (graph) =>
@@ -125,7 +91,7 @@ function seoHead(data, page) {
 
   let graph;
   if (page) {
-    const [person, , website] = jsonLd(data);
+    const [person, website] = jsonLd(data);
     graph = [
       person,
       website,
@@ -186,7 +152,7 @@ function seoHead(data, page) {
     tags.push(
       `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(site.ga4Id)}"></script>`,
       `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(site.ga4Id)}');` +
-        // Clics en agenda, correo o LinkedIn = contacto: se registran como evento "generate_lead"
+        // Clics en correo, CV o LinkedIn = contacto: se registran como evento "generate_lead"
         `document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lead],a[href^="mailto:"],a[href*="linkedin.com"]');if(a)gtag('event','generate_lead',{method:a.dataset.lead||(a.href.indexOf('mailto:')===0?'email':'linkedin'),link_url:a.href});});</script>`,
     );
   }
@@ -202,43 +168,46 @@ const fillPage = (html, head, body) => html
 function searchIndex(data, pages, render) {
   const clip = (s) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 1200);
   return JSON.stringify([
-    ...render.homeSearchEntries(data.faq),
+    ...render.homeSearchEntries(),
     ...pages.filter((p) => !p.skipIndex),
   ].map((p) => ({ path: p.path, type: p.type, title: String(p.h1 || p.title).replace(/\.$/, ''), keywords: p.keywords || [], text: clip(p.text || p.description) })));
 }
 
 // llms.txt: resumen del sitio para buscadores y asistentes con IA (llmstxt.org)
-function llmsTxt({ site, profile, services, faq, pricing }, pages) {
+function llmsTxt({ site, profile, about, jobs, skills, education }, pages) {
   const abs = (p) => new URL(p, site.url).href;
   const list = (type) => pages.filter((p) => p.type === type && !p.noindex)
     .map((p) => `- [${String(p.h1 || p.title).replace(/\.$/, '')}](${abs(p.path)}): ${p.description}`).join('\n');
+  const groups = skills.reduce((acc, s) => ((acc[s.category] ||= []).push(s.name), acc), {});
   return `# ${profile.name} — ${profile.role}
 
 > ${site.description}
 
-Freelance remoto desde ${profile.location} (${profile.timezone}). Contacto: ${abs('/#contacto')} · ${profile.email}
+${about.paragraphs.join('\n\n')}
 
-## Precios de referencia
-${pricing.items.map((p) => `- ${p.name}: desde ${p.from} ${pricing.currency}, ${p.time}. ${p.text}`).join('\n')}
-- ${pricing.monthlyNote} ${pricing.note}
+Ubicación: ${profile.location} (${profile.timezone}). Contacto: ${profile.email} · ${profile.linkedin} · ${profile.github}
 
-## Servicios
-${list('Servicio')}
+## Experiencia
+${jobs.map((j) => `### ${j.role} — ${j.orgFull ? `${j.org} (${j.orgFull})` : j.org}, ${j.period}
+${j.summary}
+${j.bullets.map((b) => `- ${b}`).join('\n')}
+Tecnologías: ${j.tech.join(', ')}`).join('\n\n')}
+
+## Habilidades
+${Object.entries(groups).map(([c, n]) => `- ${c}: ${n.join(', ')}`).join('\n')}
+
+## Formación
+- ${education.title} — ${education.school} (${education.mode}). ${education.bullets.join(' ')}
+- Certificados: ${education.courses.join('; ')}.
 
 ## Proyectos
 ${list('Proyecto')}
-
-## Contratar
-- [Cómo trabajar conmigo](${abs('/contratar-desarrollador-freelance-ia/')}): proceso, tiempos y cómo pedir una propuesta.
-
-## Preguntas frecuentes
-${faq.map((f) => `- ${f.q} ${f.a}`).join('\n')}
 `;
 }
 
 function sitemap(data, pages) {
   const today = new Date().toISOString().slice(0, 10);
-  const prio = (p) => (p === '/' ? '1.0' : p.startsWith('/servicios/') || p.startsWith('/contratar') ? '0.9' : '0.7');
+  const prio = (p) => (p === '/' ? '1.0' : p === '/proyectos/' ? '0.9' : '0.7');
   const urls = ['/', ...pages.filter((p) => !p.noindex).map((p) => p.path)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">

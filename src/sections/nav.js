@@ -1,12 +1,12 @@
-import { profile, bookingHref } from '../data/portfolio.js';
+import { profile } from '../data/portfolio.js';
 import { ICONS } from '../icons.js';
 
 const LINKS = [
-  { href: '/servicios/', label: 'Servicios' },
-  { href: '/proyectos/', label: 'Casos' },
-  { href: '/#proceso',   label: 'Cómo trabajo' },
-  { href: '/#precios',   label: 'Precios' },
-  { href: '/#preguntas', label: 'Preguntas' },
+  { href: '/#perfil',      label: 'Perfil' },
+  { href: '/#experiencia', label: 'Experiencia' },
+  { href: '/proyectos/',   label: 'Proyectos' },
+  { href: '/#stack',       label: 'Habilidades' },
+  { href: '/#formacion',   label: 'Formación' },
 ];
 
 export function navHTML() {
@@ -28,7 +28,7 @@ export function navHTML() {
             <span class="icon-btn__sun">${ICONS.sun}</span>
             <span class="icon-btn__moon">${ICONS.moon}</span>
           </button>
-          <a href="${bookingHref}" class="btn btn--small"${profile.booking ? ' target="_blank" rel="noopener" data-lead="booking"' : ''}>Agendar llamada</a>
+          <a href="#contacto" class="btn btn--small">Contacto</a>
         </div>
       </div>
     </header>

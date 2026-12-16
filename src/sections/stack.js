@@ -9,7 +9,7 @@ export function stackHTML() {
 
   return `
     <section class="section wrap" id="stack">
-      ${sectionHead('08', 'Para tu equipo técnico', 'Tecnología probada.', 'Si alguien de tu equipo quiere revisar: uso herramientas conocidas para lo crítico, así cualquier desarrollador puede continuar el trabajo. La IA la uso para automatizar y moverme más rápido.')}
+      ${sectionHead('04', 'Habilidades', 'Habilidades técnicas.', 'Herramientas que uso en producción. Prefiero tecnología conocida para lo crítico, así cualquier desarrollador del equipo puede continuar el trabajo, y uso IA para automatizar y moverme más rápido.')}
       <div class="stack reveal">
         ${Object.entries(groups).map(([cat, names]) => `
           <div class="stack__col reveal-child">
