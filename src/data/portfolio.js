@@ -29,6 +29,8 @@ export const site = {
 export const profile = {
   name: 'Juan Diego Cabrera Ramírez',
   shortName: 'Juan Diego',
+  // Nombre corto de la marca (navegación)
+  brand: 'Juan Ramírez',
   handle: '@ByJuanRamirez',
   role: 'Desarrollador web full stack',
   focus: 'Automatización e IA',
@@ -60,7 +62,6 @@ export const facts = [
   { value: '3+', label: 'años de experiencia en desarrollo web y automatización de procesos' },
   { value: '327', label: 'endpoints en la API de la plataforma de gestión de Solare SAS' },
   { value: '1.880+', label: 'commits publicados por versiones, sin detener la operación' },
-  { value: '6', label: 'ofertas académicas cubre el RPA de la UNAD con un solo código (antes, una o dos)' },
 ];
 
 // Sección "Perfil profesional"

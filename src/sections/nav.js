@@ -17,7 +17,7 @@ export function navHTML() {
       <div class="nav__inner wrap">
         <a href="/" class="nav__brand" title="Inicio">
           <img class="nav__logo" src="/logo-nav.webp" width="182" height="96" alt="" aria-hidden="true" />
-          <span class="nav__name">${profile.name}</span>
+          <span class="nav__name">${profile.brand.replace(/(\S+)$/, '<span class="nav__name-accent">$1</span>')}</span>
         </a>
         <nav class="nav__links" aria-label="Secciones">
           ${LINKS.map(l => `<a href="${l.href}">${l.label}</a>`).join('')}
