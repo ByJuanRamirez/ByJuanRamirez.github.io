@@ -97,6 +97,9 @@ app.get(['/login', '/app', '/app/*splat'], attachUser, renderSgp);
 // El sitio dejó de ofrecer servicios: las páginas viejas (servicios y contratación) van al perfil
 app.get(['/servicios', '/servicios/*splat', '/contratar-desarrollador-freelance-ia', '/contratar-desarrollador-freelance-ia/*splat'],
   (_req, res) => res.redirect(301, '/'));
+// Proyectos que ya no se muestran
+app.get(['reportes-de-obra-telegram', 'asistente-requerimientos-claude', 'viernes-agente-telegram', 'tcia-animaciones-con-claude']
+  .flatMap((slug) => [`/proyectos/${slug}`, `/proyectos/${slug}/*splat`]), (_req, res) => res.redirect(301, '/proyectos/'));
 
 app.use('/assets', express.static(path.join(PORTFOLIO, 'assets'), { maxAge: '1y', immutable: true, index: false }));
 app.use(express.static(PORTFOLIO, { extensions: ['html'] }));

@@ -9,7 +9,6 @@ export function heroHTML() {
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero__meta mono">
         <span>${profile.role} · ${profile.focus}</span>
-        ${profile.openToWork ? `<span class="status"><i aria-hidden="true"></i>Abierto a oportunidades</span>` : ''}
       </div>
 
       <div class="hero__grid">

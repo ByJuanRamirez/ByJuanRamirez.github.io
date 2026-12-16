@@ -31,7 +31,7 @@ function jsonLd({ site, profile, skills, jobs, education }) {
     description: site.description,
     url,
     image: `${url}perfil.jpeg`,
-    address: { '@type': 'PostalAddress', addressCountry: 'CO' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Arbeláez', addressRegion: 'Cundinamarca', addressCountry: 'CO' },
     hasOccupation: {
       '@type': 'Occupation',
       name: profile.role,
@@ -40,7 +40,7 @@ function jsonLd({ site, profile, skills, jobs, education }) {
     },
     worksFor: jobs.filter((j) => j.current).map((j) => ({ '@type': 'Organization', name: j.org })),
     alumniOf: { '@type': 'EducationalOrganization', name: education.school },
-    knowsAbout: ['Desarrollo de software', 'Desarrollo web full stack', 'Automatización de procesos', 'Inteligencia artificial', ...skills.map((s) => s.name)],
+    knowsAbout: ['Desarrollo de software', 'Desarrollo web full stack', 'Automatización de procesos', 'RPA', 'Inteligencia artificial', ...skills.map((s) => s.name)],
     knowsLanguage: ['es'],
     sameAs: [profile.linkedin, site.github].filter(Boolean),
   };
@@ -185,7 +185,7 @@ function llmsTxt({ site, profile, about, jobs, skills, education }, pages) {
 
 ${about.paragraphs.join('\n\n')}
 
-Ubicación: ${profile.location} (${profile.timezone}). Contacto: ${profile.email} · ${profile.linkedin} · ${profile.github}
+Ubicación: ${profile.city}, ${profile.location} (${profile.timezone}). Contacto: ${profile.email} · ${profile.linkedin} · ${profile.github}
 
 ## Experiencia
 ${jobs.map((j) => `### ${j.role} — ${j.orgFull ? `${j.org} (${j.orgFull})` : j.org}, ${j.period}
@@ -197,8 +197,8 @@ Tecnologías: ${j.tech.join(', ')}`).join('\n\n')}
 ${Object.entries(groups).map(([c, n]) => `- ${c}: ${n.join(', ')}`).join('\n')}
 
 ## Formación
-- ${education.title} — ${education.school} (${education.mode}). ${education.bullets.join(' ')}
-- Certificados: ${education.courses.join('; ')}.
+${education.areas.map(([a, d]) => `- ${a}: ${d}`).join('\n')}
+- Cursos en ${education.school}: ${education.courses.join('; ')}.
 
 ## Proyectos
 ${list('Proyecto')}

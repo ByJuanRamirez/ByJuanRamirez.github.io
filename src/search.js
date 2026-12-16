@@ -4,7 +4,7 @@
 // - El índice (/search-index.json) se genera al compilar y se carga al abrir.
 // - Si Google Analytics está activo, cada búsqueda se registra como evento "search".
 
-const SUGGESTIONS = ['ERP', 'Node.js', 'React', 'Python', 'automatización', 'Telegram'];
+const SUGGESTIONS = ['ERP', 'Node.js', 'React', 'Python', 'automatización', 'RPA'];
 
 let indexPromise;
 const loadIndex = () =>

@@ -144,12 +144,12 @@ function projectsIndex() {
   const path = PROJECTS.path;
   const trail = [HOME, PROJECTS];
   const body = [
-    pageHero({ trail, kicker: `${profile.role} · ${profile.focus}`, h1: '*Proyectos*.', lead: 'Sistemas en producción, procesos automatizados y proyectos de código abierto que construí. Los de empresa van sin nombre por confidencialidad.' }),
+    pageHero({ trail, kicker: `${profile.role} · ${profile.focus}`, h1: '*Proyectos*.', lead: 'Sistemas en producción, procesos automatizados y herramientas de código abierto que construí.' }),
     block('Todos', null, cardList(projects.map(projectCard))),
   ].join('');
   return {
     path, type: 'Página', title: 'Proyectos · Juan Diego Cabrera Ramírez, desarrollador de software',
-    description: 'Proyectos de Juan Diego Cabrera Ramírez: un ERP en producción, reportes de obra automáticos, un proceso de pedidos con IA y proyectos de código abierto.',
+    description: 'Proyectos de Juan Diego Cabrera Ramírez: la plataforma de gestión de Solare SAS, el RPA institucional de la UNAD y herramientas de código abierto.',
     h1: 'Proyectos', keywords: ['proyectos', 'portafolio', 'código abierto'], text: projects.map((p) => p.name).join(' '),
     html: shell(body),
     jsonLd: [
@@ -194,7 +194,7 @@ export function homeSearchEntries() {
     { path: '/#perfil', type: 'Sección', title: 'Perfil profesional', text: [...about.paragraphs, ...about.details.flat()].join(' '), keywords: ['sobre mí', 'perfil', 'cv', 'hoja de vida'] },
     ...jobs.map((j) => ({ path: '/#experiencia', type: 'Experiencia', title: `${j.role} · ${j.org}`, text: [j.period, j.summary, ...j.bullets].join(' '), keywords: j.tech })),
     { path: '/#stack', type: 'Sección', title: 'Habilidades técnicas', text: skills.map((s) => s.name).join(' '), keywords: ['stack', 'tecnologías'] },
-    { path: '/#formacion', type: 'Sección', title: 'Formación y certificados', text: [education.title, education.school, ...education.bullets, ...education.courses].join(' '), keywords: ['estudios', 'cursos', 'certificados', 'Platzi'] },
+    { path: '/#formacion', type: 'Sección', title: 'Formación', text: [education.school, ...education.areas.flat(), ...education.courses].join(' '), keywords: ['estudios', 'cursos', 'certificados', 'Platzi'] },
   ];
 }
 

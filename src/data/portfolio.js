@@ -1,6 +1,8 @@
 // ============================================================
 // DATOS DEL PERFIL — Juan Diego Cabrera Ramírez
+// Fuente: hoja de vida (CV Juan Diego Cabrera Ramirez.pdf).
 // Edita este archivo para actualizar el contenido del sitio.
+// Sin números personales: el sitio solo publica correo, LinkedIn y GitHub.
 // ============================================================
 
 // Datos del sitio para SEO, analítica y verificación de buscadores.
@@ -9,11 +11,11 @@ export const site = {
   url: 'https://byjuanramirez.com/',
   lang: 'es',
   locale: 'es_CO',
-  title: 'Juan Diego Cabrera Ramírez · Desarrollador de software full stack en Colombia',
+  title: 'Juan Diego Cabrera Ramírez · Desarrollador web full stack, automatización e IA',
   description:
-    'Desarrollador de software en Colombia con más de 2 años y medio de experiencia: aplicaciones web con Node.js, React y MySQL, automatización de procesos con Python y Google Apps Script, e integración de IA. Experiencia, proyectos y contacto.',
-  shareTitle: 'Juan Diego Cabrera Ramírez — Desarrollador de software',
-  shareDescription: 'Desarrollador full stack en Colombia: aplicaciones web, automatización de procesos e IA. Mantengo en producción el ERP de una empresa del sector energético.',
+    'Desarrollador web full stack en Colombia con más de 3 años de experiencia: aplicaciones de punta a punta con React, Vite, Node.js y MySQL, automatización con Python, Google Apps Script y RPA, y desarrollo con Claude Code. Experiencia, proyectos y contacto.',
+  shareTitle: 'Juan Diego Cabrera Ramírez — Desarrollador web full stack',
+  shareDescription: 'Más de 3 años en desarrollo web y automatización de procesos. Construyo aplicaciones de punta a punta: modelo de datos, API e interfaz.',
   ogImage: 'og-image.jpg',
   github: 'https://github.com/ByJuanRamirez',
   // Google Analytics 4: ID de medición, p. ej. 'G-XXXXXXXXXX'
@@ -28,72 +30,72 @@ export const profile = {
   name: 'Juan Diego Cabrera Ramírez',
   shortName: 'Juan Diego',
   handle: '@ByJuanRamirez',
-  role: 'Desarrollador de software',
-  focus: 'Full stack · Automatización · IA',
+  role: 'Desarrollador web full stack',
+  focus: 'Automatización e IA',
   avatar: '/perfil.jpeg',
   email: 'hola@byjuanramirez.com',
   linkedin: 'https://www.linkedin.com/in/byjuanramirez/',
   github: 'https://github.com/ByJuanRamirez',
   // Hoja de vida en PDF dentro de public/ (p. ej. '/cv-juan-diego-cabrera.pdf').
-  // Vacío: no se muestra el botón "Descargar CV".
+  // Vacío: no se muestra el botón "Descargar CV". Usa una versión sin teléfono.
   cv: '',
   location: 'Colombia',
+  city: 'Arbeláez, Cundinamarca',
   timezone: 'UTC−5',
-  yearsExperience: 'más de 2 años y medio',
-  // true: muestra "Abierto a oportunidades" en la portada
-  openToWork: true,
+  yearsExperience: 'más de 3 años',
 };
 
 // Destino de los botones "Escríbeme"
-export const contactHref = `mailto:${profile.email}?subject=${encodeURIComponent('Oportunidad laboral')}`;
+export const contactHref = `mailto:${profile.email}?subject=${encodeURIComponent('Hola, Juan Diego')}`;
 
 export const hero = {
   // Las palabras entre *asteriscos* se resaltan con el color de acento
   headline: 'Desarrollador de software que convierte *procesos manuales* en *sistemas que se usan.*',
   intro:
-    'Soy Juan Diego, desarrollador full stack en Colombia. Construyo aplicaciones web con Node.js, React y MySQL, automatizo procesos con Python, JavaScript y Google Apps Script, e integro IA donde aporta. Hoy mantengo en producción el ERP de una empresa del sector energético.',
+    'Soy Juan Diego, desarrollador web full stack en Colombia. Construyo aplicaciones de punta a punta, desde el modelo de datos y la API hasta la interfaz, y automatizo procesos con Python, Google Apps Script y RPA. Hoy desarrollo la plataforma interna de gestión de Solare SAS.',
 };
 
-// Cifras verificables (ERP en producción y experiencia)
+// Cifras verificables
 export const facts = [
-  { value: '2,5+', label: 'años de experiencia como desarrollador de software' },
-  { value: '13', label: 'meses manteniendo en producción el ERP de una empresa del sector energético' },
-  { value: '327', label: 'endpoints de API diseñados y cubiertos con pruebas en ese sistema' },
+  { value: '3+', label: 'años de experiencia en desarrollo web y automatización de procesos' },
+  { value: '327', label: 'endpoints en la API de la plataforma de gestión de Solare SAS' },
   { value: '1.880+', label: 'commits publicados por versiones, sin detener la operación' },
+  { value: '6', label: 'ofertas académicas cubre el RPA de la UNAD con un solo código (antes, una o dos)' },
 ];
 
 // Sección "Perfil profesional"
 export const about = {
   paragraphs: [
-    'Desarrollador de software con más de 2 años y medio de experiencia en desarrollo web y automatización de procesos. Me especializo en transformar tareas manuales en flujos de trabajo eficientes con Python, JavaScript y Google Apps Script, y en construir aplicaciones web completas: base de datos, API y la interfaz que usa el equipo.',
-    'Empecé automatizando procesos internos en la UNAD y hoy trabajo como freelance, donde diseño y mantengo sistemas que empresas usan a diario. Me importa que el código quede probado, documentado y fácil de continuar por otra persona.',
-    'Aprendo de forma continua en Platzi, con foco en integrar inteligencia artificial al desarrollo: prompt engineering, agentes y herramientas como Claude Code para escribir, revisar y depurar código más rápido.',
+    'Desarrollador de software con más de 3 años de experiencia en desarrollo web y automatización de procesos. Construyo aplicaciones de punta a punta, desde el modelo de datos y la API hasta la interfaz.',
+    'Hoy trabajo como contratista en Solare SAS, donde desarrollo la plataforma interna de gestión de la empresa: elegí las tecnologías, diseñé el modelo entidad-relación y construí la base de datos en MySQL, la API en Node.js y la interfaz en React y Vite. Antes, en la UNAD, participé en la actualización de un RPA institucional y automaticé procesos con Python y Google Apps Script.',
+    'En mi día a día uso Claude Code para desarrollar con mayor agilidad, sin perder el control ni la calidad del código: trabajo con skills, subagentes y orquestación de agentes, y gestiono el código con Git, worktrees y GitHub Actions.',
   ],
   details: [
-    ['Rol', 'Desarrollador de software full stack'],
-    ['Experiencia', 'Más de 2 años y medio'],
-    ['Ubicación', 'Colombia (UTC−5)'],
-    ['Fuerte en', 'Node.js, React, MySQL, Python, Google Apps Script, automatización e IA'],
-    ['Disponibilidad', 'Abierto a ofertas de empleo y proyectos'],
+    ['Rol', 'Desarrollador web full stack · automatización e IA'],
+    ['Experiencia', 'Más de 3 años'],
+    ['Actualmente', 'Desarrollador de software (contratista) en Solare SAS'],
+    ['Ubicación', 'Arbeláez, Cundinamarca, Colombia (UTC−5)'],
+    ['Fuerte en', 'React, Vite, Node.js, MySQL, Python, Google Apps Script, RPA y Claude Code'],
   ],
 };
 
-// Experiencia laboral, de la más reciente a la más antigua
+// Experiencia laboral, en el orden de la hoja de vida
 export const jobs = [
   {
-    role: 'Desarrollador de software freelance',
-    org: 'Independiente',
-    place: 'Remoto',
-    period: '2025 — hoy',
+    role: 'Desarrollador de software (contratista)',
+    org: 'Solare SAS',
+    place: 'Colombia',
+    period: 'Ene 2026 — hoy',
     current: true,
-    summary: 'Desarrollo de proyectos independientes de software y soluciones web a la medida para empresas.',
+    summary: 'Desarrollo la plataforma interna de gestión de la empresa, con módulos de administración y un panel de permisos que controla el acceso.',
     bullets: [
-      'Diseño y mantengo el ERP de una empresa del sector energético: 10 módulos, 327 endpoints y más de 1.000 archivos de pruebas, en uso diario desde hace 13 meses.',
-      'Construí un sistema de reportes de obra por Telegram que archiva cada foto en Google Drive por obra y por mes, y le da al cliente un enlace con el avance por fechas.',
-      'Automaticé la recepción de pedidos internos con Claude y Telegram: cada pedido se completa con las preguntas que faltan y queda como tarea en GitHub con tipo y prioridad.',
-      'Publico herramientas de código abierto: un agente de Telegram que escribe sus propias integraciones, un plugin de Claude Code y una extensión de VS Code.',
+      'Desarrollé la solución de punta a punta: modelo entidad-relación, base de datos MySQL, API en Node.js e interfaz en React y Vite.',
+      'Seleccioné las tecnologías del proyecto, entre ellas Docker.',
+      'La API tiene 327 endpoints y el sistema más de 1.000 archivos de pruebas automáticas.',
+      'Publico por versiones, sin detener la operación: más de 1.880 commits.',
+      'Uso Claude Code a diario, con skills, subagentes y orquestación de agentes, y gestiono el código con Git, worktrees y GitHub Actions.',
     ],
-    tech: ['Node.js', 'Express', 'React', 'Astro', 'MySQL', 'Docker', 'Claude API', 'Telegram'],
+    tech: ['React', 'Vite', 'Node.js', 'MySQL', 'Docker', 'Claude Code', 'Git', 'GitHub Actions'],
   },
   {
     role: 'Gestor y desarrollador de software',
@@ -101,173 +103,127 @@ export const jobs = [
     orgFull: 'Universidad Nacional Abierta y a Distancia',
     place: 'Colombia',
     period: 'Mar 2024 — Dic 2025',
-    summary: 'Desarrollo de herramientas internas y automatización de procesos institucionales.',
+    summary: 'Automatización de procesos institucionales y desarrollo de herramientas internas.',
     bullets: [
-      'Automaticé procesos repetitivos con Python y Google Apps Script, agilizando la operación interna.',
-      'Desarrollé interfaces web internas e intuitivas con HTML5, CSS3 y Bootstrap.',
-      'Integré las herramientas de Google Workspace con JavaScript para centralizar y conectar datos institucionales.',
-      'Trabajé con equipos internos para identificar cuellos de botella operativos y proponer soluciones de software.',
-      'Me encargué del mantenimiento preventivo y la optimización del código de las herramientas existentes.',
+      'Participé en la actualización de un RPA institucional, de la versión 5 a la 7. Antes cubría una o dos ofertas académicas; la nueva versión cubre seis con un solo código configurable.',
+      'Contribuí a su arquitectura modular, que permite agregar nuevas ofertas.',
+      'Automaticé procesos repetitivos con Python y Google Apps Script.',
+      'Desarrollé interfaces web internas con HTML5, CSS3 y Bootstrap, y conecté datos institucionales de Google Workspace con JavaScript.',
+      'Identifiqué cuellos de botella junto con los equipos internos, propuse soluciones y di mantenimiento a las herramientas existentes.',
     ],
-    tech: ['Python', 'Google Apps Script', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap'],
+    tech: ['RPA', 'Python', 'Google Apps Script', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'Google Workspace'],
+  },
+  {
+    role: 'Desarrollador de software freelance',
+    org: 'Independiente',
+    place: 'Remoto',
+    period: '4 meses',
+    summary: 'Desarrollo de software y soluciones web a la medida.',
+    bullets: [],
+    tech: [],
   },
 ];
 
-// Habilidades técnicas, agrupadas por categoría
+// Habilidades técnicas, con las categorías de la hoja de vida
 export const skills = [
-  { name: 'JavaScript',   category: 'Frontend' },
-  { name: 'TypeScript',   category: 'Frontend' },
-  { name: 'React',        category: 'Frontend' },
-  { name: 'Astro',        category: 'Frontend' },
-  { name: 'HTML5 · CSS3', category: 'Frontend' },
-  { name: 'Tailwind CSS · Bootstrap', category: 'Frontend' },
+  { name: 'JavaScript', category: 'Lenguajes y web' },
+  { name: 'HTML',       category: 'Lenguajes y web' },
+  { name: 'CSS',        category: 'Lenguajes y web' },
+  { name: 'SQL',        category: 'Lenguajes y web' },
 
-  { name: 'Node.js',      category: 'Backend' },
-  { name: 'Express',      category: 'Backend' },
-  { name: 'APIs REST',    category: 'Backend' },
-  { name: 'MySQL',        category: 'Backend' },
-  { name: 'Jest · Vitest', category: 'Backend' },
+  { name: 'React',      category: 'Frontend y backend' },
+  { name: 'Vite',       category: 'Frontend y backend' },
+  { name: 'Node.js',    category: 'Frontend y backend' },
+  { name: 'APIs',       category: 'Frontend y backend' },
 
-  { name: 'Python',             category: 'Automatización' },
+  { name: 'MySQL',                 category: 'Bases de datos' },
+  { name: 'Modelo entidad-relación', category: 'Bases de datos' },
+
   { name: 'Google Apps Script', category: 'Automatización' },
-  { name: 'Google Workspace APIs', category: 'Automatización' },
-  { name: 'Notion API',         category: 'Automatización' },
-  { name: 'Bots de Telegram',   category: 'Automatización' },
+  { name: 'Python',             category: 'Automatización' },
+  { name: 'RPA',                category: 'Automatización' },
 
-  { name: 'Claude API',   category: 'IA' },
-  { name: 'Claude Code',  category: 'IA' },
-  { name: 'Gemini',       category: 'IA' },
-  { name: 'Prompt engineering', category: 'IA' },
-  { name: 'Agentes de IA', category: 'IA' },
+  { name: 'Docker',         category: 'Herramientas' },
+  { name: 'Git · worktrees', category: 'Herramientas' },
+  { name: 'GitHub',         category: 'Herramientas' },
+  { name: 'GitHub Actions', category: 'Herramientas' },
 
-  { name: 'Git · GitHub',  category: 'Infra' },
-  { name: 'Docker',        category: 'Infra' },
-  { name: 'Linux · Bash',  category: 'Infra' },
-  { name: 'Railway',       category: 'Infra' },
-  { name: 'GitHub Actions', category: 'Infra' },
+  { name: 'Claude Code',        category: 'Inteligencia artificial' },
+  { name: 'Prompt engineering', category: 'Inteligencia artificial' },
+  { name: 'Skills',             category: 'Inteligencia artificial' },
+  { name: 'Subagentes',         category: 'Inteligencia artificial' },
+  { name: 'Orquestación de agentes', category: 'Inteligencia artificial' },
 ];
 
-// Formación académica y certificados
+// Formación
 export const education = {
-  title: 'Desarrollo web e IA',
   school: 'Platzi',
-  mode: 'Aprendizaje activo y continuo',
-  bullets: [
-    'Certificaciones en JavaScript (incluido asincronismo), HTML, CSS, Mobile First, ingeniería de software y diseño para programadores.',
-    'Enfoque actual: prompt engineering y uso avanzado de herramientas de inteligencia artificial para escribir código y depurar más rápido.',
+  mode: 'Aprendizaje continuo',
+  areas: [
+    ['Inteligencia artificial', 'Claude Code y prompt engineering'],
+    ['Datos', 'Bases de datos'],
   ],
   courses: [
-    'Curso de Vite.js',
-    'Curso de Python',
-    'Curso de Docker: Fundamentos',
-    'Curso de Configuración de Entorno de Desarrollo en Windows',
-    'Curso Básico de Programación Orientada a Objetos con JavaScript',
-    'Curso de Closures y Scope en JavaScript',
-    'Curso Práctico de JavaScript',
-    'Curso de Gestión de Dependencias y Paquetes con NPM',
-    'Curso de Asincronismo con JavaScript',
-    'Curso de ECMAScript 6+',
-    'Curso de Transformaciones y Transiciones en CSS',
-    'Curso de Diseño para Developers',
-    'Curso de Diseño Web con CSS Grid y Flexbox',
-    'Curso Básico de JavaScript',
-    'Curso Práctico de HTML y CSS',
-    'Curso de Introducción a la Terminal y Línea de Comandos',
-    'Curso de Responsive Design: Maquetación Mobile First',
+    'Práctico de JavaScript',
+    'Asincronismo con JavaScript',
+    'ECMAScript 6+',
+    'Programación Orientada a Objetos con JavaScript',
+    'Vite.js',
+    'Python',
+    'Docker: Fundamentos',
+    'CSS Grid y Flexbox',
+    'Responsive Design',
   ],
 };
 
 // Cómo trabajo (bloque inferior de contacto)
 export const principles = [
-  ['Código probado.', 'Pruebas automáticas desde el principio: el ERP tiene más de 1.000 archivos de pruebas.'],
+  ['De punta a punta.', 'Del modelo entidad-relación y la base de datos a la API y la interfaz.'],
+  ['Código probado.', 'Pruebas automáticas desde el principio: más de 1.000 archivos de pruebas en la plataforma de Solare SAS.'],
   ['En producción, no en prototipo.', 'Publico por versiones pequeñas y sin detener la operación de quien usa el sistema.'],
-  ['Documentado para el equipo.', 'Arquitectura escrita y decisiones explicadas, para que cualquiera pueda continuar el trabajo.'],
-  ['IA como herramienta.', 'Uso Claude Code y prompt engineering para escribir, revisar y depurar código más rápido.'],
+  ['IA con control.', 'Claude Code a diario, con skills, subagentes y orquestación de agentes, sin perder el control ni la calidad del código.'],
 ];
 
-// Proyectos. Los de empresa van anonimizados (sector, stack y cifras;
-// sin nombres, clientes, URLs ni código): confidential: true.
+// Proyectos que se muestran. Solo trabajo de Solare SAS, UNAD y código abierto propio.
+// confidential: true oculta nombres (sector, stack y cifras; sin URLs ni código).
+// La plataforma de Solare SAS se nombra por la empresa, nunca por el nombre del producto.
 // "case" (contexto → qué construí → resultado) es lo que se muestra en el inicio;
 // solo aparecen ahí los que tienen featured: true.
 export const projects = [
   // Del más relevante al menos relevante
   {
     slug: 'erp-sector-energetico',
-    title: 'ERP a medida para una empresa del sector energético',
-    homeTitle: 'De hojas de cálculo a un sistema central, en una empresa del sector energético',
-    date: 'Nov 2025 — hoy',
-    duration: '13 meses · en curso',
-    description: 'Panel y API que llevan la operación completa: proveedores, materiales, presupuestos, prospectos comerciales, proyectos, planner de operaciones, cartera y contabilidad, más una oferta web que ve el cliente final. 327 endpoints, más de 1.000 archivos de pruebas y un bot de Telegram para el equipo de campo.',
+    title: 'Plataforma interna de gestión para Solare SAS',
+    homeTitle: 'De hojas de cálculo a una plataforma central en Solare SAS',
+    date: 'Ene 2026 — hoy',
+    duration: '11 meses · en curso',
+    description: 'Plataforma de gestión hecha de punta a punta (modelo entidad-relación, MySQL, API en Node.js e interfaz en React y Vite) con módulos de administración y un panel de permisos que controla el acceso: proveedores, materiales, presupuestos, prospectos, proyectos, planner de operaciones, cartera y contabilidad. 327 endpoints y más de 1.000 archivos de pruebas.',
     case: {
       problem: 'Cada área llevaba sus datos en hojas de cálculo y herramientas sueltas. Armar una oferta para un cliente era trabajo manual.',
-      built: 'Un solo sistema con 10 módulos, de proveedores y presupuestos a cartera y contabilidad, más una oferta web que el cliente final abre desde un enlace y un bot para el equipo de campo.',
-      // [DATO: tiempo para armar una oferta antes vs. ahora, u otro ahorro medible]
-      result: 'Comercial, operaciones y contabilidad trabajan sobre los mismos datos. La empresa lo usa a diario hace 13 meses.',
+      built: 'Una sola plataforma, de punta a punta: modelo entidad-relación, base de datos MySQL, API en Node.js con 327 endpoints e interfaz en React y Vite, con módulos de administración y un panel de permisos por área.',
+      result: 'Comercial, operaciones y contabilidad trabajan sobre los mismos datos. La empresa la usa a diario y la publico por versiones sin detener la operación.',
     },
-    tech: ['Astro', 'React 19', 'Node.js', 'Express 5', 'MySQL', 'Docker'],
+    tech: ['React', 'Vite', 'Node.js', 'MySQL', 'Docker'],
     links: {},
     status: 'Producción',
-    confidential: true,
     featured: true,
   },
   {
-    slug: 'reportes-de-obra-telegram',
-    title: 'Reportes de obra por Telegram',
-    homeTitle: 'Reportes de obra que le llegan solos al cliente',
-    date: 'Ago 2026',
-    duration: '4 semanas',
-    description: 'La cuadrilla manda una foto por Telegram; el sistema registra el reporte, archiva la imagen en Google Drive por obra y por mes, y devuelve un enlace donde el cliente ve el avance contado por fechas.',
+    slug: 'rpa-unad',
+    title: 'RPA institucional de la UNAD: de una o dos ofertas a seis',
+    homeTitle: 'Un RPA que pasó de una o dos ofertas académicas a seis',
+    date: 'Mar 2024 — Dic 2025',
+    duration: 'Versión 5 → 7',
+    description: 'Participé en la actualización de un RPA institucional de la UNAD de la versión 5 a la 7, con una arquitectura modular y un solo código configurable que cubre seis ofertas académicas.',
     case: {
-      problem: 'Las fotos de avance llegaban sueltas por chat. Nadie sabía dónde quedaban y el cliente las pedía una por una.',
-      built: 'La cuadrilla manda la foto por Telegram y queda registrada y archivada en Google Drive, por obra y por mes.',
-      // [DATO: número de obras o de reportes al mes]
-      result: 'El cliente ve el avance por fechas desde un enlace, sin pedirle nada a nadie.',
+      problem: 'La versión 5 del RPA institucional cubría solo una o dos ofertas académicas.',
+      built: 'Participé en la actualización a la versión 7 y contribuí a su arquitectura modular: un solo código configurable que permite agregar nuevas ofertas.',
+      result: 'La nueva versión cubre seis ofertas académicas con un solo código.',
     },
-    tech: ['Node.js', 'Express', 'Telegraf', 'Google Drive API', 'MySQL'],
+    tech: ['RPA', 'Arquitectura modular'],
     links: {},
     status: 'Entregado',
-    confidential: true,
     featured: true,
-  },
-  {
-    slug: 'asistente-requerimientos-claude',
-    title: 'Pedidos del equipo que ya no se pierden en el chat',
-    homeTitle: 'Los pedidos del equipo dejaron de perderse en el chat',
-    date: 'Oct 2026',
-    duration: '',
-    description: 'Mejora de un proceso interno: los pedidos que llegaban como mensajes sueltos ahora se completan con las preguntas correctas y, con un botón de aprobación, quedan registrados como tareas con tipo y prioridad.',
-    case: {
-      problem: 'Los pedidos llegaban como mensajes sueltos por chat, sin contexto ni prioridad, y se perdían antes de llegar a quien los tenía que resolver.',
-      built: 'Un flujo en Telegram que hace las preguntas que faltan (para qué, a quién afecta) y, al aprobarlo con un botón, registra el pedido como tarea con tipo y prioridad.',
-      // [DATO: pedidos procesados o tiempo ahorrado]
-      result: 'Cada pedido queda claro, priorizado y listo para trabajar, en vez de un mensaje perdido.',
-    },
-    tech: ['Telegram', 'GitHub', 'Claude'],
-    links: {},
-    status: 'Uso interno',
-    confidential: true,
-    featured: true,
-  },
-  {
-    slug: 'viernes-agente-telegram',
-    title: 'Viernes: asistente de Telegram que se programa a sí mismo',
-    date: 'Sep 2026',
-    duration: '1 semana',
-    description: 'Asistente personal por Telegram que, cuando le pides algo que no sabe hacer, investiga la API, escribe la herramienta, la activa en caliente y la usa en el mismo mensaje. Se conecta a Drive, Calendar, Notion y n8n, y pide confirmación con botones antes de cada acción delicada.',
-    tech: ['Node.js', 'React', 'Gemini', 'OpenClaw', 'Telegram', 'Docker'],
-    links: { github: 'https://github.com/ByJuanRamirez/viernes-ia' },
-    status: 'Código abierto',
-    featured: true,
-  },
-  {
-    slug: 'tcia-animaciones-con-claude',
-    title: 'TCIA: de una historia a una animación interactiva con Claude',
-    date: 'Nov 2026',
-    duration: '',
-    description: 'Plugin de Claude Code que convierte una idea en un solo archivo HTML: una animación 2D con globos de diálogo, decisiones y varios finales. Claude escribe un guion en JSON, un validador lo revisa y un motor propio lo dibuja. Funciona sin conexión.',
-    tech: ['Claude Code', 'Node.js', 'JavaScript', 'SVG'],
-    links: {},
-    status: 'Código abierto',
   },
   {
     slug: 'quickmin-vscode',
@@ -278,5 +234,6 @@ export const projects = [
     tech: ['JavaScript', 'VS Code API'],
     links: { github: 'https://github.com/ByJuanRamirez/quickmin-vscode' },
     status: 'Código abierto',
+    featured: true,
   },
 ];

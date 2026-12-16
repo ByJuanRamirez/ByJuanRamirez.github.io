@@ -12,7 +12,7 @@ export function contactHTML() {
     <section class="contact" id="contacto" aria-labelledby="contact-title">
       <div class="wrap">
         <p class="mono contact__index"><span>06</span> Contacto</p>
-        <h2 class="contact__title split reveal" id="contact-title" aria-label="¿Buscas un desarrollador para tu equipo? Hablemos.">${splitWords('¿Buscas un desarrollador\npara tu equipo? *Hablemos.*')}</h2>
+        <h2 class="contact__title split reveal" id="contact-title" aria-label="¿Tienes una idea o un proyecto en mente? Hablemos.">${splitWords('¿Tienes una idea o un proyecto\nen mente? *Hablemos.*')}</h2>
 
         <a href="${contactHref}" class="contact__link reveal" data-lead="email">
           <span class="contact__link-icon">${ICONS.mail}</span>

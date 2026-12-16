@@ -640,6 +640,8 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
 .edu { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 .edu__main { align-self: start; padding: 1.6rem 1.5rem 1.75rem; border: 1px solid var(--rule); border-radius: 14px; }
 .edu__school { color: var(--accent); font-size: 0.72rem; }
+.edu__areas { margin-top: 1rem; }
+.edu__areas > div { grid-template-columns: minmax(0, 1fr) !important; }
 .edu__title { margin: 0.6rem 0 1.25rem; font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
 .edu__certs-title { color: var(--ink-2); font-size: 0.72rem; font-weight: 400; padding-bottom: 0.9rem; border-bottom: 1px solid var(--rule-strong); }
 .certs { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 1.5rem; }
@@ -1113,8 +1115,6 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
   .project__tech { grid-column: auto; grid-row: auto; padding-top: 0.45rem; }
   .project__aside { grid-column: auto; grid-row: auto; }
 
-  .stack { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 0; }
-  .stack__col:not(:first-child) { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
 
 }
 

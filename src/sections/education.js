@@ -4,15 +4,16 @@ import { sectionHead } from './section-head.js';
 export function educationHTML() {
   return `
     <section class="section wrap" id="formacion">
-      ${sectionHead('05', 'Formación', 'Formación y certificados.', 'Aprendo de forma continua: cada curso termina en algo que uso en proyectos reales.')}
+      ${sectionHead('05', 'Formación', 'Formación.', 'Aprendo de forma continua y llevo cada curso a proyectos reales.')}
       <div class="edu">
         <article class="edu__main reveal">
-          <p class="edu__school mono">${education.school} · ${education.mode}</p>
-          <h3 class="edu__title">${education.title}</h3>
-          <ul class="page-bullets">${education.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>
+          <p class="edu__school mono">Áreas de formación</p>
+          <dl class="page-list edu__areas">
+            ${education.areas.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}
+          </dl>
         </article>
         <div class="edu__certs reveal">
-          <h3 class="edu__certs-title mono">Certificados · ${education.courses.length} cursos</h3>
+          <h3 class="edu__certs-title mono">Cursos en ${education.school} · ${education.courses.length} cursos · ${education.mode.toLowerCase()}</h3>
           <ul class="certs">
             ${education.courses.map((c) => `<li class="reveal-child">${c}</li>`).join('')}
           </ul>

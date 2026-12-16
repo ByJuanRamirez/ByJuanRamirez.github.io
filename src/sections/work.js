@@ -38,7 +38,7 @@ export function workHTML() {
 
   return `
     <section class="section wrap" id="proyectos">
-      ${sectionHead('03', 'Proyectos', 'Proyectos destacados.', 'Sistemas en producción y proyectos de código abierto. Los de empresa van sin nombre por confidencialidad.')}
+      ${sectionHead('03', 'Proyectos', 'Proyectos destacados.', 'Sistemas en producción y herramientas de código abierto que construí.')}
       <ol class="projects">${rows}</ol>
       <p class="section-more"><a class="link-under" href="/proyectos/">Ver todos los proyectos</a></p>
     </section>
