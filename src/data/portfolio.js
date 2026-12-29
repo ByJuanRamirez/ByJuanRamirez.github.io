@@ -47,6 +47,14 @@ export const profile = {
   yearsExperience: 'más de 3 años',
 };
 
+// Meses transcurridos desde un mes de inicio (año, mes 1-12) hasta hoy, contando el mes en curso.
+// Se calcula al compilar, así la duración de un trabajo en curso no queda desactualizada.
+const monthsSince = (year, month) => {
+  const now = new Date();
+  return Math.max(1, (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month) + 1);
+};
+const monthsLabel = (n) => (n === 1 ? '1 mes' : `${n} meses`);
+
 // Destino de los botones "Escríbeme"
 export const contactHref = `mailto:${profile.email}?subject=${encodeURIComponent('Hola, Juan Diego')}`;
 
@@ -197,7 +205,7 @@ export const projects = [
     title: 'Plataforma interna de gestión para Solare SAS',
     homeTitle: 'De hojas de cálculo a una plataforma central en Solare SAS',
     date: 'Ene 2026 — hoy',
-    duration: '11 meses · en curso',
+    duration: `${monthsLabel(monthsSince(2026, 1))} · en curso`,
     description: 'Plataforma de gestión hecha de punta a punta (modelo entidad-relación, MySQL, API en Node.js e interfaz en React y Vite) con módulos de administración y un panel de permisos que controla el acceso: proveedores, materiales, presupuestos, prospectos, proyectos, planner de operaciones, cartera y contabilidad. 327 endpoints y más de 1.000 archivos de pruebas.',
     case: {
       problem: 'Cada área llevaba sus datos en hojas de cálculo y herramientas sueltas. Armar una oferta para un cliente era trabajo manual.',
