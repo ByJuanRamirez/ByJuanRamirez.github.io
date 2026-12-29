@@ -185,6 +185,29 @@ export const education = {
   ],
 };
 
+// Sección "En qué puedo ayudar": lo que sé hacer, sin precios ni planes.
+export const help = {
+  title: 'En qué puedo ayudar.',
+  lead: 'Lo mismo que hago a diario sirve a otros equipos. Si tienes un proceso manual que quieres convertir en sistema, o una idea que necesita salir a producción, conversemos.',
+  items: [
+    {
+      title: 'Páginas web a la medida',
+      text: 'Una web propia que explica lo que haces, carga rápido y aparece en los buscadores, fácil de actualizar.',
+      tags: ['Diseño propio', 'SEO', 'Rendimiento'],
+    },
+    {
+      title: 'Mejora y automatización de procesos',
+      text: 'Reviso cómo se hace una tarea, conecto los sistemas que ya existen y quito el copiar y pegar, con Python, Google Apps Script o RPA.',
+      tags: ['Procesos', 'Integraciones', 'Reportes'],
+    },
+    {
+      title: 'Software web a la medida',
+      text: 'Un panel o plataforma que reemplaza las hojas de cálculo, con base de datos, API, permisos por área y pruebas automáticas.',
+      tags: ['React', 'Node.js', 'MySQL'],
+    },
+  ],
+};
+
 // Cómo trabajo (bloque inferior de contacto)
 export const principles = [
   ['De punta a punta.', 'Del modelo entidad-relación y la base de datos a la API y la interfaz.'],

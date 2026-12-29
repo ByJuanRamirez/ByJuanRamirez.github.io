@@ -4,7 +4,7 @@ import { sectionHead } from './section-head.js';
 export function educationHTML() {
   return `
     <section class="section wrap" id="formacion">
-      ${sectionHead('05', 'Formación', 'Formación.', 'Aprendo de forma continua y llevo cada curso a proyectos reales.')}
+      ${sectionHead('06', 'Formación', 'Formación.', 'Aprendo de forma continua y llevo cada curso a proyectos reales.')}
       <div class="edu">
         <article class="edu__main reveal">
           <p class="edu__school mono">Áreas de formación</p>

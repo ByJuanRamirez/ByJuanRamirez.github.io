@@ -202,12 +202,15 @@ ${education.areas.map(([a, d]) => `- ${a}: ${d}`).join('\n')}
 
 ## Proyectos
 ${list('Proyecto')}
+
+## Blog
+${list('Artículo')}
 `;
 }
 
 function sitemap(data, pages) {
   const today = new Date().toISOString().slice(0, 10);
-  const prio = (p) => (p === '/' ? '1.0' : p === '/proyectos/' ? '0.9' : '0.7');
+  const prio = (p) => (p === '/' ? '1.0' : p === '/proyectos/' || p === '/blog/' ? '0.9' : '0.7');
   const urls = ['/', ...pages.filter((p) => !p.noindex).map((p) => p.path)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">

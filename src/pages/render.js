@@ -1,8 +1,9 @@
 // Páginas internas: proyectos, índice de proyectos y buscador.
 // Devuelve, para cada página, su marcado y sus metadatos SEO.
 // No depende del navegador: se usa al compilar (vite.config.js).
-import { profile, site, projects as projectData, jobs, skills, about, education, contactHref } from '../data/portfolio.js';
+import { profile, site, projects as projectData, jobs, skills, about, education, contactHref, help } from '../data/portfolio.js';
 import { projectPages } from '../data/pages.js';
+import { blog, posts } from '../data/posts.js';
 import { navHTML } from '../sections/nav.js';
 import { contactHTML } from '../sections/contact.js';
 import { ICONS } from '../icons.js';
@@ -91,6 +92,7 @@ const shell = (body) => `
 
 const HOME = { name: 'Inicio', path: '/' };
 const PROJECTS = { name: 'Proyectos', path: '/proyectos/' };
+const BLOG = { name: 'Blog', path: '/blog/' };
 
 // ── Páginas ────────────────────────────────────────────────
 function projectPage(p) {
@@ -163,7 +165,7 @@ function searchPage() {
   const path = '/buscar/';
   const trail = [HOME, { name: 'Buscar', path }];
   const body = `
-    ${pageHero({ trail, kicker: 'Buscador', h1: 'Buscar en el sitio.', lead: 'Proyectos, experiencia y habilidades.', cta: false })}
+    ${pageHero({ trail, kicker: 'Buscador', h1: 'Buscar en el sitio.', lead: 'Proyectos, artículos, experiencia y habilidades.', cta: false })}
     <section class="wrap search-page">
       <form class="search-page__form" action="/buscar/" method="get" role="search">
         <label class="sr-only" for="searchPageInput">Buscar</label>
@@ -179,10 +181,83 @@ function searchPage() {
   };
 }
 
+
+// ── Blog ───────────────────────────────────────────────────
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const fmtDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const postPath = (slug) => `/blog/${slug}/`;
+const postCard = (a) => ({ path: postPath(a.slug), meta: `Artículo · ${fmtDate(a.date)}`, title: a.title, text: a.description });
+
+function postBody(a) {
+  return a.body.map((b) => b.startsWith('## ')
+    ? `<h2 class="post__h2">${b.slice(3)}</h2>`
+    : `<p class="page-prose">${b}</p>`).join('');
+}
+
+function postPage(a) {
+  const path = postPath(a.slug);
+  const trail = [HOME, BLOG, { name: a.title, path }];
+  const others = posts.filter((o) => o.slug !== a.slug);
+  const body = [
+    pageHero({ trail, kicker: `Artículo · <time datetime="${a.date}">${fmtDate(a.date)}</time>`, h1: `${a.title}.`, lead: a.description, cta: false }),
+    `<article class="wrap post">${postBody(a)}
+      <p class="post__tags mono">${a.tags.join(' · ')}</p>
+      <p class="post__cta">¿Te sirvió o tienes un caso parecido? <a class="link-under" href="${contactHref}" data-lead="email">Escríbeme</a>.</p>
+    </article>`,
+    others.length ? block('Más artículos', 'Sigue leyendo.', cardList(others.map(postCard))) : '',
+  ].join('');
+  return {
+    path, type: 'Artículo', title: `${a.title} · Juan Diego Cabrera`, description: a.description, h1: a.title,
+    keywords: a.tags,
+    text: [a.description, ...a.body].join(' '),
+    html: shell(body),
+    jsonLd: [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${abs(path)}#post`,
+        headline: a.title,
+        description: a.description,
+        url: abs(path),
+        mainEntityOfPage: abs(path),
+        datePublished: a.date,
+        dateModified: a.updated || a.date,
+        author: { '@id': `${site.url}#person` },
+        publisher: { '@id': `${site.url}#person` },
+        image: `${site.url}${site.ogImage}`,
+        keywords: a.tags.join(', '),
+        inLanguage: 'es',
+        isPartOf: { '@id': `${abs(BLOG.path)}#blog` },
+      },
+      breadcrumbLd(trail),
+    ],
+  };
+}
+
+function blogIndex() {
+  const path = BLOG.path;
+  const trail = [HOME, BLOG];
+  const body = [
+    pageHero({ trail, kicker: 'Blog', h1: blog.h1, lead: blog.lead, cta: false }),
+    block('Artículos', null, cardList(posts.map(postCard))),
+  ].join('');
+  return {
+    path, type: 'Página', title: `Blog · ${profile.name}`, description: blog.description,
+    h1: 'Blog', keywords: ['blog', 'artículos', 'notas'], text: posts.map((a) => a.title).join(' '),
+    html: shell(body),
+    jsonLd: [
+      { '@type': 'Blog', '@id': `${abs(path)}#blog`, url: abs(path), name: `Blog · ${profile.name}`, description: blog.description, inLanguage: 'es', author: { '@id': `${site.url}#person` },
+        blogPost: posts.map((a) => ({ '@id': `${abs(postPath(a.slug))}#post` })) },
+      breadcrumbLd(trail),
+    ],
+  };
+}
+
 export function renderPages() {
   return [
     ...projects.map(projectPage),
     projectsIndex(),
+    ...posts.map(postPage),
+    blogIndex(),
     searchPage(),
   ];
 }
@@ -193,6 +268,7 @@ export function homeSearchEntries() {
     { path: '/', type: 'Inicio', title: `${profile.name} — ${profile.role}`, text: site.description, keywords: [profile.focus] },
     { path: '/#perfil', type: 'Sección', title: 'Perfil profesional', text: [...about.paragraphs, ...about.details.flat()].join(' '), keywords: ['sobre mí', 'perfil', 'cv', 'hoja de vida'] },
     ...jobs.map((j) => ({ path: '/#experiencia', type: 'Experiencia', title: `${j.role} · ${j.org}`, text: [j.period, j.summary, ...j.bullets].join(' '), keywords: j.tech })),
+    { path: '/#ayuda', type: 'Sección', title: 'En qué puedo ayudar', text: [help.lead, ...help.items.map((h) => `${h.title}. ${h.text}`)].join(' '), keywords: ['servicios', 'colaborar', 'páginas web', 'procesos', 'software a la medida'] },
     { path: '/#stack', type: 'Sección', title: 'Habilidades técnicas', text: skills.map((s) => s.name).join(' '), keywords: ['stack', 'tecnologías'] },
     { path: '/#formacion', type: 'Sección', title: 'Formación', text: [education.school, ...education.areas.flat(), ...education.courses].join(' '), keywords: ['estudios', 'cursos', 'certificados', 'Platzi'] },
   ];

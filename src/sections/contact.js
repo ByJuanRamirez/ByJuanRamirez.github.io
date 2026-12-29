@@ -11,7 +11,7 @@ export function contactHTML() {
   return `
     <section class="contact" id="contacto" aria-labelledby="contact-title">
       <div class="wrap">
-        <p class="mono contact__index"><span>06</span> Contacto</p>
+        <p class="mono contact__index"><span>07</span> Contacto</p>
         <h2 class="contact__title split reveal" id="contact-title" aria-label="¿Tienes una idea o un proyecto en mente? Hablemos.">${splitWords('¿Tienes una idea o un proyecto\nen mente? *Hablemos.*')}</h2>
 
         <a href="${contactHref}" class="contact__link reveal" data-lead="email">
@@ -39,8 +39,10 @@ export function contactHTML() {
             <ul>
               <li><a href="/#perfil">Perfil profesional</a></li>
               <li><a href="/#experiencia">Experiencia</a></li>
+              <li><a href="/#ayuda">En qué puedo ayudar</a></li>
               <li><a href="/#stack">Habilidades</a></li>
               <li><a href="/#formacion">Formación</a></li>
+              <li><a href="/blog/">Blog</a></li>
               <li><a href="/buscar/">Buscar</a></li>
             </ul>
           </div>

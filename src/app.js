@@ -5,6 +5,7 @@ import { heroHTML } from './sections/hero.js';
 import { aboutHTML } from './sections/about.js';
 import { jobsHTML } from './sections/jobs.js';
 import { workHTML } from './sections/work.js';
+import { helpHTML } from './sections/help.js';
 import { stackHTML } from './sections/stack.js';
 import { educationHTML } from './sections/education.js';
 import { contactHTML } from './sections/contact.js';
@@ -17,6 +18,7 @@ export function renderApp() {
     ${aboutHTML()}
     ${jobsHTML()}
     ${workHTML()}
+    ${helpHTML()}
     ${stackHTML()}
     ${educationHTML()}
   </main>
