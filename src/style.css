@@ -1185,9 +1185,3 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
   .service + .service { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
 }
 
-/* ---------- Blog ---------- */
-.post { padding-bottom: clamp(2rem, 6svh, 4rem); }
-.post .page-prose { max-width: 42rem; margin-top: 1rem; }
-.post__h2 { max-width: 42rem; margin-top: 2.25rem; font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
-.post__tags { margin-top: 2rem; color: var(--ink-3); font-size: 0.75rem; }
-.post__cta { margin-top: 1rem; color: var(--ink-2); max-width: 42rem; }

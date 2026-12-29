@@ -42,7 +42,6 @@ export function contactHTML() {
               <li><a href="/#ayuda">En qué puedo ayudar</a></li>
               <li><a href="/#stack">Habilidades</a></li>
               <li><a href="/#formacion">Formación</a></li>
-              <li><a href="/blog/">Blog</a></li>
               <li><a href="/buscar/">Buscar</a></li>
             </ul>
           </div>
